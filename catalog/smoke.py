@@ -72,7 +72,7 @@ def check(browser, url):
     page.select_option('#category',label='Props')
     page.click('[data-asset="m4-studio"]')
     page.click('[data-render="1"]')
-    page.wait_for_function("document.querySelector('#still').naturalWidth===1920")
+    page.wait_for_function("document.querySelector('#still').naturalWidth===3840")
     assert page.get_attribute('.download','href')=='/m4-studio.zip'
     page.screenshot(path=Path('build')/'m4-catalog.png')
     page.select_option('#category','')

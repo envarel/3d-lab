@@ -139,18 +139,26 @@ def metadata(folder):
 def preview(folder, generated=False):
     target = folder/'previews'
     common = ['-an','-c:v','libx264','-threads','3','-pix_fmt','yuv420p','-movflags','+faststart']
-    run('ffmpeg','-v','error','-framerate','12','-start_number','1','-i','orbit-%04d.png',
-        *common,'turntable.mp4',cwd=target)
     if generated:
+        run('ffmpeg','-v','error','-framerate','12','-start_number','1','-i','orbit-%04d.png',
+            *common,'turntable.mp4',cwd=target)
         run('ffmpeg','-v','error','-framerate','15','-pattern_type','glob','-i','motion-*.png',
             *common,'animation.mp4',cwd=target)
     else:
+        label = {'ford-bronco-dr':'Bronco','kestrel':'Kestrel','red-canyon':'Canyon'}[folder.name]
+        master = ROOT/'build/hq/video'
         movie, = (SOURCES[folder.name]/'exports').glob('*.mp4')
-        run('ffmpeg','-v','error','-i',movie,'-vf','scale=960:-2,fps=30',*common,'animation.mp4',cwd=target)
+        shutil.copyfile(movie,target/'animation.mp4')
+        shutil.copyfile(master/(label+'_Spin.mp4'),target/'turntable.mp4')
+        shutil.copyfile(master/(label+'_Spin-wire.png'),target/'wireframe.png')
     for name in ['turntable','animation']:
-        frames = subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0',
-            '-show_entries','stream=nb_frames','-of','csv=p=0',target/(name+'.mp4')])
-        glb.check(int(frames)==48 if name=='turntable' else int(frames)>30, name)
+        data = subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0',
+            '-show_entries','stream=nb_frames,width,height,avg_frame_rate','-of','json',target/(name+'.mp4')])
+        stream = json.loads(data)['streams'][0]
+        if not generated:
+            glb.check(stream['avg_frame_rate']=='60/1' and min(stream['width'],stream['height'])>=1080,name)
+        frames = int(stream['nb_frames'])
+        glb.check(frames==(48 if generated else 240) if name=='turntable' else frames>30, name)
     with Image.open(target/'wireframe.png') as image:
         glb.check(image.convert('L').getextrema()[0]!=image.convert('L').getextrema()[1], 'Blank wireframe')
     if generated:

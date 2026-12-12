@@ -3,6 +3,15 @@ import bpy
 import numpy as np
 from pathlib import Path
 
+import sys
+for scene in (bpy.data.scenes if "--final" in sys.argv else ()):
+    render = scene.render
+    if (render.engine != 'CYCLES' or max(render.resolution_x,render.resolution_y) < 3840
+            or render.resolution_percentage != 100 or scene.cycles.samples < 256
+            or not scene.cycles.use_denoising
+            or (scene.cycles.use_adaptive_sampling and scene.cycles.adaptive_threshold > .021)):
+        raise ValueError(f'Check final render settings in {scene.name}')
+
 s = bpy.context.scene
 if s.camera is None or not any(o.type == 'MESH' for o in s.objects):
     raise RuntimeError('Missing camera or meshes')

@@ -1,4 +1,4 @@
 set -eo pipefail
 cd film
 g++ -O3 -march=native -ffast-math -fopenmp render.cpp -o render
-OMP_NUM_THREADS=4 ./render 0 780 2>progress | ffmpeg -nostdin -loglevel error -f rawvideo -video_size 1920x1080 -pix_fmt rgb24 -framerate 60 -i - -filter_threads 1 -vf 'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p' -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an -c:v libx264 -threads 2 -preset veryfast -crf 15 -maxrate 54M -bufsize 64M -movflags +faststart -y ../Red-Canyon-1080p60.mp4
+OMP_NUM_THREADS=4 ./render 0 780 2>progress | ffmpeg -nostdin -loglevel error -f rawvideo -video_size 1920x1080 -pix_fmt rgb24 -framerate 60 -i - -filter_threads 1 -vf 'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p' -colorspace bt709 -color_trc bt709 -color_primaries bt709 -an -c:v libx264 -threads 2 -preset veryfast -crf 13 -movflags +faststart -y ../Red-Canyon-1080p60.mp4

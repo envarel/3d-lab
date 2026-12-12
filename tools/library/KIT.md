@@ -4,5 +4,5 @@ Start with LOD0.glb for the complete animated model. Switch to LOD1 through LOD3
 - Textures include native maps and smaller or equal edge sizes. Base color uses sRGB. Treat normal, height and packed roughness and metalness as data. The texture tiers are separate files for manual substitution.
 - Import files in parts individually. These are static components with local pivots. The sprung body keeps its chassis origin and the wheel keeps its axle pivot. Other parts are centered.
 - Import collision.glb separately and hide it from rendering. Kestrel has a single coarse box. The Bronco has a body box and four wheel boxes in the initial pose. Parent them to your own moving assembly as needed. Canyon covers the ground surface only.
-- The turntable and wireframe show the static export level in Workbench. Canyon isolates the terrain for the wireframe. The animation preview comes from the original film and may include effects absent from the GLB.
+- The turntable and wireframe show the runtime model. Canyon isolates the terrain for the wireframe. The animation preview comes from the original film and may include effects absent from the GLB.
 - Verify extracted files from this directory with `sha256sum -c SHA256SUMS`. Check [credits](CREDITS.md) and [third-party notices](THIRD_PARTY.md) before reuse.

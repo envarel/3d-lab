@@ -40,7 +40,7 @@ The collision GLBs contain meshes only. Kestrel uses a coarse bounding box. Bron
 - Read color textures as sRGB and data maps as linear. For Kestrel use Wear as a base-color multiplier, Finish green for roughness, Finish blue for metallic and Etch for tangent-space normals. Terrain height maps are scalar data.
 - `asset.json` measures bounding dimensions in Blender XYZ metres at the static snapshot level and initial pose. The GLB uses Y up. Material indices resolve through `texture_slots` into `image_names`. The catalog dependency records build provenance.
 - Animation duration measures the time between the first and last keys. A 780-frame 60 fps film has a last sample at 12.9833 seconds. CLIPS.md provides the original action names. Shakedown uses `Scene` and Canyon uses `Animation` to preserve existing integrations.
-- `previews/` includes the original cover, a 48-frame Workbench orbit, a topology image and a smaller copy of the original animation. The film can show effects unavailable in real-time formats.
+- `previews/` includes the gallery cover, a 240-frame 1440 × 1440 turntable, a wireframe and the full 60 fps film. Stage [reviewed media](RENDERING.md) before packaging. The film can show effects unavailable in real-time formats.
 
 ## Rebuild and review
 

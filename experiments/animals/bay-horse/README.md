@@ -2,7 +2,7 @@
 
 [Download the kit](../../../packages/bay-horse.zip) · [Watch seven clips](exports/Actions.mp4) · [Start with LOD 1](exports/Bay-LOD1.glb) · [Editable Blender file](blender/Bay-V.blend) · [Credit](CREDITS.md) · [Third-party notices](THIRD_PARTY.md)
 
-![Gallop in Three.js](exports/Gallop.png)
+![Gallop in OpenGL](exports/Gallop.png)
 
 Bay V is a reusable skinned horse for Blender 4.3.2 and glTF 2.0. The production scope covers asset interchange and in-place animation. The private package has no public release approval. Its 37-joint skeleton includes the jaw, ears, tail and four muscle controls. Each vertex has at most four weights. The leg solver is baked to editable local transforms. The mane and tail use tapered bundles for real-time playback.
 
@@ -24,7 +24,7 @@ The [FBX](exports/Bay.fbx) includes all seven animations. [OBJ](exports/Bay.obj)
 - The [Khronos reports](reports/) cover all four GLBs. Validator 2.0.0-dev.3.10 reported zero errors and zero warnings.
 - The [round-trip checks](reports/Checks.json) evaluate the master, animated FBX and all GLBs in Blender. They verify seven moving clips, timing, loop closure, joint count, normalized weights and planted hoof joint drift using the stated forward speeds. The maximum per-step drift was below 0.01 mm. This measures joint motion on flat ground. It does not measure biological accuracy or terrain response.
 - [Renderer measurements](reports/Runtime.json) cover 20 synchronous 720 × 450 frames per level including pixel readback, ground and shadows on software Chromium SwiftShader with other builds running. These are workload diagnostics. Choose switching thresholds on the actual target GPU. Envarel Engine integration and platform-specific performance remain unverified.
-- [Poses](exports/Poses.png) show the exported asset. The action reel is offline playback of the same rig before tangent and hierarchy cleanup. The earlier Blender studies below use heavier hair and materials and separate root-motion takes.
+- [Poses](exports/Poses.png) show the exported asset. The action reel uses the current detailed runtime GLB. The earlier Blender studies below use heavier hair and materials and separate root-motion takes.
 
 ## Build and check
 
@@ -60,7 +60,7 @@ Open the scene in Blender 4.3.2. It opens on the run. Use Space for playback. Se
 | Walk | 1–120 | 1.24 m | 3 | 0.93 m/s |
 | Gallop | 121–180 | 3.60 m | 3 | 5.4 m/s |
 
-The run is a four-beat gait. The hind hooves touch down first, then the fore hooves. All four clear the ground together for three frames per stride. The camera shows the profile, front three-quarter and opposite side in successive strides. The preview disables the short coat modifier for rendering speed. Use the scene or Run.png to judge the detailed coat.
+The run is a four-beat gait. The hind hooves touch down first, then the fore hooves. All four clear the ground together for three frames per stride. The studio films show the current Bay V rig. Use the archived scene and Run.png to inspect Bay IV.
 
 Treat the takes separately. A cut at 121 resets the root from the end of the walk to the start of the gallop. For continuous running, sample 121–140 and offset each repeat by 3.60 m along X. Frame 141 is the next stride boundary. For in-place playback, keep the root fixed and move the camera and subject together. The procedural run uses baked mesh and curve shape keys. There is no skeletal rig, motion capture or continuous transition between gaits.
 
@@ -73,11 +73,11 @@ blender -b blender/Bay-III.blend --python-exit-code 1 -P src/Gallop.py
 blender -b blender/Bay-IV.blend --python-exit-code 1 -P src/CheckGallop.py
 ```
 
-The second command tests the tracked scene. Substitute the new scene to test a rebuild. It measures planted hoof drift and clearance, checks the active pose weights and verifies the root trajectory. These checks do not establish biomechanical accuracy. Use src/RenderRun.py with the Bay IV scene to render raw preview frames into run-preview beside the scene. The published preview also uses Open Image Denoise and H.264 encoding.
+The second command tests the tracked scene. Substitute the new scene to test a rebuild. It measures planted hoof drift and clearance, checks the active pose weights and verifies the root trajectory. These checks do not establish biomechanical accuracy.
 
 ## Bay III · 0.3.0
 
-[Archived Blender scene](blender/Bay-III.blend) · [Original preview sheet](exports/Views.jpg)
+[Archived Blender scene](blender/Bay-III.blend) · [View sheet](exports/Views.jpg)
 
 The remaining notes describe the archived walking study.
 
@@ -85,7 +85,7 @@ Open **Angles.html** locally in a browser to inspect the horse. Select Body or H
 
 ## What changed
 
-**exports/Hero.png** is a higher-sample portrait from an additional angle. The four head views and the saved scene use the close-range grooming pass. The eight full-body images and motion preview use the earlier, lighter coat shader on the same mesh.
+**exports/Hero.png** shows the head from an additional angle. The twelve Cycles views use the saved Bay III scene.
 
 Open **exports/Comparison.jpg** to compare the same poses with the preceding model. The focal length and framing of the head cameras were adjusted slightly to accommodate the new head angle. The images are actual Cycles renders.
 
@@ -111,11 +111,11 @@ The eight full-body cameras show frame 8. All four portraits show frame 7. Left 
 | 06 Quarter, 08 Back | Rear three-quarter views |
 | 09 Profile, 10 Portrait, 11 Blaze, 12 Cheek | Head studies |
 
-**exports/Orbit.mp4** is a 768 × 480 motion preview at 30 fps. The PNGs in previews/Views have more detail. All were rendered in Blender Cycles and denoised with Open Image Denoise. The motion preview omits the short guard-hair modifier, retains the animated mane and tail, uses three samples per pixel and has some flicker and smoothing, especially in the grass and hair.
+**exports/Orbit.mp4** shows the Bay V walk from a moving camera in the studio at 1920 × 1080 and 60 fps. The Bay III meadow views use Cycles with Open Image Denoise.
 
 ## Blender
 
-Open **blender/Bay-III.blend** with Blender 4.3.2. All three environment maps are packed. Choose a camera under Scene Properties → Camera, then use View → Cameras → Active Camera (Numpad 0). Press Space for playback or F12 to render. The saved scene uses 1600 × 1000 and 64 samples. Short coat detail appears at render time.
+Open **blender/Bay-III.blend** with Blender 4.3.2. All three environment maps are packed. Choose a camera under Scene Properties → Camera, then use View → Cameras → Active Camera (Numpad 0). Press Space for playback or F12 to render. The saved scene uses a 3840 px long edge and a 256-sample adaptive ceiling. Short coat detail appears at render time.
 
 The root moves forward along X by 3.72 m over three 40-frame strides. Frames 1–120 play for four seconds. Frame 121 marks the next stride boundary, so the walk repeats with a forward offset. The fixed cameras follow the root. The orbit camera also rotates three degrees per frame.
 

@@ -2,6 +2,8 @@
 
 The reference workstation runs Linux, Blender 4.3.2, Python 3.12, Git LFS and FFmpeg with ffprobe. The Bronco and Canyon scripts use DejaVu Sans Bold under /usr/share/fonts/truetype/dejavu and its system license. Install NumPy in the host Python environment for tests, telemetry and GLB validation (`python3 -m pip install numpy` in a virtual environment). Blender supplies its own NumPy. Optional Kestrel texture regeneration requires Pillow and NumPy.
 
+See [rendering and media checks](RENDERING.md) before refreshing final previews or packing scenes.
+
 ## Reproduce
 
 Run from the repository root after git lfs pull. Each command creates a new directory under build and prints its location. No tracked output is overwritten.

@@ -8,7 +8,7 @@ For Nova and Orbit the head atlas combines the supplied projection layers. Look 
 
 ## Rebuild a kit
 
-Run from the repository root with Blender 4.3.2, Python, NumPy, Pillow, Playwright, Chromium, FFmpeg and the local catalog dependencies. Install the catalog dependencies with `npm ci --prefix catalog --ignore-scripts`. No Drive download is needed. Check an asset in a working copy before replacing its exports. Use one of the three assignments below.
+Run from the repository root with Blender 4.3.2, Python, NumPy, Pillow, ModernGL, EGL, FFmpeg and Open Image Denoise. See [rendering](RENDERING.md). No Drive download is needed. Check an asset in a working copy before replacing its exports. Use one of the three assignments below.
 
 ```sh
 name=Nova; slug=nova; category=characters
@@ -20,13 +20,17 @@ blender -b --disable-autoexec "$scene" --python-exit-code 1 -P tools/check_cast.
 for level in 0 1; do
   blender -b --disable-autoexec "$scene" --python-exit-code 1 -P tools/cast_export.py -- "$level"
 done
-blender -b --disable-autoexec "$scene" --python-exit-code 1 -P tools/cast_stills.py -- 10
-python3 tools/cast_reel.py "$folder/exports/$name-LOD0.glb"
+blender -b --disable-autoexec "$scene" --python-exit-code 1 -P tools/cast_stills.py
+python3 tools/finish_stills.py build/hq/raw/"$name"/*.png
+python3 tools/studio_playback.py "$name"
+# Review the staged results before installing them.
+cp build/hq/clean/"$name"/*.png "$folder/exports/"
+cp "build/hq/video/$name.mp4" "$folder/exports/Motion.mp4"
 python3 tools/cast_manifest.py "$name"
 python3 tools/studio.py "$slug"
 ```
 
-The stills come from Cycles. The film uses actual Three.js playback of the detailed GLB with a moving camera. It samples the idle, signal, two walks and two runs. WebGL implementations and render samples can affect output pixels. The source timeline frame count in studio.json is independent of the preview duration.
+The stills come from Cycles. The film uses offscreen OpenGL playback of the detailed GLB with a moving camera. It samples the idle, signal, two walks and two runs. OpenGL implementations and render samples can affect output pixels. The source timeline frame count in studio.json is independent of the preview duration.
 
 For a fresh set of crew actions in a new file, run the following with a unique output name. Use only a crew scene. The command clears all previous actions and markers in memory before generating the replacement.
 

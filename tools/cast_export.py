@@ -36,6 +36,8 @@ level = int(sys.argv[-1])
 body = []
 heads = []
 for o in parts:
+    if o.data.uv_layers.get("Atlas"):
+        o.data.uv_layers["Atlas"].name = "Surface"
     select([o])
     if o.data.shape_keys:
         heads.append(o)

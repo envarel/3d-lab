@@ -20,7 +20,7 @@ if Path(b.data.filepath).resolve().is_relative_to(base.resolve()):
 rig = next(o for o in scene.objects if o.type == 'ARMATURE')
 scene.render.fps = 30
 scene.cycles.use_denoising = False
-scene.cycles.samples = 32
+scene.cycles.samples = 256
 b.context.preferences.filepaths.save_version = 0
 
 
@@ -106,7 +106,7 @@ def bake_portrait():
             if o.data.attributes.get(attr):
                 o.data.attributes.remove(o.data.attributes[attr])
     rig.data.pose_position = 'POSE'
-    scene.cycles.samples = 32
+    scene.cycles.samples = 256
 
 
 def tailor():
@@ -175,6 +175,12 @@ if not robot:
 else:
     from vesper_finish import finish
     finish(scene, surface)
+scene.cycles.use_denoising = True
+scene.cycles.use_adaptive_sampling = True
+scene.cycles.adaptive_threshold = .02
+scene.cycles.adaptive_min_samples = 16
+scene.render.resolution_percentage = 100
+scene.render.resolution_x, scene.render.resolution_y = 3200, 3840
 select([rig])
 scene.frame_set(scene.frame_start)
 b.ops.wm.save_as_mainfile(filepath=str(base/'blender'/(name+'.blend')),compress=True,relative_remap=False)

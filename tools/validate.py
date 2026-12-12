@@ -32,12 +32,48 @@ def inspect_asset(path):
             data = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0',
                 '-show_entries', 'stream=width,height,r_frame_rate,nb_frames', '-of', 'json', path])
             video = json.loads(data)['streams'][0]
+            require(min(video['width'],video['height']) >= 1080
+                    and video['r_frame_rate']=='60/1' and int(video['nb_frames']) >= 60, (path,video))
+            if path.name=='turntable.mp4':
+                require(video['nb_frames']=='240', (path,video))
             if path.name.startswith('Red-Canyon'):
                 require((video['width'], video['height'], video['r_frame_rate'], video['nb_frames'])
                         == (1920, 1080, '60/1', '780'), video)
         elif ext == '.blend':
             subprocess.run(['blender','-b','--factory-startup','--disable-autoexec',path,
-                '--python-exit-code','1','-P',ROOT/'tools/check_scene.py'],check=True)
+                '--python-exit-code','1','-P',ROOT/'tools/check_scene.py','--','--final'],check=True)
+
+
+def check_previews():
+    """Inspect actual output files and prevent packaged preview downscaling."""
+    import tempfile
+    import zipfile
+    from PIL import Image
+
+    stills = list(ROOT.glob('experiments/*/*/exports/*.png'))
+    stills.extend(ROOT.glob('experiments/*/*/previews/Views/*.png'))
+    stills.extend(ROOT.glob('experiments/*/*/exports/*.jpg'))
+    stills.append(ROOT/'renderers/red-canyon/Canyon-431.png')
+    for path in stills:
+        with Image.open(path) as im:
+            require(min(im.size)>=1080 and max(im.size)>=1920, (path, im.size))
+            im.verify()
+    for slug in EXPECTED:
+        folder, = ROOT.glob('experiments/*/'+slug)
+        movie, = (folder/'exports').glob('*.mp4')
+        scene, = (folder/'blender').glob('*.blend')
+        with zipfile.ZipFile(ROOT/'packages'/(slug+'.zip')) as kit:
+            for member,src in [('previews/animation.mp4',movie), (scene.name,scene),
+                               ('previews/cover.webp',ROOT/'gallery'/(slug+'.webp'))]:
+                with kit.open(slug+'/'+member) as f, src.open('rb') as g:
+                    require(hashlib.file_digest(f,'sha256').digest()==hashlib.file_digest(g,'sha256').digest(),
+                            (slug, 'Stale kit member',member))
+            with kit.open(slug+'/previews/wireframe.png') as f, Image.open(f) as im:
+                require(min(im.size)>=1080,(slug, im.size))
+                im.verify()
+            with tempfile.TemporaryDirectory() as temp:
+                film = Path(kit.extract(slug+'/previews/turntable.mp4',temp))
+                inspect_asset(film)
 
 
 def main():
@@ -78,6 +114,7 @@ def main():
             if not dest.startswith(('https://','http://','#')):
                 require((md.parent/dest.split('#')[0]).exists(), (md,dest))
     if args.full:
+        check_previews()
         for line in inventory:
             digest, relative = line.split('  ',1)
             file = ROOT / relative
