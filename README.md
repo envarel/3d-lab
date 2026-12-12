@@ -1,6 +1,6 @@
 # Envarel 3D Lab
 
-Six Blender asset studies for developers and artists. Download a single kit, open a scene in Blender 4.3.2 or inspect the animated GLBs in the local catalog. The viewer works without an engine. Each asset guide covers its own formats and limitations.
+Nine Blender asset studies for developers and artists. Download a single kit, open a scene in Blender 4.3.2 or inspect the animated GLBs in the local catalog. The viewer works without an engine. Each asset guide covers its own formats and limitations.
 
 **v1.0.0 candidate** · [Release review](docs/RELEASE.md) · [Changes](CHANGELOG.md) · [Security](SECURITY.md) · [Asset rights](ASSET-LICENSE.md)
 
@@ -14,6 +14,15 @@ Six Blender asset studies for developers and artists. Download a single kit, ope
 | **Cars · Ford Bronco DR** | **Props · M4 Studio** |
 | [![Bronco](gallery/ford-bronco-dr.webp)](experiments/cars/ford-bronco-dr/) | [![M4 Studio](gallery/m4-studio.webp)](experiments/props/m4-studio/) |
 | [Bronco kit](packages/ford-bronco-dr.zip) · Vehicle simulation and Ridge variant in the repository | [Studio kit](packages/m4-studio.zip) · Blender scene and still renders |
+
+## Flight crew and automaton
+
+| [Nova](experiments/characters/nova/) | [Orbit](experiments/characters/orbit/) | [Vesper](experiments/robots/vesper/) |
+| --- | --- | --- |
+| [![Nova](gallery/nova.webp)](packages/nova.zip) | [![Orbit](gallery/orbit.webp)](packages/orbit.zip) | [![Vesper](gallery/vesper.webp)](packages/vesper.zip) |
+| [Nova kit](packages/nova.zip) | [Orbit kit](packages/orbit.zip) | [Vesper kit](packages/vesper.zip) |
+
+Each kit includes a Blender scene, two animated GLBs, four stills and a motion preview. See [character and robot development notes](docs/CAST.md).
 
 ## Rights and attribution
 

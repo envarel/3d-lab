@@ -62,3 +62,7 @@ Follow the [Phase 5 guide](PHASE-5.md) for editable copies, parameter overrides,
 Review the scripts in .githooks first. If this clone has no custom hook manager, enable the versioned hooks with `git config --local core.hooksPath .githooks`. This replaces the hook directory for this checkout and forwards LFS events to git-lfs. Merge with existing hooks manually if required. Use your GitHub no-reply email from your email settings. Keep the full Git history for the checks. Hydrate large files for full validation.
 
 After committing, run `python3 tools/preflight.py`. It checks the committed branch tip, including inventory digests for unsmudged LFS pointers. The hook checks outgoing revisions before passing the original ref list to Git LFS. Local hooks can be skipped, so use server protections as well. See [release review](RELEASE.md).
+
+## Rebuild the flight crew or Vesper
+
+See [the studio workflow](CAST.md) for independent clips, facial controls, two runtime levels, preview capture and pose checks.

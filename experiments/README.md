@@ -4,9 +4,10 @@
 | --- | --- |
 | [Animals](animals/) | [Bay Horse](animals/bay-horse/) |
 | [Cars](cars/) | [Ford Bronco DR](cars/ford-bronco-dr/) including Ridge |
+| [Characters](characters/) | [Nova](characters/nova/) · [Orbit](characters/orbit/) |
 | [Environments](environments/) | [Red Canyon](environments/red-canyon/) |
 | [Props](props/) | [M4 Studio](props/m4-studio/) |
-| [Robots](robots/) | [Kestrel](robots/kestrel/) · [Strider 06](robots/strider-06/) |
+| [Robots](robots/) | [Kestrel](robots/kestrel/) · [Strider 06](robots/strider-06/) · [Vesper](robots/vesper/) |
 
 Use one folder per asset at `experiments/<category>/<asset-id>/`. Use lowercase plural category names and unique asset IDs. Add a category directory when needed. Keep variants beside the original. Link to dependencies instead of copying them. ZIPs and thumbnails use the same ID across categories.
 

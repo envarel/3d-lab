@@ -38,6 +38,13 @@ class CatalogTests(unittest.TestCase):
             self.assertIn('/'+slug+'.zip', files)
             self.assertIn('/'+slug+'/collision.glb', members)
         for url, (path,entry) in members.items():
+            if path.stem in ('nova','orbit','vesper'):
+                slug = path.stem
+                prefix = f'/{slug}/'
+                self.assertIn(entry, {'exports/Motion.mp4',
+                    *[f'exports/{slug.title()}-LOD{n}.glb' for n in range(2)]})
+                self.assertEqual(url,prefix+('previews/animation.mp4' if entry.endswith('.mp4') else entry))
+                continue
             if path.stem == 'strider-06':
                 self.assertEqual(entry, {
                     '/strider-06/exports/Strider06.glb': 'exports/Strider06.glb',
@@ -57,4 +64,12 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual((robot['category'],len(robot['lods']),len(robot['clips'])),('Robots',1,17))
         self.assertIn('/strider-06/exports/Strider06.glb',members)
         self.assertIn('/strider-06/previews/animation.mp4',members)
+        for slug in ('nova','orbit','vesper'):
+            actor = next(a for a in json.loads(data) if a['asset']==slug)
+            self.assertEqual(actor['category'], 'Robots' if slug=='vesper' else 'Characters')
+            self.assertEqual(len(actor['lods']),2)
+            self.assertEqual({a['name'] for a in actor['clips']},{'Idle','Walk','Run','Signal'})
+            for level in actor['lods']:
+                self.assertIn('/'+slug+'/'+level['file'],members)
+            self.assertIn('/'+slug+'/previews/animation.mp4',members)
         self.assertNotIn('/.git/config',files)

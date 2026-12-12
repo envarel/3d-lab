@@ -8,12 +8,15 @@
 | --- | --- | --- |
 | [Kestrel](../experiments/robots/kestrel/) | Animated hover robot, four GLBs. Check the selected mesh budget on your device. | Owner generated four concepts with ChatGPT. Preserve AI credit and third-party exclusions. |
 | [Strider 06](../experiments/robots/strider-06/) | Inspection model, 446,910 triangles, one level. Baked motion, simplified GLB shading. | Owner confirmed three ChatGPT concepts. No claim of exclusivity over unprotected output. |
+| [Nova](../experiments/characters/nova/) | Flight crew, two levels and three manual facial controls. | ChatGPT concept views. Prior animation removed and replaced with original cycles. Review the shared uniform and portrait provenance. |
+| [Orbit](../experiments/characters/orbit/) | Flight crew, two levels and three manual facial controls. | Same motion replacement and provenance review as Nova. |
+| [Vesper](../experiments/robots/vesper/) | Four-arm automaton with two detail levels. | Owner confirms ChatGPT concept views. Review procedural build and visual rights. |
 | [Bay Horse](../experiments/animals/bay-horse/) | Seven clips, four levels. Measure performance on target hardware. | Preserve the CC0 source notices. Reference photographs excluded. |
 | [Ford Bronco DR](../experiments/cars/ford-bronco-dr/) | Simulated study including Ridge. Unsuitable for engineering decisions. | **Hold** pending review of design, badges, sponsor graphics and livery. |
 | [Red Canyon](../experiments/environments/red-canyon/) | Scene with baked vehicle motion. | **Hold** with Bronco. Check vehicle content in every preview, scene and export. |
 | [M4 Studio](../experiments/props/m4-studio/) | Blender exterior prop and stills. | **Hold** pending review of third-party designs and marks. |
 
-All six manifests retain pending review. The [license](../ASSET-LICENSE.md) covers original material to the extent of rights held. It cannot grant third-party permissions. Record clearance evidence or prepare a separate clean distribution containing only approved material. Removing a model from the gallery alone leaves its history accessible.
+All nine manifests retain pending review. The [license](../ASSET-LICENSE.md) covers original material to the extent of rights held. It cannot grant third-party permissions. Record clearance evidence or prepare a separate clean distribution containing only approved material. Removing a model from the gallery alone leaves its history accessible.
 
 ## GitHub controls
 
@@ -50,5 +53,5 @@ npm audit --prefix tools/library --ignore-scripts --audit-level=moderate
 The Library integrity workflow runs on main with a read-only token and a pointer-only checkout. It scans reachable Git text for selected secret patterns and no-reply addresses, compares file hashes and LFS pointers with assets.sha256, validates catalog metadata and audits both npm lockfiles. Full asset verification still requires downloaded objects. The pattern scan cannot clear binary content, private references, third-party rights or every possible secret.
 
 - [ ] Compare both Kestrel resolutions, inspect each ZIP and its notices, review all Blender scenes with auto-execution disabled and run the [viewer smoke test](PHASE-4.md).
-- [ ] Check all six ZIPs against [assets.sha256](../assets.sha256). Update [release notes](../CHANGELOG.md) with the exact revision, known limitations and reviewed assets.
+- [ ] Check all nine ZIPs against [assets.sha256](../assets.sha256). Update [release notes](../CHANGELOG.md) with the exact revision, known limitations and reviewed assets.
 - [ ] Obtain explicit owner approval for scope, visibility and release. Migrate pending-only validation and manifest flags together for the approved release. Rebuild changed packages, rerun checks, then create the approved version tag. Do not publish a mixed history with unresolved holds.

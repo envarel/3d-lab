@@ -1,0 +1,103 @@
+{
+  "asset": "vesper",
+  "title": "Vesper",
+  "version": "1.0.0",
+  "format": "studio",
+  "formats": [
+    "BLEND",
+    "GLB",
+    "MP4"
+  ],
+  "description": "Four-armed automaton with 16 articulated digits, graphite panels and a luminous visor. Try Signal to see the upper arms move.",
+  "scene": "blender/Vesper.blend",
+  "renders": [
+    "Hero.png",
+    "Detail.png",
+    "Side.png",
+    "Rear.png"
+  ],
+  "fps": 30,
+  "frames": 291,
+  "units": "meters",
+  "release": false,
+  "review": "pending",
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Envarel 3D Lab",
+    "source": "https://github.com/envarel/3d-lab",
+    "scope": "Original Envarel asset content to the extent of rights held",
+    "excludes": [
+      "third-party content",
+      "trademark rights",
+      "software",
+      "developer documentation"
+    ],
+    "terms": "ASSET-LICENSE.md",
+    "notices": "THIRD_PARTY.md"
+  },
+  "sources": "THIRD_PARTY.md",
+  "defaultAction": "Idle",
+  "levels": [
+    {
+      "file": "exports/Vesper-LOD0.glb",
+      "triangles": 130519,
+      "placed_triangles": 130519,
+      "bytes": 7802084
+    },
+    {
+      "file": "exports/Vesper-LOD1.glb",
+      "triangles": 63716,
+      "placed_triangles": 63716,
+      "bytes": 4715996
+    }
+  ],
+  "animations": [
+    {
+      "name": "Idle",
+      "seconds": 2.0,
+      "frames": 60,
+      "loop": true
+    },
+    {
+      "name": "Run",
+      "seconds": 0.8,
+      "frames": 24,
+      "loop": true
+    },
+    {
+      "name": "Signal",
+      "seconds": 2.4,
+      "frames": 72,
+      "loop": true
+    },
+    {
+      "name": "Walk",
+      "seconds": 1.2,
+      "frames": 36,
+      "loop": true
+    }
+  ],
+  "dimensions_m": [
+    1.6333,
+    0.4799,
+    2.455
+  ],
+  "materials": [
+    "01 • graphite ceramic",
+    "02 • brushed steel",
+    "03 • tungsten",
+    "04 • seals",
+    "05 • oxblood anodized",
+    "06 • crimson",
+    "07 • visor core",
+    "09 | polished chamfers",
+    "10 | titanium inlays"
+  ],
+  "joints": 82,
+  "deliverables": [
+    "exports/Vesper-LOD0.glb",
+    "exports/Vesper-LOD1.glb",
+    "exports/Motion.mp4"
+  ]
+}

@@ -47,6 +47,24 @@ def check(browser, url):
     page.click('#film')
     page.wait_for_function("document.querySelector('video').readyState>=2")
     assert not page.is_visible('#which')
+    for slug in ('nova','orbit','vesper'):
+        page.select_option('#category',label='Robots' if slug=='vesper' else 'Characters')
+        page.click(f'[data-asset="{slug}"]')
+        page.wait_for_selector('#player:visible')
+        page.wait_for_selector('#notice',state='hidden')
+        assert set(page.locator('#clip option').all_text_contents())=={'Idle','Run','Signal','Walk'}
+        page.select_option('#clip',label='Walk')
+        page.click('[data-level="1"]')
+        page.wait_for_selector('#notice',state='hidden')
+        assert page.get_attribute('.model-link','href')==f'/{slug}/exports/{slug.title()}-LOD1.glb'
+        assert page.locator('#clip option:checked').inner_text()=='Walk'
+        page.screenshot(path=Path('build')/f'{slug}-desktop.png')
+        page.set_viewport_size({'width':390,'height':840})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.screenshot(path=Path('build')/f'{slug}-mobile.png',full_page=True)
+        page.set_viewport_size({'width':1120,'height':690})
+        page.click('#film')
+        page.wait_for_function("document.querySelector('video').readyState>=2")
     page.select_option('#category',label='Props')
     page.click('[data-asset="m4-studio"]')
     page.click('[data-render="1"]')

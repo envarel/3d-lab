@@ -35,3 +35,7 @@ Preserve [CC BY 4.0 metadata](asset-license.json) for original Envarel content, 
 ## Release preparation
 
 Read [the release checklist](docs/RELEASE.md) and [security policy](SECURITY.md). Run `python3 tools/preflight.py` on the committed revision. Check both commit identities before pushing. Keep the local backup outside the repository. Never revert to an old branch to restore metadata. A passing build does not authorize a release, a visibility change or a tag.
+
+## Nova, Orbit and Vesper
+
+Read [the studio workflow](docs/CAST.md) before changing these assets. Rebuild from the packed scenes. Preserve the four independent loops, verify both runtime levels and keep historical motion archives outside the repository. The crew generator works from rest bone lengths. Check the side view and ankle heights after changes. Use the skinned studio routes for playback.

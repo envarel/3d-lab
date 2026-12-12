@@ -97,16 +97,17 @@ def routes(local=False):
         data = json.loads(meta.read_bytes())
         archive = ROOT/'packages'/f'{slug}.zip'
         ready = zipfile.is_zipfile(archive)
-        runtime = slug in ('bay-horse', 'strider-06') and data.get('levels')
+        runtime = data.get('levels')
         if runtime:
             data.update(lods=data['levels'],format='skinned',collision=None)
             if ready:
-                if slug == 'strider-06':
-                    entries = ['exports/Strider06.glb']
-                    video = 'exports/Motion.mp4'
-                else:
-                    entries = [f'exports/Bay-LOD{i}.glb' for i in range(4)]
-                    video = 'exports/Actions.mp4'
+                entries = [level['file'] for level in runtime]
+                video = 'exports/Actions.mp4' if slug=='bay-horse' else 'exports/Motion.mp4'
+                if not all(re.fullmatch(r'exports/[A-Za-z0-9_-]+\.glb', entry)
+                           and entry in data['deliverables'] for entry in entries):
+                    raise ValueError('Invalid studio level for '+slug)
+                if video not in data['deliverables']:
+                    raise ValueError('Missing preview for '+slug)
                 for entry in entries:
                     members[f'/{slug}/{entry}'] = archive, entry
                 members[f'/{slug}/previews/animation.mp4'] = archive, video

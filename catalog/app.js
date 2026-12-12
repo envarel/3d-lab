@@ -55,7 +55,7 @@ function detail() {
   const a=asset, id=a.asset, data=part||a.lods[level];
   const pieces=[...a.parts,a.collision].filter(Boolean);
   $('detail').innerHTML=`
-    <div class="eyebrow">${icon({'bay-horse':'paw-print',kestrel:'bot','strider-06':'bot','ford-bronco-dr':'car','red-canyon':'mountain'}[a.template||id])}${a.category}</div>
+    <div class="eyebrow">${icon({'bay-horse':'paw-print',kestrel:'bot','strider-06':'bot',vesper:'bot',nova:'user',orbit:'user','ford-bronco-dr':'car','red-canyon':'mountain'}[a.template||id])}${a.category}</div>
     <h1>${a.title}</h1><p>${a.description}</p>
     ${a.available?`<a class="download" href="/${id}.zip" download>${icon('download')} Download kit <small>· ${size(a.size)}</small></a>`:'<p>Run git lfs pull and restart the server.</p>'}
     <div class="formats">${(a.formats||['BLEND','GLB','FBX','OBJ']).map(x=>'<span class="badge">'+x+'</span>').join('')}</div>

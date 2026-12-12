@@ -1,0 +1,100 @@
+{
+  "asset": "orbit",
+  "title": "Orbit",
+  "version": "1.0.0",
+  "format": "studio",
+  "formats": [
+    "BLEND",
+    "GLB",
+    "MP4"
+  ],
+  "description": "Flight crew member with a high collar, utility belt and three facial controls. Signal uses the left arm.",
+  "scene": "blender/Orbit.blend",
+  "renders": [
+    "Hero.png",
+    "Detail.png",
+    "Side.png",
+    "Rear.png"
+  ],
+  "fps": 30,
+  "frames": 120,
+  "units": "meters",
+  "release": false,
+  "review": "pending",
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Envarel 3D Lab",
+    "source": "https://github.com/envarel/3d-lab",
+    "scope": "Original Envarel asset content to the extent of rights held",
+    "excludes": [
+      "third-party content",
+      "trademark rights",
+      "software",
+      "developer documentation"
+    ],
+    "terms": "ASSET-LICENSE.md",
+    "notices": "THIRD_PARTY.md"
+  },
+  "sources": "THIRD_PARTY.md",
+  "defaultAction": "Idle",
+  "levels": [
+    {
+      "file": "exports/Orbit-LOD0.glb",
+      "triangles": 60008,
+      "placed_triangles": 60008,
+      "bytes": 8906660
+    },
+    {
+      "file": "exports/Orbit-LOD1.glb",
+      "triangles": 21842,
+      "placed_triangles": 21842,
+      "bytes": 7463904
+    }
+  ],
+  "animations": [
+    {
+      "name": "Idle",
+      "seconds": 4.0,
+      "frames": 120,
+      "loop": true
+    },
+    {
+      "name": "Run",
+      "seconds": 0.8,
+      "frames": 24,
+      "loop": true
+    },
+    {
+      "name": "Signal",
+      "seconds": 3.0,
+      "frames": 90,
+      "loop": true
+    },
+    {
+      "name": "Walk",
+      "seconds": 1.2,
+      "frames": 36,
+      "loop": true
+    }
+  ],
+  "dimensions_m": [
+    0.6366,
+    0.3628,
+    1.8618
+  ],
+  "materials": [
+    "Flight fabric • front and back",
+    "Storm collar",
+    "Glove • charcoal",
+    "Orbit | complexion",
+    "Seals",
+    "Corneal sheen"
+  ],
+  "joints": 52,
+  "deliverables": [
+    "exports/Orbit-LOD0.glb",
+    "exports/Orbit-LOD1.glb",
+    "exports/Motion.mp4"
+  ]
+}

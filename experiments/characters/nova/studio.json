@@ -1,0 +1,102 @@
+{
+  "asset": "nova",
+  "title": "Nova",
+  "version": "1.0.0",
+  "format": "studio",
+  "formats": [
+    "BLEND",
+    "GLB",
+    "MP4"
+  ],
+  "description": "Flight crew member with a swept-back bun, orange shoulder panel and three facial controls. Signal uses the right arm.",
+  "scene": "blender/Nova.blend",
+  "renders": [
+    "Hero.png",
+    "Detail.png",
+    "Side.png",
+    "Rear.png"
+  ],
+  "fps": 30,
+  "frames": 120,
+  "units": "meters",
+  "release": false,
+  "review": "pending",
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Envarel 3D Lab",
+    "source": "https://github.com/envarel/3d-lab",
+    "scope": "Original Envarel asset content to the extent of rights held",
+    "excludes": [
+      "third-party content",
+      "trademark rights",
+      "software",
+      "developer documentation"
+    ],
+    "terms": "ASSET-LICENSE.md",
+    "notices": "THIRD_PARTY.md"
+  },
+  "sources": "THIRD_PARTY.md",
+  "defaultAction": "Idle",
+  "levels": [
+    {
+      "file": "exports/Nova-LOD0.glb",
+      "triangles": 86084,
+      "placed_triangles": 86084,
+      "bytes": 9196116
+    },
+    {
+      "file": "exports/Nova-LOD1.glb",
+      "triangles": 27602,
+      "placed_triangles": 27602,
+      "bytes": 6989208
+    }
+  ],
+  "animations": [
+    {
+      "name": "Idle",
+      "seconds": 4.0,
+      "frames": 120,
+      "loop": true
+    },
+    {
+      "name": "Run",
+      "seconds": 0.8,
+      "frames": 24,
+      "loop": true
+    },
+    {
+      "name": "Signal",
+      "seconds": 3.0,
+      "frames": 90,
+      "loop": true
+    },
+    {
+      "name": "Walk",
+      "seconds": 1.2,
+      "frames": 36,
+      "loop": true
+    }
+  ],
+  "dimensions_m": [
+    0.559,
+    0.3537,
+    1.7707
+  ],
+  "materials": [
+    "Flight fabric • front and back",
+    "Glove • charcoal",
+    "Nova | complexion",
+    "Storm collar",
+    "Seals",
+    "Chestnut",
+    "Auburn",
+    "Corneal sheen"
+  ],
+  "joints": 52,
+  "deliverables": [
+    "exports/Nova-LOD0.glb",
+    "exports/Nova-LOD1.glb",
+    "exports/Motion.mp4"
+  ]
+}
