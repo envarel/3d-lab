@@ -72,7 +72,12 @@ def run(apply=False):
     check('Collaborator-only PRs and open issues', lambda: set_and_check(
         '', 'PATCH', {'pull_request_creation_policy':'collaborators_only','has_issues':True},
         lambda r: r['pull_request_creation_policy']=='collaborators_only' and r['has_issues']))
+    check('Private repository on main', lambda: repo.get('private') is True
+          and repo.get('default_branch') == 'main')
     check('Main deletion and force-push protection',main_rule)
+    check('Effective main protection', lambda: api('/branches/main').get('protected') is True)
+    check('No teams with write access', lambda: all(t.get('permission') in ('pull', 'triage')
+          for t in inventory('/teams')))
     check('Only expected writer', lambda: [u['login'].lower() for u in
           inventory('/collaborators') if u['permissions']['push']] == ['freesoul1982'])
     check('Read-only Actions default and no PR approval', lambda: set_and_check(
@@ -83,10 +88,15 @@ def run(apply=False):
     check('Dependabot alerts',lambda: set_and_check('/vulnerability-alerts','PUT',None,lambda r: True))
     features = {'secret_scanning':{'status':'enabled'},
                 'secret_scanning_push_protection':{'status':'enabled'}}
+    def scanning_enabled(response):
+        settings = response.get('security_and_analysis')
+        if not settings or not features.keys() <= settings.keys():
+            raise RuntimeError('settings unavailable')
+        return all(settings[k].get('status') == 'enabled' for k in features)
+
     check('Secret scanning and push protection',lambda: set_and_check(
         '', 'PATCH', {'security_and_analysis':features},
-        lambda r: all((r.get('security_and_analysis') or {}).get(k,{}).get('status')=='enabled'
-                      for k in features)))
+        scanning_enabled))
     check('Private vulnerability reporting', lambda: set_and_check(
         '/private-vulnerability-reporting','PUT',None,lambda r: r.get('enabled')))
     check('No write deploy keys', lambda: all(k['read_only'] for k in inventory('/keys')))

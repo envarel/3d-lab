@@ -84,6 +84,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--full',action='store_true')
     args = parser.parse_args()
+    import release
+    release.plan()
     catalog = list(ROOT.glob('experiments/*/*/experiment.json'))
     require(len(catalog) == len(EXPECTED) and {p.parent.name for p in catalog} == EXPECTED, catalog)
     inventory = (ROOT/'assets.sha256').read_text().splitlines()

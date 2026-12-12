@@ -1,0 +1,46 @@
+{
+  "bay-horse": {
+    "decision": "approved",
+    "sha256": "b25951288a623b1416bb386181a22a206c7b03b62dc84b2a1f690e9127f2bb82"
+  },
+  "cobra-alpine": {
+    "decision": "approved",
+    "sha256": "1723459cbe98c6469768d10ee591af2cb3c5cef16c34c7329036a69066021e1d"
+  },
+  "ford-bronco-dr": {
+    "decision": "approved",
+    "sha256": "fbf11f07ead89965d709b3f18b83c7e66452a273539b87181501448b74dcbefc"
+  },
+  "iris": {
+    "decision": "approved",
+    "sha256": "fc046ff11ad908cbc51adff2db2534679395cf39247bfbc00088b162b079de35"
+  },
+  "kestrel": {
+    "decision": "approved",
+    "sha256": "a466836c6e70c4402e9de3281666552d7b70824dec4eef2fc0d2f9c6b9ef1a54"
+  },
+  "m4-studio": {
+    "decision": "approved",
+    "sha256": "bf30093710fb7f6c25694138abfd94f187859c5d30590dfd5e709141cb8803b9"
+  },
+  "nova": {
+    "decision": "approved",
+    "sha256": "41b07f45c6004e9f0cc40b02199a6ec5a7adfac7f7782ea2706fcd79a6cd1ed0"
+  },
+  "orbit": {
+    "decision": "approved",
+    "sha256": "663a228d52174e36362cd4d2ce70c5465ab29004aa04f8d870acb5f6e69755c3"
+  },
+  "red-canyon": {
+    "decision": "approved",
+    "sha256": "b780f407eaf9c971c47ce90485702f786eacb100f4ecef2bd2c08927bbae0cca"
+  },
+  "strider-06": {
+    "decision": "approved",
+    "sha256": "6eea9e5ecb360cb996861ef1c700afd192803b7dbd322110cb0b150a48fe6b82"
+  },
+  "vesper": {
+    "decision": "approved",
+    "sha256": "646879b053dbe2263ef479e992649310a57b099e2a0a3d7256a732884736ea79"
+  }
+}
