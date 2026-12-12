@@ -44,7 +44,7 @@ Select an image above to open its project guide. Open a scene under `blender/` i
 - [Architecture and data flow](docs/ARCHITECTURE.md)
 - [Phase 2 shared tools and automated GLB builds](docs/PHASE-2.md)
 - [Phase 1 review](docs/PHASE-1.md)
-- [Contributing](CONTRIBUTING.md) · [Credits](CREDITS.md) · [Asset terms](ASSET-LICENSE.md)
+- [Feedback and maintenance](CONTRIBUTING.md) · [Credits](CREDITS.md) · [Asset terms](ASSET-LICENSE.md)
 
 The vehicle and landscape are visual studies. Telemetry describes a simulation with estimated parameters. The results do not establish actual vehicle performance.
 
