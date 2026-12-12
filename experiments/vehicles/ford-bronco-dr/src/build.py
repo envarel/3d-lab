@@ -1,3 +1,4 @@
+from shared import geometry, shading, suspension
 import bpy,os,math,random as R
 from math import *
 from mathutils import Vector as V, Matrix, Euler
@@ -13,14 +14,14 @@ def group(n):
 def obj(n,data):
  ob=bpy.data.objects.new(n,data);col.objects.link(ob);return ob
 def light(pos,power,color,r=.1,tgt=None):
- l=bpy.data.lights.new('Glow','AREA' if tgt is not None else 'POINT');l.energy=power;l.color=color;o=obj('Practical',l);o.location=pos
- if tgt is None:l.shadow_soft_size=r
- else:l.shape='DISK';l.size=r;o.rotation_euler=(tgt-pos).to_track_quat('-Z','Y').to_euler()
+ l=shading.light('Glow','AREA' if tgt is not None else 'POINT',power,color,r)
+ o=obj('Practical',l);o.location=pos
+ if tgt is not None:o.rotation_euler=(tgt-pos).to_track_quat('-Z','Y').to_euler()
 warm=(1,.335,.053);ice=(.001,.87,1);blue=(.28,.55,1)
 s.world=bpy.data.worlds.new('Storm');s.world.use_nodes=True;s.world.node_tree.nodes['Background'].inputs[0].default_value=(.105,.145,.21,1)
 def mat(n,c,metal=0,r=.45,power=0,tex=0):
- m=bpy.data.materials.new(n);m.use_nodes=True;m.diffuse_color=(*c,1);nt=m.node_tree;add=nt.nodes.new;link=nt.links.new
- b=nt.nodes.get('Principled BSDF');b.inputs[0].default_value=(*c,1);b.inputs['Metallic'].default_value=metal;b.inputs['Roughness'].default_value=r
+ m,b=shading.principled(n,c,metal,r)
+ nt=m.node_tree;add=nt.nodes.new;link=nt.links.new
  if power:
   e=add('ShaderNodeEmission');e.inputs[0].default_value=(*c,1);e.inputs[1].default_value=power;link(e.outputs[0],nt.nodes.get('Material Output').inputs[0]);m.cycles.emission_sampling='NONE'
  if tex:
@@ -49,15 +50,16 @@ def flush(parent):
  mix.clear()
 def box(o,a,b,c,m=iron,e=0,u=X,v=Y,w=Z):
  x=u*a*.5;y=v*b*.5;z=w*c*.5
- mesh(m,[o+i*x+j*y+k*z for k in [-1,1] for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]],[(3,2,1,0),(4,5,6,7)]+[(i,(i+1)%4,4+(i+1)%4,4+i) for i in range(4)],e)
+ mesh(m,*geometry.box(o,x,y,z),e)
 def basis(d):
  d=d.normalized();u=(Z if abs(d.z)<.93 else X).cross(d).normalized();return u,d.cross(u),d
 def beam(a,b,w,h,m=iron,e=0):
  x,y,z=basis(b-a);box((a+b)/2,w,h,(b-a).length,m,e,x,y,z)
 def rod(a,b,r,m=iron,n=10,r2=None):
- x,y,d=basis(b-a);dirs=[cos(i*tau/n)*x+sin(i*tau/n)*y for i in range(n)]
- mesh(m,[a+t*r for t in dirs]+[b+t*(r if r2==None else r2) for t in dirs],[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],0,n>7)
- mesh(m,[a+t*r for t in dirs]+[b+t*(r if r2==None else r2) for t in dirs],[range(n-1,-1,-1),range(n,2*n)])
+ x,y,d=basis(b-a)
+ vs,sides,caps=geometry.rod(a,b,x,y,r,n,r2)
+ mesh(m,vs,sides,0,n>7)
+ mesh(m,vs,caps)
 def path(ps,w,m,n=8):
  for a,b in zip(ps,ps[1:]):rod(a,b,w,m,n)
 def ring(o,x,y,r,w,m,n=32):
@@ -73,7 +75,7 @@ O=V();P=lambda x,y,z:V((x,y,z))
 def node(name,p=O,parent=None):
  o=obj(name,None);o.location=p;o.parent=parent;o.empty_display_size=.086;return o
 def grid(rows,m,sm=True,loop=False):
- n=len(rows[0]);mesh(m,sum(rows,[]),[(a*n+i,a*n+(i+1)%n,(a+1)*n+(i+1)%n,(a+1)*n+i) for a in range(len(rows)-1) for i in range(n if loop else n-1)],0,sm)
+ mesh(m,*geometry.grid(rows,loop),0,sm)
 def plate(vs,d,m,b=.0):
  n=len(vs);mesh(m,vs+[q+d for q in vs],[range(n-1,-1,-1),range(n,n*2)]+[(j,(j+1)%n,(j+1)%n+n,j+n) for j in range(n)],b)
 def cyl(o,d,r,l,m,n=20):rod(o-d*l*.5,o+d*l*.5,r,m,n)
@@ -516,7 +518,7 @@ def setkey(o,*fields):
  for k in fields:o.keyframe_insert(k,frame=frame)
 M=2812.27;ms=M-4*79;dt=1/240;wheel=list(hubs)
 speed=dist=z=roll=pitch=vz=vr=vp=0
-omega={k:0 for k in wheel};wheelZ=omega.copy();wheelV=omega.copy();trvl=omega.copy()
+omega={k:0 for k in wheel};corners={k:suspension.Corner(suspension.SHAKEDOWN,k[0]<0) for k in wheel};trvl=omega.copy()
 gear=0;gears=[4.696,2.985,2.146,1.769,1.52,1.275,1,.854,.689,.636];lastshift=-1
 logs=[]
 def torque(r):return interp(r,[(0,337),(1500,407),(3100,471),(4400,515),(5500,496),(6200,466),(6950,392)])
@@ -538,14 +540,8 @@ for num in range(8*240+1):
   k=(i,g);wx=i*L;wy=g*(ft if i<0 else rt)
   xxw=dist-wx*cos(yaw)+wy*sin(yaw);yyw=y+wx*sin(yaw)+wy*cos(yaw)
   track=max(road(xxw+h,yyw)-h*h/(2*R0) for h in [-.21,-.14,-.07,0,.07,.14,.21])
-  gap=wheelZ[k]-z+pitch*wx-roll*wy
-  vel=wheelV[k]-vz+vp*wx-vr*wy
-  cap=.20066 if i<0 else .22098
-  # progressive stops, greater rebound damping
-  force=(58700 if i<0 else 53900)*gap+vel*(4260 if vel>0 else 5730)+copysign(295000*max(0,abs(gap)-cap*.68),gap)
-  tyre=max(-M*9.81*.25,387000*(track-wheelZ[k])-1030*wheelV[k])
-  wheelV[k]+=(tyre-force)*dt/79;wheelZ[k]+=wheelV[k]*dt
-  trvl[k]=max(-cap,min(cap,wheelZ[k]-z+pitch*wx-roll*wy))
+  sprung=z-pitch*wx+roll*wy
+  force,trvl[k],load=corners[k].step(dt,track,sprung,vz-vp*wx+vr*wy,M*9.81*.25)
   F+=force;Tx+=wy*force;Ty-=wx*force
   omega[k]-=speed*(1+wy*curve)*dt/R0
  vz+=F/ms*dt;vr+=(Tx-21500*roll-3610*vr)/1420*dt;vp+=Ty/4850*dt

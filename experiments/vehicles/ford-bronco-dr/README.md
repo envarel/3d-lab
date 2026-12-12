@@ -21,4 +21,4 @@ Review Ford design, tire markings, sponsor graphics and livery. Keep this experi
 
 ## Off-road variant
 
-[Ridge Run](ridge/) extends the Bronco with the 13-second rough course that supplies the baked input to Red Canyon. Its solver is separate from the eight-second version. Both use inferred mechanical values and simplified tire contact. Do not use either for engineering decisions.
+[Ridge Run](ridge/) extends the Bronco with the 13-second rough course that supplies the baked input to Red Canyon. Both versions share a wheel solver with different tuning and integration rates. Both use inferred mechanical values and simplified tire contact. Do not use either for engineering decisions.

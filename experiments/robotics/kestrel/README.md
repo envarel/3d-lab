@@ -2,7 +2,7 @@
 
 ![Preview](../../../gallery/kestrel.webp)
 
-Rigged hover robot. See src/README.md for the clip list. Run the reduced mesh generator in a separate scratch folder.
+Rigged hover robot. See src/README.md for the clip list. Add `--glb` to rebuild both resolutions.
 
 Open [the primary Blender file](blender/Kestrel.blend) after pulling Git LFS.
 From the repository root run the following to rebuild in an isolated directory.

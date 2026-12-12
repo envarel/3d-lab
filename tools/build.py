@@ -13,7 +13,7 @@ FORD = RECIPES['ford-bronco-dr'].parent
 RIDGE = FORD / 'ridge'
 
 
-def build(target):
+def build(target, glb=False, ridge=None):
     if target == 'ridge':
         source = RIDGE
         steps = ['build.py', 'Bronco-DR.blend fix.py', 'Ridge.blend extract.py',
@@ -31,19 +31,46 @@ def build(target):
     shutil.copytree(source / 'src', job, dirs_exist_ok=True)
     (job / 'film').mkdir()
     if target == 'red-canyon':
-        shutil.copyfile(RIDGE / 'blender/Bronco-Ridge.blend', job / 'in.blend')
+        shutil.copyfile(ridge or RIDGE / 'blender/Bronco-Ridge.blend', job / 'in.blend')
+    outputs = ['Kestrel.glb'] if target == 'kestrel' else []
+    if glb:
+        step, output = {
+            'kestrel': ('Build_LOD1.py', 'Kestrel_LOD1.glb'),
+            'ford-bronco-dr': ('Bronco-DR.blend export.py', 'Bronco-DR.glb'),
+            'ridge': ('Ridge.blend export.py', 'Stage.glb'),
+            'red-canyon': (result + ' export.py', 'Red-Canyon.glb'),
+        }[target]
+        steps.append(step)
+        outputs.append(output)
     env = dict(os.environ, PWD=str(job), SAVE='1', SIZE='100', SPP='24', SHOTS='')
     for step in steps:
         *scene, script = step.split()
         subprocess.run(['blender', '-b', '--factory-startup', '--disable-autoexec',
-                        *[str(job / name) for name in scene], '-t', '4', '--python-exit-code', '1', '-P', str(job / script)],
+                        *[str(job / name) for name in scene], '-t', '4', '--python-exit-code', '1',
+                        '--python-expr', f'import sys; sys.path.insert(0, {str(ROOT)!r})',
+                        '-P', str(job / script)],
                        check=True, cwd=job, env=env)
     if not (job / result).is_file():
         raise FileNotFoundError(job / result)
+    subprocess.run(['blender', '-b', '--factory-startup', '--disable-autoexec',
+                    job / result, '--python-exit-code', '1', '-P', ROOT / 'tools/check_scene.py'],
+                   check=True, cwd=job, env=env)
     print('Created', job / result)
+    for output in outputs:
+        from glb import validate
+        validate(job / output)
+    return job / result
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('target', choices=[*RECIPES, 'ridge'])
-    build(parser.parse_args().target)
+    parser.add_argument('target', choices=[*RECIPES, 'ridge', 'all'])
+    parser.add_argument('--glb', action='store_true', help='Export animated GLBs including Kestrel LOD1')
+    args = parser.parse_args()
+    if args.target == 'all':
+        rebuilt = build('ridge', args.glb)
+        build('red-canyon', args.glb, rebuilt)
+        build('ford-bronco-dr', args.glb)
+        build('kestrel', args.glb)
+    else:
+        build(args.target, args.glb)

@@ -1,3 +1,4 @@
+from shared import geometry, shading, suspension
 import bpy,os,math,random as R
 from math import *
 from mathutils import Vector as V, Matrix, Euler
@@ -13,14 +14,14 @@ def group(n):
 def obj(n,data):
  ob=bpy.data.objects.new(n,data);col.objects.link(ob);return ob
 def light(pos,power,color,r=.1,tgt=None):
- l=bpy.data.lights.new('Glow','AREA' if tgt is not None else 'POINT');l.energy=power;l.color=color;o=obj('Practical',l);o.location=pos
- if tgt is None:l.shadow_soft_size=r
- else:l.shape='DISK';l.size=r;o.rotation_euler=(tgt-pos).to_track_quat('-Z','Y').to_euler()
+ l=shading.light('Glow','AREA' if tgt is not None else 'POINT',power,color,r)
+ o=obj('Practical',l);o.location=pos
+ if tgt is not None:o.rotation_euler=(tgt-pos).to_track_quat('-Z','Y').to_euler()
 warm=(1,.335,.053);ice=(.001,.87,1);blue=(.28,.55,1)
 s.world=bpy.data.worlds.new('Storm');s.world.use_nodes=True;s.world.node_tree.nodes['Background'].inputs[0].default_value=(.105,.145,.21,1)
 def mat(n,c,metal=0,r=.45,power=0,tex=0):
- m=bpy.data.materials.new(n);m.use_nodes=True;m.diffuse_color=(*c,1);nt=m.node_tree;add=nt.nodes.new;link=nt.links.new
- b=nt.nodes.get('Principled BSDF');b.inputs[0].default_value=(*c,1);b.inputs['Metallic'].default_value=metal;b.inputs['Roughness'].default_value=r
+ m,b=shading.principled(n,c,metal,r)
+ nt=m.node_tree;add=nt.nodes.new;link=nt.links.new
  if power:
   e=add('ShaderNodeEmission');e.inputs[0].default_value=(*c,1);e.inputs[1].default_value=power;link(e.outputs[0],nt.nodes.get('Material Output').inputs[0]);m.cycles.emission_sampling='NONE'
  if tex:
@@ -49,15 +50,16 @@ def flush(parent):
  mix.clear()
 def box(o,a,b,c,m=iron,e=0,u=X,v=Y,w=Z):
  x=u*a*.5;y=v*b*.5;z=w*c*.5
- mesh(m,[o+i*x+j*y+k*z for k in [-1,1] for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]],[(3,2,1,0),(4,5,6,7)]+[(i,(i+1)%4,4+(i+1)%4,4+i) for i in range(4)],e)
+ mesh(m,*geometry.box(o,x,y,z),e)
 def basis(d):
  d=d.normalized();u=(Z if abs(d.z)<.93 else X).cross(d).normalized();return u,d.cross(u),d
 def beam(a,b,w,h,m=iron,e=0):
  x,y,z=basis(b-a);box((a+b)/2,w,h,(b-a).length,m,e,x,y,z)
 def rod(a,b,r,m=iron,n=10,r2=None):
- x,y,d=basis(b-a);dirs=[cos(i*tau/n)*x+sin(i*tau/n)*y for i in range(n)]
- mesh(m,[a+t*r for t in dirs]+[b+t*(r if r2==None else r2) for t in dirs],[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],0,n>7)
- mesh(m,[a+t*r for t in dirs]+[b+t*(r if r2==None else r2) for t in dirs],[range(n-1,-1,-1),range(n,2*n)])
+ x,y,d=basis(b-a)
+ vs,sides,caps=geometry.rod(a,b,x,y,r,n,r2)
+ mesh(m,vs,sides,0,n>7)
+ mesh(m,vs,caps)
 def path(ps,w,m,n=8):
  for a,b in zip(ps,ps[1:]):rod(a,b,w,m,n)
 def ring(o,x,y,r,w,m,n=32):
@@ -73,7 +75,7 @@ O=V();P=lambda x,y,z:V((x,y,z))
 def node(name,p=O,parent=None):
  o=obj(name,None);o.location=p;o.parent=parent;o.empty_display_size=.086;return o
 def grid(rows,m,sm=True,loop=False):
- n=len(rows[0]);mesh(m,sum(rows,[]),[(a*n+i,a*n+(i+1)%n,(a+1)*n+(i+1)%n,(a+1)*n+i) for a in range(len(rows)-1) for i in range(n if loop else n-1)],0,sm)
+ mesh(m,*geometry.grid(rows,loop),0,sm)
 def plate(vs,d,m,b=.0):
  n=len(vs);mesh(m,vs+[q+d for q in vs],[range(n-1,-1,-1),range(n,n*2)]+[(j,(j+1)%n,(j+1)%n+n,j+n) for j in range(n)],b)
 def cyl(o,d,r,l,m,n=20):rod(o-d*l*.5,o+d*l*.5,r,m,n)
@@ -507,34 +509,16 @@ dustdata=[]
 
 import csv
 L=1.47447;ft=.93599;rt=.93091;R0=.4699
-def step(a,b,x):
- t=max(0,min(1,(x-a)/(b-a)));return t*t*t*(10-15*t+6*t*t)
-def centre(x):return 1.52*step(0,29,x)-2.8*step(61,94,x)+2.7*step(134,174,x)
-def ramp(x,w):
- if x<-w:return 0
- if x>w:return x
- return .25/w*(x+w)**2
-def crest(x,start,peak,end,h):
- return h*((ramp(x-start,6)-ramp(x-peak,1.65))/(peak-start)-(ramp(x-peak,1.65)-ramp(x-end,7))/(end-peak))
-def road(x,y):
- a=y-centre(x)
- z=4.7*step(1,32,x)+crest(x,32,46,70,2.24)+3.45*step(65,95,x)+crest(x,95,112,144,3.15)-5.6*step(150,191,x)
- z+=.013*sin(1.6*x+.88*y)+.005*sin(x*3.4-.8*y)
- z*=1 if x>8 else step(1,8,x)
- z+=.13*sin(.89*x+1.38*a)*step(5,10,x)*(1-step(20,27,x))
- z+=.075*sin(1.02*x-1.4*a)*step(66,70,x)*(1-step(82,90,x))
- z+=.083*sin(.91*x+.83*a)*step(140,147,x)*(1-step(163,171,x))
- z+=step(2.25,6,abs(a))*(.65+.33*sin(x*.9+y)+.52*sin(x*.36-.8*y)+.36*sin(y*2.46+1.255*x))
- return z
+from shared.ridge import centre, road, step
 def pathdata(x):
  a=centre(x-.14);b=centre(x+.14);c=centre(x)
  return c,-atan((b-a)/.28),-(b+a-2*c)/.0196
 M=2812.27;ms=M-4*79;dt=1/480;wheel=[(-1,-1),(-1,1),(1,-1),(1,1)]
 dist=z=roll=pitch=vz=vr=vp=0
 speed=10.5
-omega={k:0 for k in wheel};wheelZ=omega.copy();wheelV=omega.copy();trvl=omega.copy()
+omega={k:0 for k in wheel};corners={k:suspension.Corner(suspension.RIDGE,k[0]<0) for k in wheel};trvl=omega.copy()
 gear=0;gears=[4.696,2.985,2.146,1.769,1.52,1.275,1,.854,.689,.636];lastshift=-1
-logs=[];prev=omega.copy();contact=1;vis={};clearance={};loads={}
+logs=[];contact=1;vis={};clearance={};loads={}
 def torque(r):
  a=[(0,337),(1500,407),(3100,471),(4400,515),(5500,496),(6200,466),(6950,392),(10000,0)]
  for (x,y),(xx,yy) in zip(a,a[1:]):
@@ -560,14 +544,8 @@ for num in range(13*480+1):
   xxw=dist-dx*cos(yaw)+wy*sin(yaw);yyw=y+dx*sin(yaw)+wy*cos(yaw)
   track=max(road(xxw+h,yyw)-h*h/(2*R0) for h in [-.23,-.12,0,.12,.23])
   sprung=z-sin(pitch)*wx+sin(roll)*wy+.36*(1-cos(pitch))
-  gap=wheelZ[k]-sprung
-  vel=wheelV[k]-vz+vp*wx-vr*wy
-  cap=.20066 if i<0 else .22098
-  force=(62700 if i<0 else 58600)*gap+vel*(4910 if vel>0 else 6240)+copysign(260000*max(0,abs(gap)-cap*.71)+820000*max(0,abs(gap)-cap*.93),gap)
-  tyre=max(-M*9.81*.25,536000*(track-wheelZ[k])-1680*(wheelV[k]-(track-prev[k])/dt));prev[k]=track
-  loads[k]=tyre+M*9.81*.25
-  wheelV[k]+=(tyre-force)*dt/79;wheelZ[k]+=wheelV[k]*dt
-  trvl[k]=max(-cap,min(cap,wheelZ[k]-sprung))
+  force,trvl[k],load=corners[k].step(dt,track,sprung,vz-vp*wx+vr*wy,M*9.81*.25)
+  loads[k]=load
   vis[k]=max(sprung+trvl[k],track-.018)
   clearance[k]=vis[k]-track
   F+=force;Tx+=wy*force;Ty-=wx*force

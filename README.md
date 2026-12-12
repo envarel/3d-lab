@@ -22,6 +22,7 @@ Select an image above to open its project guide. Open a scene under `blender/` i
 - [Developer setup and rebuilds](docs/DEVELOPMENT.md)
 - [Instructions for AI coding agents](AGENTS.md)
 - [Architecture and data flow](docs/ARCHITECTURE.md)
+- [Phase 2 shared tools and automated GLB builds](docs/PHASE-2.md)
 - [Phase 1 review](docs/PHASE-1.md)
 - [Contributing](CONTRIBUTING.md) · [Credits](CREDITS.md) · [Asset terms](ASSET-LICENSE.md)
 

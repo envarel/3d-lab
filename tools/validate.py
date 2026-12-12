@@ -5,7 +5,6 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import struct
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,12 +22,8 @@ def inspect_asset(path):
         header = f.read(20)
         require(not header.startswith(b'version https://'), f'Fetch LFS for {path}')
         if ext == '.glb':
-            magic, version, total, size, kind = struct.unpack('<4sIII4s', header)
-            require((magic, version, total, kind) == (b'glTF', 2, path.stat().st_size, b'JSON'), path)
-            info = json.loads(f.read(size))
-            require(info.get('meshes') and info.get('animations'), path)
-            if path.name.startswith('Kestrel'):
-                require(len(info['animations']) == 18 and info.get('skins'), path)
+            from glb import validate
+            validate(path)
         elif ext == '.mp4':
             data = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0',
                 '-show_entries', 'stream=width,height,r_frame_rate,nb_frames', '-of', 'json', path])
@@ -56,7 +51,7 @@ def main():
             require(p.is_file(), p)
         for step in m['steps']:
             require((folder/'src'/step.split()[-1]).is_file(), step)
-    for folder in ('tools','experiments','renderers'):
+    for folder in ('tools','experiments','renderers','shared','tests'):
         for f in (ROOT/folder).rglob('*.py'):
             ast.parse(f.read_text(),filename=str(f))
     for md in [*ROOT.glob('*.md'),*(ROOT/'docs').glob('*.md'),*(ROOT/'experiments').rglob('*.md')]:

@@ -1,3 +1,4 @@
+from shared import geometry, shading
 import bpy,bmesh,os,sys,math,random
 from math import *
 from mathutils import Vector as V,Matrix as M,Quaternion
@@ -21,9 +22,8 @@ for f in ['Wear','Finish','Etch']:
  if f!='Wear':im.colorspace_settings.name='Non-Color'
 mats=[]
 def material(n,col,metal=0,r=.4,emit=0):
- m=bpy.data.materials.new(n);mats.append(m);m.diffuse_color=(*col,1);m.use_nodes=True
- nt=m.node_tree;add=nt.nodes.new;link=nt.links.new;b=nt.nodes['Principled BSDF']
- b.inputs[0].default_value=(*col,1);b.inputs['Metallic'].default_value=metal;b.inputs['Roughness'].default_value=r
+ m,b=shading.principled(n,col,metal,r);mats.append(m)
+ nt=m.node_tree;add=nt.nodes.new;link=nt.links.new
  if emit:
   b.inputs['Emission Color'].default_value=(*col,1);b.inputs['Emission Strength'].default_value=emit
  elif r>.19:
@@ -62,11 +62,7 @@ def mesh(v,f,m,b=0,smooth=False):
  for face in f:
   fs.append(tuple(i+j for j in face));ms.append(m);sm.append(smooth)
 def grid(rows,m,loop=False,smooth=True,b=0):
- n=len(rows[0]);f=[]
- for i in range(len(rows)-1):
-  for j in range(n if loop else n-1):
-   a=i*n+j;d=i*n+(j+1)%n;f.append((a,d,d+n,a+n))
- mesh(sum(rows,[]),f,m,b,smooth)
+ mesh(*geometry.grid(rows,loop),m,b,smooth)
 def lathe(c,d,profile,m,n=32,start=0,end=tau):
  u,v,d=basis(d);full=abs(end-start-tau)<.0001
  dirs=[polar(start+(end-start)*j/n,u,v) for j in range(n if full else n+1)]
@@ -519,7 +515,7 @@ s=scene
 s.world=bpy.data.worlds.new('Hangar');s.world.use_nodes=True;s.world.node_tree.nodes['Background'].inputs[0].default_value=(.24,.22,.207,1)
 def aim(o):o.rotation_euler=(V((0,0,1.24))-o.location).to_track_quat('-Z','Y').to_euler()
 def light(n,pos,w,l,h,c):
- d=bpy.data.lights.new(n,'AREA');d.energy=w;d.shape='RECTANGLE';d.size=l;d.size_y=h;d.color=c;o=bpy.data.objects.new(n,d);scene.collection.objects.link(o);o.location=pos;aim(o)
+ d=shading.light(n,'AREA',w,c,l,h);o=bpy.data.objects.new(n,d);scene.collection.objects.link(o);o.location=pos;aim(o)
 light('Key',(-3,-4,5),300,3,3,(1,.84,.7));light('Panel',(3,-2,3.7),190,1.2,3,(.82,.9,1));light('Rim',(1,2,4),370,3,.8,(1,.87,.74));light('Kicker',(-3,2,1.6),135,2,2,(.78,.86,1))
 bpy.ops.mesh.primitive_plane_add(size=2000);floor=bpy.context.object;floor.name='Studio';floor.data.materials.append(mats[material('Backdrop',(.205,.17,.15),0,.18)])
 floor.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.81
@@ -551,7 +547,8 @@ s.render.filepath='//Kestrel.png'
 bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('Kestrel.blend'))
 bpy.ops.object.select_all(action='DESELECT')
 rig.select_set(True);bot.select_set(True);bpy.context.view_layer.objects.active=rig
-bpy.ops.export_scene.gltf(filepath=os.path.abspath("Kestrel.glb"),export_format='GLB',use_selection=True,export_animations=True,export_animation_mode='ACTIONS',export_frame_range=False,export_force_sampling=True,export_frame_step=2,export_tangents=True,export_optimize_animation_size=True)
+from shared.export import write_glb
+write_glb('Kestrel.glb', 'ACTIONS', export_frame_range=False, export_frame_step=2, export_tangents=True)
 # Normalize clip times and preserve the linear tints of multiplied base textures.
 import struct,json
 from pathlib import Path

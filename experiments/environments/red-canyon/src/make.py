@@ -1,25 +1,8 @@
+from shared import shading
 from math import *
 import csv
 L=1.47447;ft=.93599;rt=.93091;R0=.4699
-def step(a,b,x):
- t=max(0,min(1,(x-a)/(b-a)));return t*t*t*(10-15*t+6*t*t)
-def centre(x):return 1.52*step(0,29,x)-2.8*step(61,94,x)+2.7*step(134,174,x)
-def ramp(x,w):
- if x<-w:return 0
- if x>w:return x
- return .25/w*(x+w)**2
-def crest(x,start,peak,end,h):
- return h*((ramp(x-start,6)-ramp(x-peak,1.65))/(peak-start)-(ramp(x-peak,1.65)-ramp(x-end,7))/(end-peak))
-def road(x,y):
- a=y-centre(x)
- z=4.7*step(1,32,x)+crest(x,32,46,70,2.24)+3.45*step(65,95,x)+crest(x,95,112,144,3.15)-5.6*step(150,191,x)
- z+=.013*sin(1.6*x+.88*y)+.005*sin(x*3.4-.8*y)
- z*=1 if x>8 else step(1,8,x)
- z+=.13*sin(.89*x+1.38*a)*step(5,10,x)*(1-step(20,27,x))
- z+=.075*sin(1.02*x-1.4*a)*step(66,70,x)*(1-step(82,90,x))
- z+=.083*sin(.91*x+.83*a)*step(140,147,x)*(1-step(163,171,x))
- z+=step(2.25,6,abs(a))*(.65+.33*sin(x*.9+y)+.52*sin(x*.36-.8*y)+.36*sin(y*2.46+1.255*x))
- return z
+from shared.ridge import centre, road, step
 import bpy,os,random as rng,numpy as np,bmesh
 from mathutils import Vector as V,noise
 from functools import lru_cache
@@ -56,8 +39,8 @@ def node(k,x=0,y=0):
 def link(x,y):nt.links.new(x,y)
 def base(n,c,r=.84):
  global nt
- m=bpy.data.materials.new(n);m.diffuse_color=(*c,1);m.use_nodes=True;nt=m.node_tree
- b=nt.nodes['Principled BSDF'];b.inputs[0].default_value=(*c,1);b.inputs['Roughness'].default_value=r;b.location=(490,0);nt.nodes['Material Output'].location=(1190,0);return m,b
+ m,b=shading.principled(n,c,roughness=r);nt=m.node_tree
+ b.location=(490,0);nt.nodes['Material Output'].location=(1190,0);return m,b
 def haze(b):
  camera=node('CameraData',450,420);a=node('MapRange',685,420)
  link(camera.outputs['View Distance'],a.inputs[0]);a.inputs[1].default_value=10;a.inputs[2].default_value=197;a.inputs[4].default_value=.87
@@ -261,7 +244,7 @@ for j in range(320):
  grow(x,y,brush,R(.29,.98))
 for light in bpy.data.lights:
  if light.type=='AREA':light.energy*=.14
-sun=bpy.data.objects['Late light'];sun.rotation_euler=V((.84,.31,-.58)).to_track_quat('-Z','Y').to_euler();sun.data.energy=4.5;sun.data.angle=.028;sun.data.color=(1,.829,.654)
+sun=bpy.data.objects['Late light'];sun.rotation_euler=V((.84,.31,-.58)).to_track_quat('-Z','Y').to_euler();shading.illuminate(sun.data,4.5,(1,.829,.654));sun.data.angle=.028
 nt=s.world.node_tree;nt.nodes.clear()
 tex=node('TexEnvironment',-450,0);tex.image=image('sky.hdr');bg=node('Background',-120,0);bg.inputs[1].default_value=.87;link(tex.outputs[0],bg.inputs[0])
 coord=node('TexCoord',-1010,0);rot=node('Mapping',-787,0);rot.inputs[2].default_value.z=2.46
