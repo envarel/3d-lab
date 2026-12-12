@@ -36,7 +36,7 @@ def arrays(doc, data):
         yield values
 
 
-def inspect(doc, data, name):
+def inspect(doc, data, name, *, static=False):
     buffers = list(arrays(doc, data))
 
     def get(i):
@@ -63,6 +63,9 @@ def inspect(doc, data, name):
             check(part.get('mode',4) == 4 and idx.dtype.kind == 'u' and idx.shape[1] == 1
                   and len(idx)%3 == 0 and idx.max() < len(pos), 'Invalid triangle indices')
             triangles += len(idx)//3
+    if static:
+        check(triangles and not doc.get('animations'), 'Expected static geometry')
+        return triangles
     check(triangles and doc['animations'], 'Missing geometry or animation')
     if name.startswith('Kestrel'):
         check(doc.get('skins') and len(doc['animations']) == len(CLIPS) and

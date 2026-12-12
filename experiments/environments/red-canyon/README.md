@@ -13,6 +13,10 @@ python3 tools/build.py red-canyon
 
 The generator sequence is make.py → final.py. See [setup](../../../docs/DEVELOPMENT.md) for dependencies and output differences.
 
+## Developer kit
+
+[Download ZIP](../../../packages/red-canyon.zip) · [Inspect metadata](../../../packages/red-canyon.json) · [Import and rebuild guide](../../../docs/PHASE-3.md)
+
 ## Sources and review
 
 [Ridge Run](../../vehicles/ford-bronco-dr/ridge/) and [texture credits](../../../THIRD_PARTY.md).

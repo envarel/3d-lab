@@ -1,0 +1,615 @@
+{
+  "asset": "kestrel",
+  "release": false,
+  "review": "pending",
+  "units": "metres",
+  "axes": "Z up in Blender, Y up in GLB",
+  "bounds_blender": {
+    "level": 1,
+    "min": [
+      -1.2430219650268555,
+      -0.6724387407302856,
+      0.1681029498577118
+    ],
+    "max": [
+      1.2430219650268555,
+      0.42331117391586304,
+      2.391059160232544
+    ]
+  },
+  "dimensions_m": [
+    2.48604,
+    1.09575,
+    2.22296
+  ],
+  "dependency": null,
+  "lods": [
+    {
+      "file": "LOD0.glb",
+      "triangles": 125008,
+      "placed_triangles": 125008,
+      "bytes": 16563432
+    },
+    {
+      "file": "LOD1.glb",
+      "triangles": 50468,
+      "placed_triangles": 50468,
+      "bytes": 9701524
+    },
+    {
+      "file": "LOD2.glb",
+      "triangles": 17101,
+      "placed_triangles": 17101,
+      "bytes": 6436792
+    },
+    {
+      "file": "LOD3.glb",
+      "triangles": 6989,
+      "placed_triangles": 6989,
+      "bytes": 5423248
+    }
+  ],
+  "parts": [
+    {
+      "file": "parts/impeller.glb",
+      "triangles": 972,
+      "placed_triangles": 972,
+      "bytes": 4321232
+    },
+    {
+      "file": "parts/nacelle.glb",
+      "triangles": 10220,
+      "placed_triangles": 10220,
+      "bytes": 4789968
+    },
+    {
+      "file": "parts/hull.glb",
+      "triangles": 12904,
+      "placed_triangles": 12904,
+      "bytes": 5006296
+    }
+  ],
+  "textures": [
+    {
+      "source": "Etch.png",
+      "role": "normal",
+      "color_space": "linear",
+      "size": [
+        1024,
+        1024
+      ],
+      "variants": [
+        "textures/1K/Etch.png"
+      ]
+    },
+    {
+      "source": "Finish.png",
+      "role": "roughness G, metallic B",
+      "color_space": "linear",
+      "size": [
+        1024,
+        1024
+      ],
+      "variants": [
+        "textures/1K/Finish.png"
+      ]
+    },
+    {
+      "source": "Wear.png",
+      "role": "base color",
+      "color_space": "sRGB",
+      "size": [
+        1024,
+        1024
+      ],
+      "variants": [
+        "textures/1K/Wear.png"
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "name": "Hover",
+      "channels": 19,
+      "seconds": 3.0
+    },
+    {
+      "name": "Rotors",
+      "channels": 2,
+      "seconds": 1.0
+    },
+    {
+      "name": "Startup",
+      "channels": 19,
+      "seconds": 2.0
+    },
+    {
+      "name": "Shutdown",
+      "channels": 19,
+      "seconds": 2.0
+    },
+    {
+      "name": "Scan",
+      "channels": 19,
+      "seconds": 3.0
+    },
+    {
+      "name": "Cruise",
+      "channels": 19,
+      "seconds": 2.0
+    },
+    {
+      "name": "Reverse",
+      "channels": 19,
+      "seconds": 2.0
+    },
+    {
+      "name": "Bank_L",
+      "channels": 19,
+      "seconds": 2.0
+    },
+    {
+      "name": "Bank_R",
+      "channels": 19,
+      "seconds": 2.0
+    },
+    {
+      "name": "Boost",
+      "channels": 19,
+      "seconds": 1.5
+    },
+    {
+      "name": "Dodge_L",
+      "channels": 19,
+      "seconds": 1.0
+    },
+    {
+      "name": "Dodge_R",
+      "channels": 19,
+      "seconds": 1.0
+    },
+    {
+      "name": "Guard",
+      "channels": 19,
+      "seconds": 2.0
+    },
+    {
+      "name": "Grasp",
+      "channels": 19,
+      "seconds": 2.0
+    },
+    {
+      "name": "Sweep",
+      "channels": 19,
+      "seconds": 1.2
+    },
+    {
+      "name": "Iris_Pulse",
+      "channels": 19,
+      "seconds": 1.5
+    },
+    {
+      "name": "Stagger",
+      "channels": 19,
+      "seconds": 1.0
+    },
+    {
+      "name": "Power_Loss",
+      "channels": 19,
+      "seconds": 2.0
+    }
+  ],
+  "materials": [
+    {
+      "doubleSided": true,
+      "name": "Porcelain | flight ceramic",
+      "normalTexture": {
+        "index": 0,
+        "scale": 0.5600000023841858
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 1
+        },
+        "metallicFactor": 0.28999999165534973,
+        "metallicRoughnessTexture": {
+          "index": 2
+        },
+        "roughnessFactor": 0.4147999882698059,
+        "baseColorFactor": [
+          0.6800000071525574,
+          0.5600000023841858,
+          0.4399999976158142,
+          1.0
+        ]
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Rescue orange",
+      "normalTexture": {
+        "index": 3,
+        "scale": 0.5600000023841858
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 4
+        },
+        "metallicFactor": 0.3400000035762787,
+        "metallicRoughnessTexture": {
+          "index": 5
+        },
+        "roughnessFactor": 0.3903999924659729,
+        "baseColorFactor": [
+          0.9800000190734863,
+          0.20499999821186066,
+          0.013000000268220901,
+          1.0
+        ]
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Black titanium",
+      "normalTexture": {
+        "index": 6,
+        "scale": 0.5600000023841858
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 7
+        },
+        "metallicFactor": 0.7900000214576721,
+        "metallicRoughnessTexture": {
+          "index": 8
+        },
+        "roughnessFactor": 0.4025999903678894,
+        "baseColorFactor": [
+          0.10499999672174454,
+          0.09200000017881393,
+          0.08699999749660492,
+          1.0
+        ]
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Brushed nickel",
+      "normalTexture": {
+        "index": 9,
+        "scale": 0.5600000023841858
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 10
+        },
+        "metallicFactor": 0.8799999952316284,
+        "metallicRoughnessTexture": {
+          "index": 11
+        },
+        "roughnessFactor": 0.3537999987602234,
+        "baseColorFactor": [
+          0.41999998688697815,
+          0.3799999952316284,
+          0.3269999921321869,
+          1.0
+        ]
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Carbon",
+      "normalTexture": {
+        "index": 12,
+        "scale": 0.5600000023841858
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 13
+        },
+        "metallicFactor": 0.47999998927116394,
+        "metallicRoughnessTexture": {
+          "index": 14
+        },
+        "roughnessFactor": 0.5246000289916992,
+        "baseColorFactor": [
+          0.02199999988079071,
+          0.020999999716877937,
+          0.024000000208616257,
+          1.0
+        ]
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Rubber",
+      "normalTexture": {
+        "index": 15,
+        "scale": 0.5600000023841858
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 16
+        },
+        "metallicFactor": 0.11999999731779099,
+        "metallicRoughnessTexture": {
+          "index": 17
+        },
+        "roughnessFactor": 0.6710000038146973,
+        "baseColorFactor": [
+          0.007000000216066837,
+          0.006000000052154064,
+          0.00800000037997961,
+          1.0
+        ]
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Anodized copper",
+      "normalTexture": {
+        "index": 18,
+        "scale": 0.5600000023841858
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 19
+        },
+        "metallicFactor": 0.7900000214576721,
+        "metallicRoughnessTexture": {
+          "index": 20
+        },
+        "roughnessFactor": 0.3659999966621399,
+        "baseColorFactor": [
+          0.49000000953674316,
+          0.20399999618530273,
+          0.057999998331069946,
+          1.0
+        ]
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Optical black",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.013000000268220901,
+          0.008999999612569809,
+          0.009999999776482582,
+          1.0
+        ],
+        "metallicFactor": 0.5,
+        "roughnessFactor": 0.15000000596046448
+      }
+    },
+    {
+      "doubleSided": true,
+      "emissiveFactor": [
+        1,
+        0.26499998569488525,
+        0.0010000000474974513
+      ],
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 4
+        }
+      },
+      "name": "Amber",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1.0,
+          0.26499998569488525,
+          0.0010000000474974513,
+          1.0
+        ],
+        "metallicFactor": 0.18000000715255737,
+        "roughnessFactor": 0.20999999344348907
+      }
+    },
+    {
+      "doubleSided": true,
+      "emissiveFactor": [
+        1,
+        0.41999998688697815,
+        0.003000000026077032
+      ],
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 6
+        }
+      },
+      "name": "Filament",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1.0,
+          0.41999998688697815,
+          0.003000000026077032,
+          1.0
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.20000000298023224
+      }
+    },
+    {
+      "doubleSided": true,
+      "emissiveFactor": [
+        0.0020000000949949026,
+        0.6399999856948853,
+        1
+      ],
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 5
+        }
+      },
+      "name": "Ion",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.0020000000949949026,
+          0.6399999856948853,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.15000000596046448,
+        "roughnessFactor": 0.2199999988079071
+      }
+    },
+    {
+      "doubleSided": true,
+      "emissiveFactor": [
+        0.15000000596046448,
+        0.9599999785423279,
+        1
+      ],
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 7
+        }
+      },
+      "name": "Arc",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.15000000596046448,
+          0.9599999785423279,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.15000000596046448,
+        "roughnessFactor": 0.20000000298023224
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Oxide",
+      "normalTexture": {
+        "index": 21,
+        "scale": 0.5600000023841858
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 22
+        },
+        "metallicFactor": 0.6399999856948853,
+        "metallicRoughnessTexture": {
+          "index": 23
+        },
+        "roughnessFactor": 0.3416000008583069,
+        "baseColorFactor": [
+          0.006000000052154064,
+          0.125,
+          0.1850000023841858,
+          1.0
+        ]
+      }
+    }
+  ],
+  "texture_slots": [
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 2
+    },
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 2
+    },
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 2
+    },
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 2
+    },
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 2
+    },
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 2
+    },
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 2
+    },
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 2
+    }
+  ],
+  "image_names": [
+    "Etch",
+    "Wear",
+    "Finish"
+  ],
+  "collision": {
+    "file": "collision.glb",
+    "triangles": 12,
+    "placed_triangles": 12,
+    "bytes": 1868
+  }
+}

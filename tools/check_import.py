@@ -11,10 +11,10 @@ def check_import(path):
     scene = bpy.context.scene
     if 'FINISHED' not in status or not bpy.data.actions or not bpy.data.meshes:
         raise RuntimeError(f'Incomplete import of {path}')
-    if path.name.startswith('Kestrel'):
+    if path.name.startswith('Kestrel') or path.parent.name == 'kestrel':
         if len(bpy.data.actions) != 18 or len(bpy.data.armatures) != 1:
             raise ValueError(f'Missing actions or rig in {path}')
-    if path.name in ('Red-Canyon.glb', 'Stage.glb'):
+    if path.name in ('Red-Canyon.glb', 'Stage.glb') or path.parent.name == 'red-canyon':
         root = scene.objects['Path • metres']
         scene.frame_set(0)
         start = root.matrix_world.translation.copy()

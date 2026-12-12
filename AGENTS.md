@@ -15,3 +15,7 @@ Read README.md, docs/DEVELOPMENT.md and the target experiment's README and exper
 3. Read [the framework guide](docs/PHASE-2.md) before changing shared modules. Run `python3 -m unittest discover -s tests` and `python3 tools/build.py all --glb` for shared changes. Compare both Drive.csv files with tools/telemetry.py after dynamics changes. Run python3 tools/validate.py and the relevant build. Run python3 tools/validate.py --full with hydrated assets. Compare a representative frame and report any skipped checks.
 4. Inspect binary differences before replacing a packed scene. Keep large files in LFS. Update only affected SHA-256 entries after reviewing regenerated assets. Preserve source URLs and credit notices.
 5. Summarize changed files, reproducible commands, observed output, visual differences and remaining uncertainties. Never describe a baked motion clip as verified physical testing.
+
+## Editing asset kits
+
+Read [Phase 3](docs/PHASE-3.md) before changing exports or budgets. Keep kit changes engine-independent. Run the packager for every affected asset and review the static imports, animated levels and previews. Keep the ZIP in Git LFS and the matching metadata in plain JSON. Test from the packaged files. A generator change alone does not refresh a kit.

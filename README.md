@@ -7,6 +7,14 @@ Private development archive for three Blender experiments. Models, generation sc
 | [![Kestrel](gallery/kestrel.webp)](experiments/robotics/kestrel/) | [![Bronco](gallery/ford-bronco-dr.webp)](experiments/vehicles/ford-bronco-dr/) | [![Canyon](gallery/red-canyon.webp)](experiments/environments/red-canyon/) |
 | 18 clips, two mesh resolutions | Suspension, steering and drivetrain studies | 13-second desert sequence with six camera views |
 
+## Download an asset
+
+Each private kit includes the editable Blender scene, four animated GLBs, static FBX and OBJ snapshots, textures, collision meshes, separate parts and previews. See the [asset guide](docs/PHASE-3.md) for triangle budgets, map channels and animation timing.
+
+| Kestrel | Ford Bronco DR | Red Canyon |
+| --- | --- | --- |
+| [Download ZIP](packages/kestrel.zip) · [Metadata](packages/kestrel.json) | [Download ZIP](packages/ford-bronco-dr.zip) · [Metadata](packages/ford-bronco-dr.json) | [Download ZIP](packages/red-canyon.zip) · [Metadata](packages/red-canyon.json) |
+
 ## Start here
 
 Install Git LFS before cloning. If already cloned, run the following from the root.

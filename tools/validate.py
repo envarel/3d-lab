@@ -24,6 +24,9 @@ def inspect_asset(path):
         if ext == '.glb':
             from glb import validate
             validate(path)
+        elif ext == '.zip':
+            from kit_checks import check_zip
+            check_zip(path)
         elif ext == '.mp4':
             data = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0',
                 '-show_entries', 'stream=width,height,r_frame_rate,nb_frames', '-of', 'json', path])
@@ -42,6 +45,9 @@ def main():
     args = parser.parse_args()
     catalog = list(ROOT.glob('experiments/*/*/experiment.json'))
     require(len(catalog) == len(EXPECTED) and {p.parent.name for p in catalog} == EXPECTED, catalog)
+    inventory = (ROOT/'assets.sha256').read_text().splitlines()
+    kits = {line.split('  ',1)[1] for line in inventory if line.endswith('.zip')}
+    require(kits == {f'packages/{asset}.zip' for asset in EXPECTED}, 'Kit checksum coverage')
     for path in catalog:
         folder = path.parent
         m = json.loads(path.read_text())
@@ -49,6 +55,10 @@ def main():
         require(m['dependency'] in EXPECTED | {None}, path)
         for p in [folder/'README.md', folder/'blender'/m['scene'],ROOT/'gallery'/(folder.name+'.webp')]:
             require(p.is_file(), p)
+        from kit_checks import check_manifest
+        kit = ROOT/'packages'/folder.name
+        require(kit.with_suffix('.zip').is_file(), kit)
+        check_manifest(json.loads(kit.with_suffix('.json').read_bytes()),folder.name)
         for step in m['steps']:
             require((folder/'src'/step.split()[-1]).is_file(), step)
     for folder in ('tools','experiments','renderers','shared','tests'):
@@ -59,10 +69,11 @@ def main():
             if not dest.startswith(('https://','http://','#')):
                 require((md.parent/dest.split('#')[0]).exists(), (md,dest))
     if args.full:
-        for line in (ROOT/'assets.sha256').read_text().splitlines():
+        for line in inventory:
             digest, relative = line.split('  ',1)
             file = ROOT / relative
-            require(hashlib.sha256(file.read_bytes()).hexdigest()==digest, relative)
+            with file.open('rb') as f:
+                require(hashlib.file_digest(f, 'sha256').hexdigest()==digest, relative)
             inspect_asset(file)
     print('OK',sorted(EXPECTED),'full' if args.full else 'catalog')
 

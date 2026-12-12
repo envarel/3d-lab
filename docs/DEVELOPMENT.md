@@ -17,6 +17,10 @@ Add `--glb` for animated exports. Kestrel always produces the primary GLB and ad
 
 A standalone Canyon build reads the tracked Ridge scene. Run `python3 tools/build.py all --glb` to use a freshly built Ridge and verify all five GLBs. See [the framework guide](PHASE-2.md) for outputs and telemetry checks. Source package notes under src describe earlier distributions.
 
+## Package an asset
+
+See [Phase 3](PHASE-3.md) for the additional Node.js and Pillow setup, export tiers, validation and review procedure. Downloaded kits need no npm dependencies.
+
 ## Verify
 
 ```sh

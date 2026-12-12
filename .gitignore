@@ -7,3 +7,5 @@ __pycache__/
 .env*
 .venv/
 *.zip
+node_modules/
+!/packages/*.zip
