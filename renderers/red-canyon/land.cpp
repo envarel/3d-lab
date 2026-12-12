@@ -9,7 +9,9 @@ vector<LV> land;
 vector<LT> faces;
 vector<V> pp;
 unsigned char images[3][2048*2048*3];
-int ns=16384,nh=4096;
+constexpr int ns=16384,nh=4096;
+constexpr size_t sunmapPixels=static_cast<size_t>(ns)*nh;
+static_assert(sunmapPixels <= INT_MAX, "Shadow map offsets must fit signed pixel indices");
 vector<float> sunmap;
 V sunuv(V a){return {(a.x+1.448f*a.z+232)*60,(a.y+.5345f*a.z+15)*60,a.z};}
 void mapshadow(V a,V b,V c){
@@ -55,7 +57,7 @@ void landscape(){
  }}
  chunks.push_back({a,end,mn,mx,(lo+hi)*.5f,sqrtf(dot(hi-lo,hi-lo))*.5f});}
  }
- fclose(f);pp.resize(land.size());sunmap.resize(ns*nh,-100);
+ fclose(f);pp.resize(land.size());sunmap.resize(sunmapPixels,-100);
  for(auto t:faces)mapshadow(land[t.i].p,land[t.j].p,land[t.k].p);
  fprintf(stderr,"Landscape %zu %zu\n",land.size(),faces.size());
 }
