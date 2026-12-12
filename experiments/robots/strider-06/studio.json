@@ -1,0 +1,181 @@
+{
+  "asset": "strider-06",
+  "title": "Strider 06",
+  "version": "1.0.0",
+  "format": "studio",
+  "formats": [
+    "BLEND",
+    "GLB",
+    "MP4"
+  ],
+  "description": "Six-legged robot with binocular optics, articulated hands and a rotating torso. Try Walk.Travel for four forward strides or Grasp for finger articulation.",
+  "scene": "blender/Strider06.blend",
+  "renders": [
+    "Hero.png",
+    "Front.png",
+    "Side.png",
+    "Rear.png",
+    "Optics.png"
+  ],
+  "fps": 30,
+  "frames": 360,
+  "units": "meters",
+  "release": false,
+  "review": "pending",
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Envarel 3D Lab",
+    "source": "https://github.com/envarel/3d-lab",
+    "scope": "Original Envarel asset content to the extent of rights held",
+    "excludes": [
+      "third-party content",
+      "trademark rights",
+      "software",
+      "developer documentation"
+    ],
+    "terms": "ASSET-LICENSE.md",
+    "notices": "THIRD_PARTY.md"
+  },
+  "sources": "THIRD_PARTY.md",
+  "defaultAction": "Showcase",
+  "joints": 77,
+  "levels": [
+    {
+      "file": "exports/Strider06.glb",
+      "triangles": 446910,
+      "placed_triangles": 446910,
+      "bytes": 33026904
+    }
+  ],
+  "dimensions_m": [
+    4.144000053405762,
+    3.411226749420166,
+    3.055605411529541
+  ],
+  "materials": [
+    "01 | field olive",
+    "02 | faded enamel",
+    "03 | deep lichen",
+    "04 | parkerized steel",
+    "05 | turned titanium",
+    "06 | elastomer",
+    "07 | polished rods",
+    "08 | cadmium yellow",
+    "09 | bone stencil",
+    "10 | abraded edges",
+    "11 | coated optics",
+    "12 | recess",
+    "14 | iris",
+    "15 | lens reflection",
+    "16 | braided lines"
+  ],
+  "animations": [
+    {
+      "name": "Showcase",
+      "seconds": 12.0,
+      "frames": 360,
+      "loop": true
+    },
+    {
+      "name": "Compress",
+      "seconds": 3.2,
+      "frames": 96,
+      "loop": true
+    },
+    {
+      "name": "Grasp",
+      "seconds": 2.6,
+      "frames": 78,
+      "loop": true
+    },
+    {
+      "name": "Hustle",
+      "seconds": 0.7666666666666667,
+      "frames": 23,
+      "loop": true
+    },
+    {
+      "name": "Idle",
+      "seconds": 5.0,
+      "frames": 150,
+      "loop": true
+    },
+    {
+      "name": "Reach.L",
+      "seconds": 3.4,
+      "frames": 102,
+      "loop": true
+    },
+    {
+      "name": "Reach.R",
+      "seconds": 3.4,
+      "frames": 102,
+      "loop": true
+    },
+    {
+      "name": "Reverse",
+      "seconds": 1.4,
+      "frames": 42,
+      "loop": true
+    },
+    {
+      "name": "Standby",
+      "seconds": 4.5,
+      "frames": 135,
+      "loop": true
+    },
+    {
+      "name": "Strafe.L",
+      "seconds": 1.4,
+      "frames": 42,
+      "loop": true
+    },
+    {
+      "name": "Strafe.R",
+      "seconds": 1.4,
+      "frames": 42,
+      "loop": true
+    },
+    {
+      "name": "Survey",
+      "seconds": 4.4,
+      "frames": 132,
+      "loop": true
+    },
+    {
+      "name": "Turn.L",
+      "seconds": 1.5,
+      "frames": 45,
+      "loop": true
+    },
+    {
+      "name": "Turn.R",
+      "seconds": 1.5,
+      "frames": 45,
+      "loop": true
+    },
+    {
+      "name": "Walk",
+      "seconds": 1.2,
+      "frames": 36,
+      "loop": true
+    },
+    {
+      "name": "Walk.Travel",
+      "seconds": 4.8,
+      "frames": 144,
+      "loop": false
+    },
+    {
+      "name": "Wave",
+      "seconds": 3.8,
+      "frames": 114,
+      "loop": true
+    }
+  ],
+  "deliverables": [
+    "exports/Strider06.glb",
+    "exports/Motion.mp4"
+  ]
+}

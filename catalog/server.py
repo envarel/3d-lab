@@ -97,14 +97,19 @@ def routes(local=False):
         data = json.loads(meta.read_bytes())
         archive = ROOT/'packages'/f'{slug}.zip'
         ready = zipfile.is_zipfile(archive)
-        runtime = slug=='bay-horse' and data.get('levels')
+        runtime = slug in ('bay-horse', 'strider-06') and data.get('levels')
         if runtime:
             data.update(lods=data['levels'],format='skinned',collision=None)
             if ready:
-                for i in range(4):
-                    entry=f'exports/Bay-LOD{i}.glb'
-                    members[f'/{slug}/{entry}']=archive,entry
-                members[f'/{slug}/previews/animation.mp4']=archive,'exports/Actions.mp4'
+                if slug == 'strider-06':
+                    entries = ['exports/Strider06.glb']
+                    video = 'exports/Motion.mp4'
+                else:
+                    entries = [f'exports/Bay-LOD{i}.glb' for i in range(4)]
+                    video = 'exports/Actions.mp4'
+                for entry in entries:
+                    members[f'/{slug}/{entry}'] = archive, entry
+                members[f'/{slug}/previews/animation.mp4'] = archive, video
         index.append(dict(data, category=CATEGORIES[slug], parts=[], clips=data.get('animations', []),
                           available=ready, size=archive.stat().st_size if ready else 0))
         files[f'/{slug}.json'] = meta

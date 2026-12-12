@@ -14,7 +14,10 @@ RIDGE = FORD / 'ridge'
 
 
 def build(target, glb=False, ridge=None, *, source_dir=None, parameters=None):
-    if target == 'ridge':
+    if target == 'strider-06':
+        source = ROOT / 'experiments/robots/strider-06'
+        steps, result = ['animate.py'], 'Strider06.blend'
+    elif target == 'ridge':
         source = RIDGE
         steps = ['build.py', 'Bronco-DR.blend fix.py', 'Ridge.blend extract.py',
                  'Ridge.blend finish.py']
@@ -35,7 +38,10 @@ def build(target, glb=False, ridge=None, *, source_dir=None, parameters=None):
     if target == 'red-canyon':
         shutil.copyfile(ridge or RIDGE / 'blender/Bronco-Ridge.blend', job / 'in.blend')
     outputs = ['Kestrel.glb'] if target == 'kestrel' else []
-    if glb:
+    if target == 'strider-06':
+        steps.append('normalize.py')
+        outputs.append('Strider06.glb')
+    elif glb:
         step, output = {
             'kestrel': ('Build_LOD1.py', 'Kestrel_LOD1.glb'),
             'ford-bronco-dr': ('Bronco-DR.blend export.py', 'Bronco-DR.glb'),
@@ -66,7 +72,7 @@ def build(target, glb=False, ridge=None, *, source_dir=None, parameters=None):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('target', choices=[*RECIPES, 'ridge', 'all'])
+    parser.add_argument('target', choices=[*RECIPES, 'strider-06', 'ridge', 'all'])
     parser.add_argument('--glb', action='store_true', help='Export animated GLBs including Kestrel LOD1')
     args = parser.parse_args()
     if args.target == 'all':

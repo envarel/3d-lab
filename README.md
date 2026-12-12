@@ -14,6 +14,8 @@ Private development archive for Blender assets organized by [category](experimen
 
 **[Bay Horse](experiments/animals/bay-horse/)** · Animals · [Seven-clip preview](experiments/animals/bay-horse/exports/Actions.mp4) · [Rigged horse kit](packages/bay-horse.zip) · [LOD 1 GLB](experiments/animals/bay-horse/exports/Bay-LOD1.glb) · [Metadata](experiments/animals/bay-horse/studio.json)
 
+**[Strider 06](experiments/robots/strider-06/)** · Robots · [Motion preview](experiments/robots/strider-06/exports/Motion.mp4) · [Blender kit](packages/strider-06.zip) · [Animated GLB](experiments/robots/strider-06/exports/Strider06.glb) · [Metadata](experiments/robots/strider-06/studio.json)
+
 ## Browse the 3D catalog
 
 Search assets, play animations, switch detail levels and inspect components in the [local viewer](docs/PHASE-4.md). Run these commands from the repository root.

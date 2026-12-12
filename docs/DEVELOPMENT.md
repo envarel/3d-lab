@@ -17,6 +17,10 @@ Add `--glb` for animated exports. Kestrel always produces the primary GLB and ad
 
 A standalone Canyon build reads the tracked Ridge scene. Run `python3 tools/build.py all --glb` to use a freshly built Ridge and verify all five GLBs. See [the framework guide](PHASE-2.md) for outputs and telemetry checks. Source package notes under src describe earlier distributions.
 
+## Rebuild Strider 06
+
+Run `python3 tools/build.py strider-06` to build the scene and animated GLB. See [the robot guide](../experiments/robots/strider-06/README.md) for preview and packaging steps. Like the horse, this studio is separate from the shared batch.
+
 ## Rebuild the skinned horse
 
 Run `python3 experiments/animals/bay-horse/src/runtime/BuildRuntime.py` from the hydrated repository. See the [horse build and verification notes](../experiments/animals/bay-horse/README.md) for dependencies and animation checks. This standalone pipeline is separate from the shared `all --glb` batch.

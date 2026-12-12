@@ -19,6 +19,19 @@ def check(browser, url):
                             headers={'Range':'bytes=0-99'}).status == 206
     page.wait_for_selector('#player:visible')
     assert page.locator('#clip option').count() == 18
+    page.select_option('#category',label='Robots')
+    page.click('[data-asset="strider-06"]')
+    page.wait_for_function("document.querySelectorAll('#clip option').length===17")
+    assert page.locator('[data-level]').count() == 1
+    assert page.get_attribute('.model-link','href') == '/strider-06/exports/Strider06.glb'
+    page.select_option('#clip',label='Wave')
+    page.screenshot(path=Path('build')/'strider-desktop.png')
+    page.set_viewport_size({'width':390,'height':840})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.screenshot(path=Path('build')/'strider-mobile.png',full_page=True)
+    page.set_viewport_size({'width':1120,'height':690})
+    page.click('#film')
+    page.wait_for_function("document.querySelector('video').readyState>=2")
     page.select_option('#category',label='Animals')
     page.click('[data-asset="bay-horse"]')
     page.wait_for_function("document.querySelectorAll('#clip option').length===7")
