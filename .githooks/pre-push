@@ -1,0 +1,13 @@
+#!/bin/sh
+# Opt-in local guard. Preserve Git LFS's ref list, including deletions.
+set -eu
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+cat >"$tmp"
+while read -r local_ref local_oid remote_ref remote_oid; do
+    case "$local_oid" in
+        *[!0]*) python3 tools/preflight.py --ref "$local_oid" </dev/null ;;
+        *) if [ "$remote_ref" = refs/heads/main ]; then echo 'Refusing main deletion' >&2; exit 1; fi ;;
+    esac
+done <"$tmp"
+git lfs pre-push "$@" <"$tmp"
