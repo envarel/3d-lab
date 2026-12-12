@@ -19,3 +19,7 @@ Read README.md, docs/DEVELOPMENT.md and the target experiment's README and exper
 ## Editing asset kits
 
 Read [Phase 3](docs/PHASE-3.md) before changing exports or budgets. Keep kit changes engine-independent. Run the packager for every affected asset and review the static imports, animated levels and previews. Keep the ZIP in Git LFS and the matching metadata in plain JSON. Test from the packaged files. A generator change alone does not refresh a kit.
+
+## Local catalog
+
+Read [Phase 4](docs/PHASE-4.md) for catalog changes. Preserve loopback binding and explicit file routes. Avoid third-party network requests at runtime. Keep view-only material adjustments separate from downloadable files. Run the browser check with hydrated packages and inspect the results at desktop and mobile widths.

@@ -21,6 +21,10 @@ A standalone Canyon build reads the tracked Ridge scene. Run `python3 tools/buil
 
 See [Phase 3](PHASE-3.md) for the additional Node.js and Pillow setup, export tiers, validation and review procedure. Downloaded kits need no npm dependencies.
 
+## Inspect the catalog
+
+See [Phase 4](PHASE-4.md) for local setup, browser testing and the differences between the viewer and downloaded GLBs.
+
 ## Verify
 
 ```sh

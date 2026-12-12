@@ -1,0 +1,76 @@
+"""Optional headless integration test. Requires Python Playwright and Chromium."""
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+
+def check(browser, url):
+    errors = []
+    page = browser.new_page(viewport={'width':1120, 'height':690})
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.set_default_timeout(90000)
+    page.goto(url)
+    assert page.request.get(url+'README.md').status == 404
+    assert page.request.head(url+'kestrel.zip').status == 200
+    assert page.request.get(url+'kestrel/previews/turntable.mp4',
+                            headers={'Range':'bytes=0-99'}).status == 206
+    page.wait_for_selector('#player:visible')
+    assert page.locator('#clip option').count() == 18
+    page.fill('#query','impeller')
+    assert page.locator('.card').count() == 1
+    page.fill('#query','')
+    page.select_option('#clip',label='Rotors')
+    page.click('#play')
+    page.eval_on_selector('#time', "el=>{el.value=.6;el.dispatchEvent(new Event('input'))}")
+    assert '0.60 / 1.00' in page.inner_text('#clock')
+    page.click('#wire')
+    page.click('[data-piece="0"]')
+    page.wait_for_selector('#notice',state='hidden')
+    assert not page.is_visible('#player')
+    page.click('[data-level="3"]')
+    page.wait_for_selector('#player:visible')
+    page.click('#wire')
+    page.click('#film')
+    page.wait_for_function("document.querySelector('video').readyState>=2")
+    page.select_option('#which','turntable')
+    page.wait_for_function("document.querySelector('video').readyState>=2")
+    for name in ('ford-bronco-dr','red-canyon'):
+        page.click('[data-asset="'+name+'"]')
+        page.wait_for_selector('#player:visible')
+        page.click('#play')
+        page.click('#home')
+        assert page.locator('#clip option').count()==1
+        page.screenshot(path=Path("build")/(name+"-catalog.png"))
+        print('Loaded', name, flush=True)
+    page.set_viewport_size({'width':390,'height':840})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert not errors,errors
+    page.close()
+    page = browser.new_page()
+    page.add_init_script("HTMLCanvasElement.prototype.getContext=()=>null")
+    page.goto(url)
+    page.wait_for_selector('text=3D requires WebGL 2')
+    page.click('#film')
+    page.wait_for_function("document.querySelector('video').readyState>=2")
+    assert page.get_attribute('.download','href')=='/kestrel.zip'
+    page.close()
+
+
+if __name__ == '__main__':
+    Path('build').mkdir(exist_ok=True)
+    proc = subprocess.Popen([sys.executable,Path(__file__).with_name('server.py'),'--port','0'],
+                            stdout=subprocess.PIPE,text=True)
+    try:
+        url = proc.stdout.readline().strip().rstrip('/') + '/'
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
+                                         args=['--enable-unsafe-swiftshader'])
+            check(browser,url)
+            browser.close()
+            print('Catalog checks passed')
+    finally:
+        proc.terminate()
+        proc.wait()

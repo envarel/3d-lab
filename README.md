@@ -5,7 +5,19 @@ Private development archive for three Blender experiments. Models, generation sc
 | Kestrel | Ford Bronco DR | Red Canyon |
 | --- | --- | --- |
 | [![Kestrel](gallery/kestrel.webp)](experiments/robotics/kestrel/) | [![Bronco](gallery/ford-bronco-dr.webp)](experiments/vehicles/ford-bronco-dr/) | [![Canyon](gallery/red-canyon.webp)](experiments/environments/red-canyon/) |
-| 18 clips, two mesh resolutions | Suspension, steering and drivetrain studies | 13-second desert sequence with six camera views |
+| 18 clips, four packaged mesh resolutions | Suspension, steering and drivetrain studies | 13-second desert sequence with six camera views |
+
+## Browse the 3D catalog
+
+Search assets, play animations, switch detail levels and inspect components in the [local viewer](docs/PHASE-4.md). Run these commands from the repository root.
+
+```sh
+git lfs pull --include="packages/*.zip"
+npm ci --prefix catalog --ignore-scripts
+python3 catalog/server.py
+```
+
+Open [127.0.0.1:4310](http://127.0.0.1:4310) on the same computer. The catalog stays private and runs locally.
 
 ## Download an asset
 

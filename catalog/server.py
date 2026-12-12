@@ -1,0 +1,146 @@
+"""Serve only the private kit catalog and a fixed set of local dependencies."""
+import argparse
+import json
+import mimetypes
+import re
+import shutil
+import zipfile
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlsplit
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+MODULES = HERE / 'node_modules'
+ASSETS = {
+    'kestrel': ('Kestrel', 'Robotics', 'Twin-turbine hover drone with a 19-joint rig and articulated arms.'),
+    'ford-bronco-dr': ('Ford Bronco DR', 'Vehicles', 'Off-road race truck with animated steering, suspension and drivetrain.'),
+    'red-canyon': ('Red Canyon', 'Environments', 'Desert wash with sandstone mesas, native plants and a moving Bronco.'),
+}
+STATIC = {'/': HERE/'index.html', '/style.css': HERE/'style.css', '/app.js': HERE/'app.js',
+          '/viewer.js': HERE/'viewer.js', '/icons.js': MODULES/'lucide/dist/umd/lucide.min.js',
+          '/inter.woff2': MODULES/'@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
+          '/terms': ROOT/'ASSET-LICENSE.md'}
+for file in ('build/three.module.min.js','build/three.core.min.js',
+             'examples/jsm/loaders/GLTFLoader.js','examples/jsm/controls/OrbitControls.js',
+             'examples/jsm/environments/RoomEnvironment.js','examples/jsm/utils/BufferGeometryUtils.js'):
+    STATIC['/'+file] = MODULES/'three'/file
+
+
+def byte_range(header, size):
+    """Return the requested inclusive interval for single-range video seeks."""
+    match = re.fullmatch(r'bytes=(\d*)-(\d*)', header)
+    if match:
+        start, end = match.groups()
+        if not start and end and int(end)>0:
+            return max(0,size-int(end)),size-1
+        if start:
+            last = min(size-1,int(end)) if end else size-1
+            if int(start)<=last:
+                return int(start),last
+    raise ValueError('Unsupported range')
+
+
+def routes():
+    index, files, members = [], dict(STATIC), {}
+    for slug, (title, category, description) in ASSETS.items():
+        meta = ROOT/'packages'/f'{slug}.json'
+        archive = meta.with_suffix('.zip')
+        data = json.loads(meta.read_bytes())
+        ready = zipfile.is_zipfile(archive)
+        index.append(dict(data, title=title, category=category, description=description,
+                          available=ready, size=archive.stat().st_size if ready else 0))
+        files[f'/{slug}.webp'] = ROOT/'gallery'/f'{slug}.webp'
+        files[f'/{slug}.json'] = meta
+        if ready:
+            files[f'/{slug}.zip'] = archive
+            for entry in [*data['lods'], *data['parts'], data['collision']]:
+                name = slug+'/'+entry['file']
+                members['/'+name] = archive, name
+            for preview in ('turntable.mp4','animation.mp4','wireframe.png'):
+                name = slug+'/previews/'+preview
+                members['/'+name] = archive, name
+    return json.dumps(index).encode(), files, members
+
+
+class Handler(BaseHTTPRequestHandler):
+    def serve(self, head=False):
+        if self.headers.get('Host') not in {f'{h}:{self.server.server_port}' for h in ('localhost','127.0.0.1')}:
+            return self.send_error(403)
+        path = urlsplit(self.path).path
+        index, files, members = self.server.routes
+        try:
+            if path=='/assets':
+                self.headers_for('application/json',len(index))
+                if not head:
+                    self.wfile.write(index)
+            elif path in files:
+                with files[path].open('rb') as f:
+                    if path.endswith('.zip'):
+                        self.send_response(200)
+                        self.send_header('Content-Disposition',f'attachment; filename="{path[1:]}"')
+                        self.headers_for('application/zip',files[path].stat().st_size, sent=True)
+                    else:
+                        kind = 'text/plain' if path=='/terms' else mimetypes.guess_type(path)[0]
+                        self.headers_for(kind,files[path].stat().st_size)
+                    if not head:
+                        shutil.copyfileobj(f,self.wfile)
+            elif path in members:
+                archive, name = members[path]
+                with zipfile.ZipFile(archive) as z, z.open(name) as f:
+                    kind = 'model/gltf-binary' if name.endswith('.glb') else mimetypes.guess_type(name)[0]
+                    length = z.getinfo(name).file_size
+                    if name.endswith('.mp4') and 'Range' in self.headers:
+                        try:
+                            start,end = byte_range(self.headers['Range'],length)
+                        except ValueError:
+                            self.send_response(416)
+                            self.send_header('Content-Range', f'bytes */{length}')
+                            self.end_headers()
+                            return
+                        self.send_response(206)
+                        self.send_header('Content-Range', f'bytes {start}-{end}/{length}')
+                        self.headers_for(kind,end-start+1,sent=True)
+                        if not head:
+                            f.seek(start)
+                            self.wfile.write(f.read(end-start+1))
+                    else:
+                        self.headers_for(kind,length)
+                        if not head:
+                            shutil.copyfileobj(f,self.wfile)
+            else:
+                self.send_error(404)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        except (FileNotFoundError, KeyError, zipfile.BadZipFile):
+            self.send_error(404)
+
+    def headers_for(self, kind, size, sent=False):
+        if not sent:
+            self.send_response(200)
+        self.send_header('Content-Type',kind+'; charset=utf-8' if kind=='text/plain' else kind)
+        if kind=='video/mp4':
+            self.send_header('Accept-Ranges','bytes')
+        self.send_header('Content-Length',str(size))
+        self.send_header('Cache-Control','private, no-store')
+        self.send_header('Cross-Origin-Resource-Policy','same-origin')
+        self.send_header('X-Frame-Options','DENY')
+        self.end_headers()
+
+    def do_GET(self):
+        self.serve()
+
+    def do_HEAD(self):
+        self.serve(True)
+
+
+if __name__=='__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--port',type=int,default=4310)
+    args = parser.parse_args()
+    if not STATIC['/icons.js'].exists():
+        parser.error('Install dependencies with npm ci --prefix catalog --ignore-scripts')
+    with ThreadingHTTPServer(('127.0.0.1',args.port),Handler) as server:
+        server.routes = routes()
+        print(f'http://127.0.0.1:{server.server_port}',flush=True)
+        server.serve_forever()

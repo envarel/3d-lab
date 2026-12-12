@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envarel · 3D Lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports":{"three":"/build/three.module.min.js"}}</script>
+<script defer src="/icons.js"></script>
+<script type="module" src="/app.js"></script>
+<header>
+ <svg width="33" height="32" viewBox="0 0 36 32" fill="currentColor" aria-hidden="true"><path d="M9 2H36L32 9H5ZM5 12H28L24 19H1ZM1 22H28L24 29H0Z"/></svg>
+ <strong>Envarel</strong><span class="slash">/</span><b>3D Lab</b>
+ <span class="space"></span><span class="private"><i data-lucide="lock-keyhole"></i> Private</span>
+ <button id="help" title="Viewer guide" aria-label="Viewer guide"><i data-lucide="circle-help"></i></button>
+</header>
+<main>
+ <aside>
+  <div class="row"><h2>Asset library</h2><span id="count"></span></div>
+  <label class="search"><i data-lucide="search"></i><input type="search" id="query" placeholder="Search assets" aria-label="Search assets"><kbd>/</kbd></label>
+  <nav id="list" aria-label="Asset library"></nav>
+ </aside>
+ <section id="stage" aria-label="Model viewer">
+  <div id="display"></div>
+  <div class="bar">
+   <div class="modes">
+    <button id="model" aria-pressed="true"><i data-lucide="box"></i>3D view</button>
+    <button id="film" aria-pressed="false"><i data-lucide="film"></i>Preview</button>
+   </div>
+   <span class="space"></span>
+   <button id="full" title="Fullscreen" aria-label="Fullscreen"><i data-lucide="maximize"></i></button>
+  </div>
+  <div id="tools" hidden>
+   <button id="home" title="Reset view (R)" aria-label="Reset view"><i data-lucide="scan"></i></button>
+   <button id="spin" aria-pressed="false" title="Auto rotate" aria-label="Auto rotate"><i data-lucide="rotate-3d"></i></button>
+   <button id="wire" aria-pressed="false" title="Wireframe (W)" aria-label="Wireframe"><i data-lucide="triangle"></i></button>
+   <button id="grid" aria-pressed="true" title="Ground grid" aria-label="Ground grid"><i data-lucide="grid-3x3"></i></button>
+  </div>
+  <div id="notice" role="status">Opening library…</div>
+  <div id="player" hidden>
+   <div class="row"><select id="clip" aria-label="Animation"></select><span class="space"></span>
+   <button id="loop" aria-label="Loop playback" aria-pressed="true" title="Loop playback"><i data-lucide="repeat"></i></button>
+   <select id="rate" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+   <div class="row"><button id="play" aria-label="Pause"></button><input type="range" id="time" aria-label="Animation time" min="0" max="1" step="any" value="0"><output id="clock"></output></div>
+  </div>
+  <div id="videos" hidden><video controls playsinline loop muted></video><select id="which" aria-label="Preview type"><option value="animation">Animation</option><option value="turntable">Turntable</option></select></div>
+ </section>
+ <article id="detail"></article>
+</main>
+<dialog><div class="row"><h2>Viewer guide</h2><span class="space"></span><button id="close" aria-label="Close"><i data-lucide="x"></i></button></div>
+ <p>Drag to orbit, scroll or pinch to zoom, and right-drag or use two fingers to pan. Reset the view to return to the original framing.</p>
+ <p><kbd>/</kbd> Search &nbsp; <kbd>Space</kbd> Play or pause &nbsp; <kbd>R</kbd> Reset &nbsp; <kbd>W</kbd> Wireframe</p>
+ <p>LOD 0 has the most detail. Higher numbers load smaller meshes. Select a part to inspect it separately. Preview plays a recorded animation or turntable.</p>
+ <p>Private review only. <a href="/terms" target="_blank">Read asset terms ↗</a></p>
+</dialog>
+</html>

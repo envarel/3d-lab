@@ -1,0 +1,41 @@
+"""Check the local catalog contract without opening a browser or a port."""
+import json
+import unittest
+from unittest.mock import patch
+from catalog.server import ASSETS, routes, byte_range
+
+
+class CatalogTests(unittest.TestCase):
+    def test_metadata_with_lfs_pointers(self):
+        with patch('catalog.server.zipfile.is_zipfile', return_value=False):
+            data, files, members = routes()
+        self.assertEqual([a['asset'] for a in json.loads(data)], list(ASSETS))
+        self.assertTrue(all(not a['available'] for a in json.loads(data)))
+        self.assertFalse(members)
+        self.assertFalse(any(path.endswith('.zip') for path in files))
+        for slug in ASSETS:
+            self.assertIn('/'+slug+'.json', files)
+            self.assertIn('/'+slug+'.webp', files)
+
+    def test_media_ranges(self):
+        self.assertEqual(byte_range('bytes=5-',100),(5,99))
+        self.assertEqual(byte_range('bytes=-2',100),(98,99))
+        self.assertEqual(byte_range('bytes=20-200',100),(20,99))
+        for value in ('bytes=10-9','bytes=100-','bytes=-0'):
+            with self.assertRaises(ValueError):
+                byte_range(value,100)
+
+    def test_viewer_inventory(self):
+        with patch('catalog.server.zipfile.is_zipfile', return_value=True):
+            data, files, members = routes()
+        self.assertEqual(len(json.loads(data)),3)
+        self.assertEqual(len([k for k in members if '/LOD' in k]),12)
+        self.assertEqual(len([k for k in members if '/parts/' in k]),8)
+        for slug in ASSETS:
+            self.assertIn('/'+slug+'.zip', files)
+            self.assertIn('/'+slug+'/collision.glb', members)
+        for url, (path,entry) in members.items():
+            self.assertEqual(url,'/'+entry)
+            self.assertEqual(path.stem,entry.split('/')[0])
+            self.assertTrue(entry.endswith(('.glb','.mp4','.png')))
+        self.assertNotIn('/.git/config',files)
