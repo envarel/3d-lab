@@ -1,0 +1,9 @@
+/build/
+*.blend[0-9]*
+*.blend@
+__pycache__/
+*.pyc
+.DS_Store
+.env*
+.venv/
+*.zip

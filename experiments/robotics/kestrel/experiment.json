@@ -1,0 +1,11 @@
+{
+  "id": "kestrel",
+  "title": "Kestrel",
+  "scene": "Kestrel.blend",
+  "steps": [
+    "Build.py"
+  ],
+  "dependency": null,
+  "review": "pending",
+  "release": false
+}

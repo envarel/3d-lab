@@ -1,0 +1,12 @@
+{
+  "id": "ford-bronco-dr",
+  "title": "Ford Bronco DR \u00b7 Shakedown",
+  "scene": "Final.blend",
+  "steps": [
+    "build.py",
+    "Bronco-DR.blend finish.py"
+  ],
+  "dependency": null,
+  "review": "pending",
+  "release": false
+}

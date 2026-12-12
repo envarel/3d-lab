@@ -1,0 +1,20 @@
+# Red Canyon
+
+![Preview](../../../gallery/red-canyon.webp)
+
+The six-view desert environment inherits the Ridge Run vehicle and baked motion. Render frame 431 to inspect the second jump.
+
+Open [the primary Blender file](blender/Bronco-Red-Canyon.blend) after pulling Git LFS.
+From the repository root run the following to rebuild in an isolated directory.
+
+```sh
+python3 tools/build.py red-canyon
+```
+
+The generator sequence is make.py → final.py. See [setup](../../../docs/DEVELOPMENT.md) for dependencies and output differences.
+
+## Sources and review
+
+[Ridge Run](../../vehicles/ford-bronco-dr/ridge/) and [texture credits](../../../THIRD_PARTY.md).
+
+Review Ford design, tire markings, sponsor graphics and livery. Keep this experiment private pending review. See [asset policy](../../../ASSET-LICENSE.md).

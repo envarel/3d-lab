@@ -1,0 +1,24 @@
+# Ford Bronco DR · Shakedown
+
+![Preview](../../../gallery/ford-bronco-dr.webp)
+
+Eight-second vehicle dynamics study. The GLB stays in place. See src/README.txt for the original package notes. Telemetry is simulated.
+
+Open [the primary Blender file](blender/Final.blend) after pulling Git LFS.
+From the repository root run the following to rebuild in an isolated directory.
+
+```sh
+python3 tools/build.py ford-bronco-dr
+```
+
+The generator sequence is build.py → finish.py. See [setup](../../../docs/DEVELOPMENT.md) for dependencies and output differences.
+
+## Sources and review
+
+[Multimatic](https://www.multimatic.com/what-we-do/vehicle-development/ford-bronco-dr/) and [launch photos](https://www.netcarshow.com/ford/2023-bronco_dr/).
+
+Review Ford design, tire markings, sponsor graphics and livery. Keep this experiment private pending review. See [asset policy](../../../ASSET-LICENSE.md).
+
+## Off-road variant
+
+[Ridge Run](ridge/) extends the Bronco with the 13-second rough course that supplies the baked input to Red Canyon. Its solver is separate from the eight-second version. Both use inferred mechanical values and simplified tire contact. Do not use either for engineering decisions.

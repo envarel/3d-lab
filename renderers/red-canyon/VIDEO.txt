@@ -1,0 +1,40 @@
+RED CANYON  /  FORD BRONCO DR 22
+13 seconds at 60 fps · 1920 × 1080 · H.264 · silent
+
+Watch Red-Canyon-1080p60.mp4. To see the simulated telemetry and select
+slow motion, place the MP4 beside Telemetry.html and open the HTML file
+locally in your browser. The telemetry data is also available in Drive.csv.
+
+The native project is Bronco-Red-Canyon.blend in the same Drive folder.
+It opens on the wide canyon camera. The four stills were produced with
+Cycles and Open Image Denoise. The MP4 uses the supplied standalone CPU
+raster renderer with the evaluated wide camera, desert meshes, vehicle
+motion and load data. It approximates shading, atmospheric perspective,
+sky, motion blur, shadowing and wheel dust. It omits sound. The truck and
+road motion data were baked in the earlier Ridge Run simulation. These are
+illustrative dynamics with estimated parameters.
+
+Optional reproduction on x86-64 Linux
+Extract the renderer ZIP in a separate writable directory. The film folder
+includes all binary caches and texture data. Keep the directory structure.
+Install g++ with OpenMP support and FFmpeg with libx264. Run the following
+from the unpacked directory.
+
+bash movie.sh
+
+The command writes Red-Canyon-1080p60.mp4 and replaces an existing copy
+of that name in that directory. Progress is logged in film/progress.
+The renderer is specific to this project and expects the supplied cache
+layouts and dimensions. Use trusted inputs only.
+
+land.py is the optional Blender 4.3 export script for this scene's
+landscape and 780 camera poses. To refresh those two caches from an
+unchanged copy of the Blender file placed alongside land.py, run
+
+blender -b Bronco-Red-Canyon.blend --python-exit-code 1 -P land.py
+
+The vehicle geometry, motion, occlusion, contact data and textures are
+supplied as fixed caches. Blender's own render command is independent of
+this package and will use the project's Cycles materials and volumes.
+
+See description.txt for scene details and photographic asset credits.

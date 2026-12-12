@@ -1,0 +1,38 @@
+RED CANYON    /    FORD BRONCO DR    /    22
+
+Blender 4.3.2  •  Cycles  •  13 seconds  •  60 fps  •  metres
+Use scene 01 for the canyon run. Press Space to play or drag the timeline.
+Numpad 0 toggles the camera. Use Rendered view for lighting and materials.
+The scenery uses linked meshes and fully packed textures. No scripts or
+network connection are required. The ground is modeled for this course.
+
+01  Canyon run       Wide moving camera
+02  Rolling chassis  Exposed chassis
+03  Front travel     Low suspension camera
+04  Cockpit          Steering and race interior
+05  Ridge profile    Broadside tracking
+06  Chase            Closer chase camera
+
+Collections 20–24 hold the wash, sandstone, scree, desert vegetation and
+wide camera. The plants, road markers, rocks, cliffs and distant plateaus
+are mesh objects. Shader-based distance haze softens the distant cliffs.
+Use the outliner to hide collection 16 for renders without volumetric dust.
+The foreground bank was lowered for visibility from the camera side.
+This is a fictional landscape inspired by the American Southwest.
+The truck, its estimated dynamics, and the baked movement are from Ridge
+Run. The uphill approach, both airborne sections and the braking run use
+the same motion. The road surface has subtle visual relief. Altering it
+will not recalculate the animation. See Drive.csv in the Text Editor for
+the simulated data. The original Ridge Run package notes describe earlier
+deliverables and are superseded by this file.
+
+CC0 photographic assets from Poly Haven
+https://polyhaven.com/a/rocky_trail_02   Amal Kumar
+https://polyhaven.com/a/rock_face_03   Dario Barresi and Rico Cilliers
+https://polyhaven.com/a/rock_boulder_dry   Dimitrios Savva and Rico Cilliers
+https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky
+Greg Zaal and Jarod Guest
+
+Vehicle reference
+https://www.multimatic.com/what-we-do/vehicle-development/ford-bronco-dr/
+https://www.netcarshow.com/ford/2023-bronco_dr/

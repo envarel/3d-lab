@@ -1,0 +1,12 @@
+{
+  "id": "red-canyon",
+  "title": "Red Canyon",
+  "scene": "Bronco-Red-Canyon.blend",
+  "steps": [
+    "in.blend make.py",
+    "Red-Canyon.blend final.py"
+  ],
+  "dependency": "ford-bronco-dr",
+  "review": "pending",
+  "release": false
+}
