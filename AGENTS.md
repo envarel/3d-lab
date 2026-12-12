@@ -31,3 +31,7 @@ Read [Phase 4](docs/PHASE-4.md) for catalog changes. Preserve loopback binding a
 Read [Phase 5](docs/PHASE-5.md) and the local project instructions. Prefer a preset for parameter changes. Use an editable copy for source changes. Check the resolved JSON before executing trusted generators. Keep projects and generated jobs out of Git. Leave release false and review pending. Check the generated ZIP, clips, previews and local catalog entry. Report the exact recipe, job path and any visual limitations.
 
 Preserve [CC BY 4.0 metadata](asset-license.json) for original Envarel content, including derived kits and parts. Distinguish publication status from license permissions. Keep third-party terms and provenance intact. Code and developer documentation remain MIT.
+
+## Release preparation
+
+Read [the release checklist](docs/RELEASE.md) and [security policy](SECURITY.md). Run `python3 tools/preflight.py` on the committed revision. Check both commit identities before pushing. Keep the local backup outside the repository. Never revert to an old branch to restore metadata. A passing build does not authorize a release, a visibility change or a tag.

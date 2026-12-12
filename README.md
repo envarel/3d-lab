@@ -1,20 +1,32 @@
 # Envarel 3D Lab
 
-Private development archive for Blender assets organized by [category](experiments/). Models, generation scripts, rendered previews and validation tools live together. No public release has been approved.
+Six Blender asset studies for developers and artists. Download a single kit, open a scene in Blender 4.3.2 or inspect the animated GLBs in the local catalog. The viewer works without an engine. Each asset guide covers its own formats and limitations.
 
-**[Animals](experiments/animals/)** · **[Cars](experiments/cars/)** · **[Environments](experiments/environments/)** · **[Props](experiments/props/)** · **[Robots](experiments/robots/)**
+**v1.0.0 candidate** · [Release review](docs/RELEASE.md) · [Changes](CHANGELOG.md) · [Security](SECURITY.md) · [Asset rights](ASSET-LICENSE.md)
 
-| Cars · Ford Bronco DR | Environments · Red Canyon |
+| Robots · Kestrel | Robots · Strider 06 |
 | --- | --- |
-| [![Bronco](gallery/ford-bronco-dr.webp)](experiments/cars/ford-bronco-dr/) | [![Canyon](gallery/red-canyon.webp)](experiments/environments/red-canyon/) |
-| Suspension, steering and drivetrain studies | 13-second desert sequence with six camera views |
-| **Props · M4 Studio** | **Robots · Kestrel** |
-| [![M4 Studio](gallery/m4-studio.webp)](experiments/props/m4-studio/) | [![Kestrel](gallery/kestrel.webp)](experiments/robots/kestrel/) |
-| Eight-second camera study with three looks | 18 clips, four packaged mesh resolutions |
+| [![Kestrel](gallery/kestrel.webp)](experiments/robots/kestrel/) | [![Strider 06](gallery/strider-06.webp)](experiments/robots/strider-06/) |
+| [Kestrel kit](packages/kestrel.zip) · 18 clips and four detail levels | [Strider kit](packages/strider-06.zip) · 17 clips and one dense mesh |
+| **Animals · Bay Horse** | **Environments · Red Canyon** |
+| [![Bay Horse](gallery/bay-horse.webp)](experiments/animals/bay-horse/) | [![Red Canyon](gallery/red-canyon.webp)](experiments/environments/red-canyon/) |
+| [Bay Horse kit](packages/bay-horse.zip) · Seven clips and four detail levels | [Canyon kit](packages/red-canyon.zip) · 13-second sequence and six views |
+| **Cars · Ford Bronco DR** | **Props · M4 Studio** |
+| [![Bronco](gallery/ford-bronco-dr.webp)](experiments/cars/ford-bronco-dr/) | [![M4 Studio](gallery/m4-studio.webp)](experiments/props/m4-studio/) |
+| [Bronco kit](packages/ford-bronco-dr.zip) · Vehicle simulation and Ridge variant in the repository | [Studio kit](packages/m4-studio.zip) · Blender scene and still renders |
 
-**[Bay Horse](experiments/animals/bay-horse/)** · Animals · [Seven-clip preview](experiments/animals/bay-horse/exports/Actions.mp4) · [Rigged horse kit](packages/bay-horse.zip) · [LOD 1 GLB](experiments/animals/bay-horse/exports/Bay-LOD1.glb) · [Metadata](experiments/animals/bay-horse/studio.json)
+## Download one kit
 
-**[Strider 06](experiments/robots/strider-06/)** · Robots · [Motion preview](experiments/robots/strider-06/exports/Motion.mp4) · [Blender kit](packages/strider-06.zip) · [Animated GLB](experiments/robots/strider-06/exports/Strider06.glb) · [Metadata](experiments/robots/strider-06/studio.json)
+Select the ZIP above and use GitHub’s Download raw file button. For a selective checkout, install Git LFS first and run the following in a POSIX shell.
+
+```sh
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/envarel/3d-lab.git
+cd 3d-lab
+git lfs pull --include="packages/kestrel.zip"
+grep '  packages/kestrel.zip$' assets.sha256 | sha256sum -c -
+```
+
+Extract the archive with its directory structure intact. Read its credit and third-party notices before distribution. For full source rebuilds, fetch the remaining LFS files. See the [category index](experiments/) and [developer kit guide](docs/PHASE-3.md).
 
 ## Browse the 3D catalog
 
@@ -26,19 +38,9 @@ npm ci --prefix catalog --ignore-scripts
 python3 catalog/server.py
 ```
 
-Open [127.0.0.1:4310](http://127.0.0.1:4310) on the same computer. The catalog stays private and runs locally.
+Open [127.0.0.1:4310](http://127.0.0.1:4310) on the same computer. The catalog binds to loopback. Keep it off the public internet.
 
-## Download an asset
-
-**[M4 Studio](experiments/props/m4-studio/)** · Props · [Blender scene and both renders](packages/m4-studio.zip) · [Metadata](experiments/props/m4-studio/studio.json)
-
-Each multi-format kit includes the editable Blender scene, four animated GLBs, static FBX and OBJ snapshots, textures, collision meshes, separate parts and previews. See the [asset guide](docs/PHASE-3.md) for triangle budgets, map channels and animation timing.
-
-| Kestrel | Ford Bronco DR | Red Canyon |
-| --- | --- | --- |
-| [Download ZIP](packages/kestrel.zip) · [Metadata](packages/kestrel.json) | [Download ZIP](packages/ford-bronco-dr.zip) · [Metadata](packages/ford-bronco-dr.json) | [Download ZIP](packages/red-canyon.zip) · [Metadata](packages/red-canyon.json) |
-
-## Start here
+## Verify the full checkout
 
 Install Git LFS before cloning. If already cloned, run the following from the root.
 

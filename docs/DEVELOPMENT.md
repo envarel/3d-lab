@@ -56,3 +56,9 @@ For the software-rendered movie see [CPU preview](../renderers/red-canyon/README
 ## Create a local asset
 
 Follow the [Phase 5 guide](PHASE-5.md) for editable copies, parameter overrides, component extraction and validated local kits. Back up ignored project sources separately.
+
+## Local release checks
+
+Review the scripts in .githooks first. If this clone has no custom hook manager, enable the versioned hooks with `git config --local core.hooksPath .githooks`. This replaces the hook directory for this checkout and forwards LFS events to git-lfs. Merge with existing hooks manually if required. Use your GitHub no-reply email from your email settings. Keep the full Git history for the checks. Hydrate large files for full validation.
+
+After committing, run `python3 tools/preflight.py`. It checks the committed branch tip, including inventory digests for unsmudged LFS pointers. The hook checks outgoing revisions before passing the original ref list to Git LFS. Local hooks can be skipped, so use server protections as well. See [release review](RELEASE.md).
