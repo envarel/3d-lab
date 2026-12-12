@@ -26,7 +26,8 @@ def inspect_asset(path):
             validate(path)
         elif ext == '.zip':
             from kit_checks import check_zip
-            check_zip(path)
+            import studio
+            (studio.check if path.stem in studio.STUDIOS else check_zip)(path)
         elif ext == '.mp4':
             data = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0',
                 '-show_entries', 'stream=width,height,r_frame_rate,nb_frames', '-of', 'json', path])
@@ -46,8 +47,15 @@ def main():
     catalog = list(ROOT.glob('experiments/*/*/experiment.json'))
     require(len(catalog) == len(EXPECTED) and {p.parent.name for p in catalog} == EXPECTED, catalog)
     inventory = (ROOT/'assets.sha256').read_text().splitlines()
+    import studio
+    ids = EXPECTED | set(studio.STUDIOS)
+    require(len(ids)==len(catalog)+len(list(ROOT.glob('experiments/*/*/studio.json'))), 'Duplicate ID')
+    for slug,source in studio.STUDIOS.items():
+        studio.inputs(slug)
+        for p in [source/'README.md',ROOT/'gallery'/(slug+'.webp'),ROOT/'packages'/(slug+'.zip')]:
+            require(p.is_file(),p)
     kits = {line.split('  ',1)[1] for line in inventory if line.endswith('.zip')}
-    require(kits == {f'packages/{asset}.zip' for asset in EXPECTED}, 'Kit checksum coverage')
+    require(kits == {f'packages/{asset}.zip' for asset in ids}, 'Kit checksum coverage')
     for path in catalog:
         folder = path.parent
         m = json.loads(path.read_text())
@@ -76,7 +84,7 @@ def main():
             with file.open('rb') as f:
                 require(hashlib.file_digest(f, 'sha256').hexdigest()==digest, relative)
             inspect_asset(file)
-    print('OK',sorted(EXPECTED),'full' if args.full else 'catalog')
+    print('OK',sorted(ids),'full' if args.full else 'catalog')
 
 
 if __name__ == '__main__':

@@ -19,6 +19,15 @@ def check(browser, url):
                             headers={'Range':'bytes=0-99'}).status == 206
     page.wait_for_selector('#player:visible')
     assert page.locator('#clip option').count() == 18
+    page.select_option('#category',label='Props')
+    page.click('[data-asset="m4-studio"]')
+    page.click('[data-render="1"]')
+    page.wait_for_function("document.querySelector('#still').naturalWidth===1920")
+    assert page.get_attribute('.download','href')=='/m4-studio.zip'
+    page.screenshot(path=Path('build')/'m4-catalog.png')
+    page.select_option('#category','')
+    page.click('[data-asset="kestrel"]')
+    page.wait_for_selector('#player:visible')
     page.fill('#query','impeller')
     assert page.locator('[data-asset="kestrel"]').count() == 1
     assert page.locator('[data-asset="ford-bronco-dr"]').count() == 0

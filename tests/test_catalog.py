@@ -2,14 +2,14 @@
 import json
 import unittest
 from unittest.mock import patch
-from catalog.server import ASSETS, routes, byte_range
+from catalog.server import ASSETS, STUDIOS, routes, byte_range
 
 
 class CatalogTests(unittest.TestCase):
     def test_metadata_with_lfs_pointers(self):
         with patch('catalog.server.zipfile.is_zipfile', return_value=False):
             data, files, members = routes()
-        self.assertEqual([a['asset'] for a in json.loads(data)], list(ASSETS))
+        self.assertEqual([a['asset'] for a in json.loads(data)], list(ASSETS)+sorted(STUDIOS))
         self.assertTrue(all(not a['available'] for a in json.loads(data)))
         self.assertFalse(members)
         self.assertFalse(any(path.endswith('.zip') for path in files))
@@ -28,7 +28,10 @@ class CatalogTests(unittest.TestCase):
     def test_viewer_inventory(self):
         with patch('catalog.server.zipfile.is_zipfile', return_value=True):
             data, files, members = routes()
-        self.assertEqual(len(json.loads(data)),3)
+        self.assertEqual(len(json.loads(data)),len(ASSETS)+len(STUDIOS))
+        self.assertIn('/m4-studio/Classic.png',files)
+        self.assertIn('/m4-studio.zip',files)
+        self.assertEqual({a['asset']:a['category'] for a in json.loads(data)}['ford-bronco-dr'],'Cars')
         self.assertEqual(len([k for k in members if '/LOD' in k]),12)
         self.assertEqual(len([k for k in members if '/parts/' in k]),8)
         for slug in ASSETS:

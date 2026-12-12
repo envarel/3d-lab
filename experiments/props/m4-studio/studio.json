@@ -1,0 +1,31 @@
+{
+  "asset": "m4-studio",
+  "title": "M4 Studio",
+  "format": "studio",
+  "description": "Exterior prop study with an animated studio camera and cuts between static looks.",
+  "scene": "blender/M4.blend",
+  "renders": [
+    "Classic.png",
+    "Glass.png"
+  ],
+  "fps": 30,
+  "frames": 240,
+  "units": "arbitrary",
+  "release": false,
+  "review": "pending",
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Envarel 3D Lab",
+    "source": "https://github.com/envarel/3d-lab",
+    "scope": "Original Envarel asset content to the extent of rights held",
+    "excludes": [
+      "third-party content",
+      "trademark rights",
+      "software",
+      "developer documentation"
+    ],
+    "terms": "ASSET-LICENSE.md",
+    "notices": "THIRD_PARTY.md"
+  }
+}

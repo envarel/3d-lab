@@ -1,0 +1,13 @@
+# Asset categories
+
+| Category | Assets |
+| --- | --- |
+| [Animals](animals/) | No assets yet |
+| [Cars](cars/) | [Ford Bronco DR](cars/ford-bronco-dr/) including Ridge |
+| [Environments](environments/) | [Red Canyon](environments/red-canyon/) |
+| [Props](props/) | [M4 Studio](props/m4-studio/) |
+| [Robots](robots/) | [Kestrel](robots/kestrel/) |
+
+Use one folder per asset at `experiments/<category>/<asset-id>/`. Use lowercase plural category names and unique asset IDs. Add a category directory when needed. Keep variants beside the original. Link to dependencies instead of copying them. ZIPs and thumbnails use the same ID across categories.
+
+The browser reads the category from the parent folder. A generated kit uses experiment.json. A standalone Blender scene uses studio.json with a scene path, preview filenames, frame count, frame rate, source credits and licensing. See [M4 Studio](props/m4-studio/) for an example. Include Readme.txt, README.md, CREDITS.md, THIRD_PARTY.md, blender/ and exports/. Add a WebP thumbnail under gallery/ using the asset ID. Run `python3 tools/studio.py m4-studio` with the corresponding ID to package a standalone scene. Update assets.sha256 and run full validation.

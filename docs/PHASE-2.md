@@ -43,7 +43,7 @@ Keep the vehicle mass calculation consistent with any wheel mass change. Both re
 Use the printed job directories for the following examples. The telemetry comparison checks every column against the archive with an absolute tolerance of 0.000001 in the recorded units. Intentional tuning changes require reviewing the resulting differences.
 
 ```sh
-bronco=experiments/vehicles/ford-bronco-dr
+bronco=experiments/cars/ford-bronco-dr
 python3 tools/telemetry.py "$bronco/exports/Drive.csv" "$SHAKEDOWN_JOB/Drive.csv"
 python3 tools/telemetry.py "$bronco/ridge/exports/Drive.csv" "$RIDGE_JOB/Drive.csv"
 python3 tools/glb.py "$CANYON_JOB/Red-Canyon.glb"

@@ -32,9 +32,13 @@ function notice(text) {
   $('notice').hidden=!text;
   $('notice').textContent=text;
 }
+for (const name of [...new Set(assets.map(a=>a.category))].sort())
+  $('category').add(new Option(name,name));
+$('category').onchange=list;
 function list() {
   const keys=$('query').value.trim().toLowerCase().split(/\s+/);
   const hits=assets.filter(a=>{
+    if ($('category').value && a.category!==$('category').value) return false;
     const text=[a.title,a.category,a.description,...a.clips.map(c=>c.name),...a.parts.map(p=>p.file)].join(' ').toLowerCase();
     return keys.every(k=>text.includes(k));
   });
@@ -90,11 +94,39 @@ function show(tab) {
     video.play().catch(()=>{});
   } else video.pause();
 }
+function studio() {
+  const a=asset, id=a.asset;
+  mode='still';
+  video.pause();
+  view?.clear();
+  notice('');
+  for (const key of ['tools','player','videos','display']) $(key).hidden=true;
+  $('detail').innerHTML=`
+    <div class="eyebrow">${icon('camera')}${a.category}</div>
+    <h1>${a.title}</h1><p>${a.description}</p>
+    ${a.available?`<a class="download" href="/${id}.zip" download>${icon('download')} Blender package <small>${size(a.size)}</small></a>
+    <div class="block"><h3>Studio renders</h3><div class="levels">${a.renders.map((r,i)=>`<button data-render="${i}">${r.slice(0,-4)}</button>`).join('')}</div></div>`:'<p>Fetch the package with Git LFS.</p>'}
+    <p>Open in Blender to play the ${a.frames/a.fps} s camera sequence at ${a.fps} fps.</p>
+    <a href="/${id}.json" download>Metadata</a><a href="/terms" target="_blank">CC BY 4.0 &amp; exclusions</a>`;
+  const buttons=document.querySelectorAll('[data-render]');
+  function preview(i) {
+    $('still').src=a.available?'/'+id+'/'+a.renders[i]:'/'+id+'.webp';
+    $('still').alt=a.title+' · '+a.renders[i].slice(0,-4);
+    buttons.forEach((btn,n)=>btn.ariaPressed=String(i===n));
+  }
+  buttons.forEach((btn,i)=>btn.onclick=()=>preview(i));
+  preview(0);
+  icons();
+}
 async function load() {
   request?.abort();
   const ctrl=request=new AbortController();
   const previous=$('clip').selectedOptions[0]?.text;
   clips=[];
+  const still=asset.format==='studio';
+  $('still').hidden=!still;
+  document.querySelector('.modes').hidden=still;
+  if (still) return studio();
   detail();
   show('model');
   $('grid').hidden=(asset.template||asset.asset)==='red-canyon'&&!part;

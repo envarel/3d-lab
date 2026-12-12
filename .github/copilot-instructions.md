@@ -1,1 +1,1 @@
-Read [AGENTS.md](../AGENTS.md) before editing. Keep the three projects private, run generators in disposable build directories, respect Git LFS and review asset rights. Use the checks in [DEVELOPMENT.md](../docs/DEVELOPMENT.md).
+Read [AGENTS.md](../AGENTS.md) before editing. Keep all projects private, run generators in disposable build directories, respect Git LFS and review asset rights. Use the checks in [DEVELOPMENT.md](../docs/DEVELOPMENT.md).

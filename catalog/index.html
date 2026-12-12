@@ -18,9 +18,11 @@
  <aside>
   <div class="row"><h2>Asset library</h2><span id="count"></span></div>
   <label class="search"><i data-lucide="search"></i><input type="search" id="query" placeholder="Search assets" aria-label="Search assets"><kbd>/</kbd></label>
+  <select id="category" aria-label="Category"><option value="">All categories</option></select>
   <nav id="list" aria-label="Asset library"></nav>
  </aside>
  <section id="stage" aria-label="Model viewer">
+  <img id="still" alt="" hidden>
   <div id="display"></div>
   <div class="bar">
    <div class="modes">

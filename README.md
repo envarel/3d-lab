@@ -1,11 +1,16 @@
 # Envarel 3D Lab
 
-Private development archive for three Blender experiments. Models, generation scripts, rendered previews and validation tools live together. No public release has been approved.
+Private development archive for Blender assets organized by [category](experiments/). Models, generation scripts, rendered previews and validation tools live together. No public release has been approved.
 
-| Kestrel | Ford Bronco DR | Red Canyon |
-| --- | --- | --- |
-| [![Kestrel](gallery/kestrel.webp)](experiments/robotics/kestrel/) | [![Bronco](gallery/ford-bronco-dr.webp)](experiments/vehicles/ford-bronco-dr/) | [![Canyon](gallery/red-canyon.webp)](experiments/environments/red-canyon/) |
-| 18 clips, four packaged mesh resolutions | Suspension, steering and drivetrain studies | 13-second desert sequence with six camera views |
+**[Animals](experiments/animals/)** · **[Cars](experiments/cars/)** · **[Environments](experiments/environments/)** · **[Props](experiments/props/)** · **[Robots](experiments/robots/)**
+
+| Cars · Ford Bronco DR | Environments · Red Canyon |
+| --- | --- |
+| [![Bronco](gallery/ford-bronco-dr.webp)](experiments/cars/ford-bronco-dr/) | [![Canyon](gallery/red-canyon.webp)](experiments/environments/red-canyon/) |
+| Suspension, steering and drivetrain studies | 13-second desert sequence with six camera views |
+| **Props · M4 Studio** | **Robots · Kestrel** |
+| [![M4 Studio](gallery/m4-studio.webp)](experiments/props/m4-studio/) | [![Kestrel](gallery/kestrel.webp)](experiments/robots/kestrel/) |
+| Eight-second camera study with three looks | 18 clips, four packaged mesh resolutions |
 
 ## Browse the 3D catalog
 
@@ -21,7 +26,9 @@ Open [127.0.0.1:4310](http://127.0.0.1:4310) on the same computer. The catalog s
 
 ## Download an asset
 
-Each private kit includes the editable Blender scene, four animated GLBs, static FBX and OBJ snapshots, textures, collision meshes, separate parts and previews. See the [asset guide](docs/PHASE-3.md) for triangle budgets, map channels and animation timing.
+**[M4 Studio](experiments/props/m4-studio/)** · Props · [Blender scene and both renders](packages/m4-studio.zip) · [Metadata](experiments/props/m4-studio/studio.json)
+
+Each multi-format kit includes the editable Blender scene, four animated GLBs, static FBX and OBJ snapshots, textures, collision meshes, separate parts and previews. See the [asset guide](docs/PHASE-3.md) for triangle budgets, map channels and animation timing.
 
 | Kestrel | Ford Bronco DR | Red Canyon |
 | --- | --- | --- |

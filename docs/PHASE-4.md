@@ -1,6 +1,6 @@
 # Phase 4 · Local asset catalog
 
-Browse Kestrel, the Ford Bronco DR and Red Canyon without extracting the [Phase 3 kits](PHASE-3.md). The catalog runs on your machine. Python serves files from the private checkout. Three.js renders them in your browser. No engine, Blender installation or public hosting is required.
+Browse the multi-format kits without extracting the [Phase 3 kits](PHASE-3.md). The catalog runs on your machine. Python serves files from the private checkout. Three.js renders them in your browser. No engine, Blender installation or public hosting is required.
 
 ## Start
 
@@ -17,7 +17,7 @@ The server binds to IPv4 loopback and serves explicit file routes for the tracke
 
 ## Browse and inspect
 
-- Search by name, category, component or clip. Try `impeller`, `vehicles` or `mesa`. The address fragment identifies the selected asset.
+- Search by name, category, component or clip. Try `impeller`, `cars` or `mesa`. The address fragment identifies the selected asset.
 - Drag to orbit, right-drag to pan and scroll to zoom. On a touchscreen, use one finger to rotate and two to zoom or pan. Dragging in Canyon leaves the tracking camera. Reset to follow the vehicle again.
 - Choose a detail level to inspect that GLB. Start with LOD 1 for Kestrel and Bronco, LOD 2 for Canyon. LOD 0 is the largest and can be slow on integrated GPUs. Canyon lists both unique and instanced triangle counts.
 - Play or pause, scrub, change speed or toggle looping. Kestrel has 18 clips. Bronco runs in place and Canyon follows the course. Open a component or collision proxy to inspect it separately. Select a level to return to the animated assembly.
@@ -41,6 +41,8 @@ The original vehicle GLBs omit the base colors of four procedural materials. In 
 
 ## Developer checks
 
-Run `python3 -m unittest discover -s tests` and `python3 tools/validate.py --full`. The optional browser test needs Python Playwright and Chromium on PATH or Playwright's Chromium installation. Run `python3 catalog/smoke.py` from the root. It starts a temporary loopback server, checks the three models and video fallback, writes review screenshots under build and stops the server.
+Run `python3 -m unittest discover -s tests` and `python3 tools/validate.py --full`. The optional browser test needs Python Playwright and Chromium on PATH or Playwright's Chromium installation. Run `python3 catalog/smoke.py` from the root. It starts a temporary loopback server, checks category filtering, studio previews, interactive models and video fallback, writes review screenshots under build and stops the server.
 
 The server reads package metadata at startup. Keep its explicit project list and file routes narrow. When updating kits, review them first with the [packaging guide](PHASE-3.md), restart the viewer and check every affected model. Dependencies used by the catalog are Three.js (MIT), Lucide (ISC with Feather portions under MIT) and Inter (OFL 1.1).
+
+Use the category filter to browse by folder. Standalone Blender entries such as M4 Studio show selectable renders and a ZIP download. Open the scene in Blender to play the animation.

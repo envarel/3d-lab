@@ -12,10 +12,13 @@ from urllib.parse import urlsplit
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 MODULES = HERE / 'node_modules'
+CATEGORIES = {p.parent.name:p.parent.parent.name.replace('-',' ').title()
+              for p in ROOT.glob('experiments/*/*/*.json') if p.name in ('studio.json','experiment.json')}
+STUDIOS = {p.parent.name:p for p in ROOT.glob('experiments/*/*/studio.json')}
 ASSETS = {
-    'kestrel': ('Kestrel', 'Robotics', 'Twin-turbine hover drone with a 19-joint rig and articulated arms.'),
-    'ford-bronco-dr': ('Ford Bronco DR', 'Vehicles', 'Off-road race truck with animated steering, suspension and drivetrain.'),
-    'red-canyon': ('Red Canyon', 'Environments', 'Desert wash with sandstone mesas, native plants and a moving Bronco.'),
+    'kestrel': ('Kestrel', CATEGORIES['kestrel'], 'Twin-turbine hover drone with a 19-joint rig and articulated arms.'),
+    'ford-bronco-dr': ('Ford Bronco DR', CATEGORIES['ford-bronco-dr'], 'Off-road race truck with animated steering, suspension and drivetrain.'),
+    'red-canyon': ('Red Canyon', CATEGORIES['red-canyon'], 'Desert wash with sandstone mesas, native plants and a moving Bronco.'),
 }
 STATIC = {'/': HERE/'index.html', '/style.css': HERE/'style.css', '/app.js': HERE/'app.js',
           '/viewer.js': HERE/'viewer.js', '/icons.js': MODULES/'lucide/dist/umd/lucide.min.js',
@@ -45,7 +48,7 @@ def local_kits(root):
     """Resolve only validated local job names and never replace a tracked entry."""
     for marker in sorted((root/'build/registry').glob('*.json')):
         slug = marker.stem
-        if slug in ASSETS or not re.fullmatch('[a-z][a-z0-9-]{0,59}',slug):
+        if slug in ASSETS or slug in STUDIOS or not re.fullmatch('[a-z][a-z0-9-]{0,59}',slug):
             continue
         try:
             job = json.loads(marker.read_bytes())['job']
@@ -90,6 +93,19 @@ def routes(local=False):
         meta = ROOT/'packages'/f'{slug}.json'
         add(slug,meta,meta.with_suffix('.zip'),json.loads(meta.read_bytes()),*details)
         files[f'/{slug}.webp'] = ROOT/'gallery'/f'{slug}.webp'
+    for slug,meta in sorted(STUDIOS.items()):
+        data = json.loads(meta.read_bytes())
+        archive = ROOT/'packages'/f'{slug}.zip'
+        ready = zipfile.is_zipfile(archive)
+        index.append(dict(data, category=CATEGORIES[slug], parts=[], clips=[],
+                          available=ready, size=archive.stat().st_size if ready else 0))
+        files[f'/{slug}.json'] = meta
+        files[f'/{slug}.webp'] = ROOT/'gallery'/f'{slug}.webp'
+        if ready:
+            files[f'/{slug}.zip'] = archive
+            for render in data['renders']:
+                if re.fullmatch(r'[\w-]+\.png',render):
+                    files[f'/{slug}/{render}'] = meta.parent/'exports'/render
     if local:
         for slug,base,meta,archive,data in local_kits(ROOT):
             title,category,_ = ASSETS[base]

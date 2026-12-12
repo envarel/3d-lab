@@ -124,3 +124,6 @@ dialog a{color:var(--lime);display:inline}
  .card img{width:100%;height:46px}
  .card .row{padding:6px 0;font-size:10px}
 }
+#category{background:#191c21;border:1px solid var(--line);max-width:100%;width:100%;margin-bottom:14px}
+#still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+@media(min-width:741px) and (max-width:1000px){#category{width:140px;margin:0;flex-shrink:0}}
