@@ -19,6 +19,21 @@ def check(browser, url):
                             headers={'Range':'bytes=0-99'}).status == 206
     page.wait_for_selector('#player:visible')
     assert page.locator('#clip option').count() == 18
+    page.select_option('#category',label='Animals')
+    page.click('[data-asset="bay-horse"]')
+    page.wait_for_function("document.querySelectorAll('#clip option').length===7")
+    page.select_option('#clip',label='Gallop')
+    page.click('[data-level="2"]')
+    page.wait_for_selector('#player:visible')
+    assert page.locator('#clip option:checked').inner_text()=='Gallop'
+    page.screenshot(path=Path('build')/'bay-desktop.png')
+    page.set_viewport_size({'width':390,'height':840})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.screenshot(path=Path('build')/'bay-mobile.png',full_page=True)
+    page.set_viewport_size({'width':1120,'height':690})
+    page.click('#film')
+    page.wait_for_function("document.querySelector('video').readyState>=2")
+    assert not page.is_visible('#which')
     page.select_option('#category',label='Props')
     page.click('[data-asset="m4-studio"]')
     page.click('[data-render="1"]')

@@ -1,0 +1,111 @@
+{
+  "units": "meters",
+  "coordinates": "Blender bind space, X forward Z up. Transform endpoints by inverse bind before attaching.",
+  "capsules": [
+    {
+      "name": "Torso",
+      "joint": "Spine",
+      "a": [
+        -0.675,
+        0,
+        1.23
+      ],
+      "b": [
+        0.64,
+        0,
+        1.22
+      ],
+      "radius": 0.31
+    },
+    {
+      "name": "Neck",
+      "joint": "Neck",
+      "a": [
+        0.76,
+        0,
+        1.5
+      ],
+      "b": [
+        1.15,
+        0,
+        1.99
+      ],
+      "radius": 0.14
+    },
+    {
+      "name": "Face",
+      "joint": "Head",
+      "a": [
+        1.25,
+        0,
+        1.96
+      ],
+      "b": [
+        1.51,
+        0,
+        1.65
+      ],
+      "radius": 0.104
+    },
+    {
+      "name": "FrontR",
+      "joint": "Cannon.Front.R",
+      "a": [
+        0.67,
+        -0.174,
+        0.141
+      ],
+      "b": [
+        0.67,
+        -0.174,
+        0.525
+      ],
+      "radius": 0.053
+    },
+    {
+      "name": "FrontL",
+      "joint": "Cannon.Front.L",
+      "a": [
+        0.67,
+        0.174,
+        0.141
+      ],
+      "b": [
+        0.67,
+        0.174,
+        0.525
+      ],
+      "radius": 0.053
+    },
+    {
+      "name": "HindR",
+      "joint": "Cannon.Hind.R",
+      "a": [
+        -0.76,
+        -0.174,
+        0.141
+      ],
+      "b": [
+        -0.76,
+        -0.174,
+        0.525
+      ],
+      "radius": 0.053
+    },
+    {
+      "name": "HindL",
+      "joint": "Cannon.Hind.L",
+      "a": [
+        -0.76,
+        0.174,
+        0.141
+      ],
+      "b": [
+        -0.76,
+        0.174,
+        0.525
+      ],
+      "radius": 0.053
+    }
+  ]
+}

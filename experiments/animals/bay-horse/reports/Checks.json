@@ -1,0 +1,224 @@
+{
+  "Bay-V.blend": {
+    "Idle": {
+      "frames": 90,
+      "seam": 0.0,
+      "maxStanceErrorM": null
+    },
+    "Walk": {
+      "frames": 40,
+      "seam": 0.0,
+      "maxStanceErrorM": 7.035492412551335e-07
+    },
+    "Trot": {
+      "frames": 26,
+      "seam": 0.0,
+      "maxStanceErrorM": 7.828064074108655e-07
+    },
+    "Canter": {
+      "frames": 23,
+      "seam": 0.0,
+      "maxStanceErrorM": 5.65411944113126e-07
+    },
+    "Gallop": {
+      "frames": 20,
+      "seam": 0.0,
+      "maxStanceErrorM": 6.407829209603603e-07
+    },
+    "Jump": {
+      "frames": 42,
+      "seam": 0.0,
+      "maxStanceErrorM": null
+    },
+    "Graze": {
+      "frames": 135,
+      "seam": 0.0,
+      "maxStanceErrorM": null
+    }
+  },
+  "Bay.fbx": {
+    "Idle": {
+      "frames": 90,
+      "seam": 0.0,
+      "maxStanceErrorM": null
+    },
+    "Walk": {
+      "frames": 40,
+      "seam": 0.0,
+      "maxStanceErrorM": 4.967003518843996e-06
+    },
+    "Trot": {
+      "frames": 26,
+      "seam": 0.0,
+      "maxStanceErrorM": 6.324776718617436e-06
+    },
+    "Canter": {
+      "frames": 23,
+      "seam": 0.0,
+      "maxStanceErrorM": 7.240456244883458e-06
+    },
+    "Gallop": {
+      "frames": 20,
+      "seam": 0.0,
+      "maxStanceErrorM": 5.756434876532446e-06
+    },
+    "Jump": {
+      "frames": 42,
+      "seam": 0.0,
+      "maxStanceErrorM": null
+    },
+    "Graze": {
+      "frames": 135,
+      "seam": 0.0,
+      "maxStanceErrorM": null
+    }
+  },
+  "Bay-LOD0.glb": {
+    "Idle": {
+      "frames": 90,
+      "seam": 0.0,
+      "maxStanceErrorM": null
+    },
+    "Walk": {
+      "frames": 40,
+      "seam": 0.0,
+      "maxStanceErrorM": 1.0250232112503473e-06
+    },
+    "Trot": {
+      "frames": 26,
+      "seam": 0.0,
+      "maxStanceErrorM": 1.2071290432946079e-06
+    },
+    "Canter": {
+      "frames": 23,
+      "seam": 0.0,
+      "maxStanceErrorM": 1.0658335989005628e-06
+    },
+    "Gallop": {
+      "frames": 20,
+      "seam": 0.0,
+      "maxStanceErrorM": 9.805406108328148e-07
+    },
+    "Jump": {
+      "frames": 42,
+      "seam": 0.0,
+      "maxStanceErrorM": null
+    },
+    "Graze": {
+      "frames": 135,
+      "seam": 0.0,
+      "maxStanceErrorM": null
+    }
+  },
+  "Bay-LOD1.glb": {
+    "Idle": {
+      "frames": 90,
+      "seam": 0.0,
+      "maxStanceErrorM": null
+    },
+    "Walk": {
+      "frames": 40,
+      "seam": 0.0,
+      "maxStanceErrorM": 1.0250232112503473e-06
+    },
+    "Trot": {
+      "frames": 26,
+      "seam": 0.0,
+      "maxStanceErrorM": 1.2071290432946079e-06
+    },
+    "Canter": {
+      "frames": 23,
+      "seam": 0.0,
+      "maxStanceErrorM": 1.0658335989005628e-06
+    },
+    "Gallop": {
+      "frames": 20,
+      "seam": 0.0,
+      "maxStanceErrorM": 9.805406108328148e-07
+    },
+    "Jump": {
+      "frames": 42,
+      "seam": 0.0,
+      "maxStanceErrorM": null
+    },
+    "Graze": {
+      "frames": 135,
+      "seam": 0.0,
+      "maxStanceErrorM": null
+    }
+  },
+  "Bay-LOD2.glb": {
+    "Idle": {
+      "frames": 90,
+      "seam": 0.0,
+      "maxStanceErrorM": null
+    },
+    "Walk": {
+      "frames": 40,
+      "seam": 0.0,
+      "maxStanceErrorM": 1.0250232112503473e-06
+    },
+    "Trot": {
+      "frames": 26,
+      "seam": 0.0,
+      "maxStanceErrorM": 1.2071290432946079e-06
+    },
+    "Canter": {
+      "frames": 23,
+      "seam": 0.0,
+      "maxStanceErrorM": 1.0658335989005628e-06
+    },
+    "Gallop": {
+      "frames": 20,
+      "seam": 0.0,
+      "maxStanceErrorM": 9.805406108328148e-07
+    },
+    "Jump": {
+      "frames": 42,
+      "seam": 0.0,
+      "maxStanceErrorM": null
+    },
+    "Graze": {
+      "frames": 135,
+      "seam": 0.0,
+      "maxStanceErrorM": null
+    }
+  },
+  "Bay-LOD3.glb": {
+    "Idle": {
+      "frames": 90,
+      "seam": 0.0,
+      "maxStanceErrorM": null
+    },
+    "Walk": {
+      "frames": 40,
+      "seam": 0.0,
+      "maxStanceErrorM": 1.0250232112503473e-06
+    },
+    "Trot": {
+      "frames": 26,
+      "seam": 0.0,
+      "maxStanceErrorM": 1.2071290432946079e-06
+    },
+    "Canter": {
+      "frames": 23,
+      "seam": 0.0,
+      "maxStanceErrorM": 1.0658335989005628e-06
+    },
+    "Gallop": {
+      "frames": 20,
+      "seam": 0.0,
+      "maxStanceErrorM": 9.805406108328148e-07
+    },
+    "Jump": {
+      "frames": 42,
+      "seam": 0.0,
+      "maxStanceErrorM": null
+    },
+    "Graze": {
+      "frames": 135,
+      "seam": 0.0,
+      "maxStanceErrorM": null
+    }
+  }
+}

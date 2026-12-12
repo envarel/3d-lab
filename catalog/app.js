@@ -53,9 +53,9 @@ function list() {
 const pretty=file=>file.split('/').pop().replace('.glb','').replaceAll('-',' ').replace(/^./,s=>s.toUpperCase());
 function detail() {
   const a=asset, id=a.asset, data=part||a.lods[level];
-  const pieces=[...a.parts,a.collision];
+  const pieces=[...a.parts,a.collision].filter(Boolean);
   $('detail').innerHTML=`
-    <div class="eyebrow">${icon({kestrel:'bot','ford-bronco-dr':'car','red-canyon':'mountain'}[a.template||id])}${a.category}</div>
+    <div class="eyebrow">${icon({'bay-horse':'paw-print',kestrel:'bot','ford-bronco-dr':'car','red-canyon':'mountain'}[a.template||id])}${a.category}</div>
     <h1>${a.title}</h1><p>${a.description}</p>
     ${a.available?`<a class="download" href="/${id}.zip" download>${icon('download')} Download kit <small>· ${size(a.size)}</small></a>`:'<p>Run git lfs pull and restart the server.</p>'}
     <div class="formats">${['BLEND','GLB','FBX','OBJ'].map(x=>'<span class="badge">'+x+'</span>').join('')}</div>
@@ -66,7 +66,7 @@ function detail() {
     <dt>GLB size</dt><dd>${a.available?`<a class="model-link" href="/${id}/${data.file}" download="${id}-${data.file.split('/').pop()}" title="Download selected GLB">${size(data.bytes)} ${icon('download')}</a>`:size(data.bytes)}</dd>
     ${part?'':`<dt>Materials</dt><dd>${a.materials.length}</dd><dt>Animations</dt><dd>${a.clips.length}</dd>
     <dt>Size · m</dt><dd>${a.dimensions_m.map(x=>+x.toFixed(2)).join(' × ')}</dd>`}</dl></div>
-    ${a.available?`<div class="block"><h3>Components</h3>${pieces.map((p,i)=>`<div class="part">
+    ${a.available&&pieces.length?`<div class="block"><h3>Components</h3>${pieces.map((p,i)=>`<div class="part">
     <button data-piece="${i}" aria-pressed="${part===p}">${icon(p===a.collision?'box-select':'component')}${pretty(p.file)}</button>
     <a href="/${id}/${p.file}" download aria-label="Download ${pretty(p.file)}">${icon('arrow-down-to-line')}</a></div>`).join('')}</div>`:''}
     <div class="block foot"><a href="/${id}.json" download>${icon('file-json')} Metadata</a>
@@ -131,6 +131,9 @@ async function load() {
   show('model');
   $('grid').hidden=(asset.template||asset.asset)==='red-canyon'&&!part;
   $('film').disabled=!asset.available;
+  const single=asset.format==='skinned';
+  $('which').hidden=single;
+  if (single) $('which').value='animation';
   if (!asset.available || !view) {
     view?.clear();
     $('display').style.background='center / contain no-repeat url(/'+asset.asset+'.webp)';

@@ -1,8 +1,53 @@
-# Bay Horse · experimental
+# Bay Horse · Bay V · 1.0.0
 
-[Private studio ZIP](../../../packages/bay-horse.zip) · [Credit](CREDITS.md) · [Third-party notices](THIRD_PARTY.md)
+[Download the kit](../../../packages/bay-horse.zip) · [Watch seven clips](exports/Actions.mp4) · [Start with LOD 1](exports/Bay-LOD1.glb) · [Editable Blender file](blender/Bay-V.blend) · [Credit](CREDITS.md) · [Third-party notices](THIRD_PARTY.md)
 
-The ZIP includes the packed scene and selected renders. The repository adds build scripts, tests, walk and gallop videos and the offline gallery.
+![Gallop in Three.js](exports/Gallop.png)
+
+Bay V is a reusable skinned horse for Blender 4.3.2 and glTF 2.0. The production scope covers asset interchange and in-place animation. The private package has no public release approval. Its 37-joint skeleton includes the jaw, ears, tail and four muscle controls. Each vertex has at most four weights. The leg solver is baked to editable local transforms. The mane and tail use tapered bundles for real-time playback.
+
+## Integration
+
+Open the [animation guide](Readme.txt) for playback speeds, root motion, texture channels, collision and axis conventions. In Blender select Bay, open the Action Editor and choose a clip. The file opens on Gallop. Use the last repeated key for interpolation and exclude it from looping playback. GLB uses +Y up. In all animated formats the forward direction is +X. The static mesh uses Blender axes.
+
+| Level | Triangles | Texture edge | Suggested use |
+| --- | ---: | ---: | --- |
+| [0](exports/Bay-LOD0.glb) | 92,731 | 2048 | Close camera |
+| [1](exports/Bay-LOD1.glb) | 43,458 | 1024 | General gameplay |
+| [2](exports/Bay-LOD2.glb) | 21,082 | 512 | Mid-distance |
+| [3](exports/Bay-LOD3.glb) | 11,396 | 256 | Distant horse |
+
+The [FBX](exports/Bay.fbx) includes all seven animations. [OBJ](exports/Bay.obj) and [MTL](exports/Bay.mtl) are a static LOD 1 interchange pair. Keep the textures folder alongside them. The [collision geometry](exports/Collision.obj) and [capsule definitions](exports/Collision.json) are approximations for controller setup. Renderers without KHR_materials_specular can use the core metallic-roughness fallback.
+
+## Verification and limits
+
+- The [Khronos reports](reports/) cover all four GLBs. Validator 2.0.0-dev.3.10 reported zero errors and zero warnings.
+- The [round-trip checks](reports/Checks.json) evaluate the master, animated FBX and all GLBs in Blender. They verify seven moving clips, timing, loop closure, joint count, normalized weights and planted hoof joint drift using the stated forward speeds. The maximum per-step drift was below 0.01 mm. This measures joint motion on flat ground. It does not measure biological accuracy or terrain response.
+- [Renderer measurements](reports/Runtime.json) cover 20 synchronous 720 × 450 frames per level including pixel readback, ground and shadows on software Chromium SwiftShader with other builds running. These are workload diagnostics. Choose switching thresholds on the actual target GPU. Envarel Engine integration and platform-specific performance remain unverified.
+- [Poses](exports/Poses.png) show the exported asset. The action reel is offline playback of the same rig before tangent and hierarchy cleanup. The earlier Blender studies below use heavier hair and materials and separate root-motion takes.
+
+## Build and check
+
+From the repository root, hydrate the Bay IV file with Git LFS. Install Blender 4.3.2 and Python with NumPy, Pillow and SciPy. Run
+
+```sh
+python3 experiments/animals/bay-horse/src/runtime/BuildRuntime.py
+```
+
+The script creates a fresh build/bay-runtime-… folder. It extracts Bay IV rest geometry and bakes the coat, builds texture variants, binds the skeleton at each level, creates clips and exports, repairs degenerate tangents and checks reimports. The high-detail source remains unchanged. For a complete procedural rebuild, follow the Bay III and IV instructions below first. Check appearance before promoting a new build, as simplification and texture baking can differ across machines.
+
+For independent checks, set JOB to the absolute build directory. Use the lab's pinned Three.js dependencies, Python Playwright, Chromium on PATH at /usr/bin/chromium and the Khronos validator in an isolated npm directory.
+
+```sh
+SRC="$PWD/experiments/animals/bay-horse/src/runtime"
+THREE="$PWD/catalog/node_modules/three"
+npm ci --prefix catalog --ignore-scripts
+npm install --prefix "$JOB/qa" --ignore-scripts gltf-validator@2.0.0-dev.3.10
+cp "$SRC/check.cjs" "$JOB/qa/"
+(cd "$JOB" && node qa/check.cjs Bay-LOD*.glb && python3 "$SRC/Test.py" . "$THREE" 0 1 2 3)
+```
+
+Add `--movie` to Test.py to capture the animation sequence as JPEGs. Rebuild a ZIP from the reviewed tracked outputs with `python3 tools/studio.py bay-horse`. Keep the [manifest](studio.json), checksums, thumbnail and validation reports in sync. The archived scenes, generator source and test logs live in the repository. The distribution ZIP includes the current model, animation reel, textures, exports, notices, instructions and checksums.
 
 ## Bay IV · 0.4.0
 

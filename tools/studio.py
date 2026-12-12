@@ -21,6 +21,13 @@ def inputs(slug):
     for name in ('Readme.txt','studio.json','CREDITS.md','THIRD_PARTY.md',meta['scene'],
                  *('exports/'+r for r in meta['renders'])):
         files[name] = source/name
+    for name in meta.get('deliverables', []):
+        require(isinstance(name, str) and re.fullmatch(
+            r'exports/(?:textures/(?:256|512|1024|2048)/)?[A-Za-z0-9_-]+\.(?:glb|fbx|obj|mtl|json|png|mp4)', name
+        ) and name not in files, 'Invalid or duplicate studio deliverable')
+        path = source/name
+        require(path.resolve().is_relative_to(source.resolve()), 'Deliverable outside studio')
+        files[name] = path
     require(all(p.is_file() for p in files.values()), 'Missing studio files')
     return files
 

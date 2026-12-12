@@ -12,7 +12,7 @@ Private development archive for Blender assets organized by [category](experimen
 | [![M4 Studio](gallery/m4-studio.webp)](experiments/props/m4-studio/) | [![Kestrel](gallery/kestrel.webp)](experiments/robots/kestrel/) |
 | Eight-second camera study with three looks | 18 clips, four packaged mesh resolutions |
 
-**[Bay Horse](experiments/animals/bay-horse/)** · Animals · [Gallop preview](experiments/animals/bay-horse/exports/Gallop.mp4) · [Walk and gallop Blender scene](packages/bay-horse.zip) · [Metadata](experiments/animals/bay-horse/studio.json)
+**[Bay Horse](experiments/animals/bay-horse/)** · Animals · [Seven-clip preview](experiments/animals/bay-horse/exports/Actions.mp4) · [Rigged horse kit](packages/bay-horse.zip) · [LOD 1 GLB](experiments/animals/bay-horse/exports/Bay-LOD1.glb) · [Metadata](experiments/animals/bay-horse/studio.json)
 
 ## Browse the 3D catalog
 

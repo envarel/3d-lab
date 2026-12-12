@@ -1,18 +1,18 @@
 {
   "asset": "bay-horse",
   "title": "Bay Horse",
-  "version": "0.4.0",
-  "status": "experimental",
+  "version": "1.0.0",
+  "status": "production-ready",
   "format": "studio",
-  "description": "Experimental animated horse with walk and gallop takes. Open the scene at frame 121 for the run.",
-  "scene": "blender/Bay-IV.blend",
+  "description": "Rigged bay horse with seven in-place clips. Choose Gallop to see the run or Jump for a single leap.",
+  "scene": "blender/Bay-V.blend",
   "renders": [
-    "Run.png",
-    "Hero.png",
-    "Walk.png"
+    "Gallop.png",
+    "Idle.png",
+    "Poses.png"
   ],
   "fps": 30,
-  "frames": 180,
+  "frames": 20,
   "units": "meters",
   "release": false,
   "review": "pending",
@@ -32,20 +32,139 @@
     "notices": "THIRD_PARTY.md"
   },
   "sources": "THIRD_PARTY.md",
-  "animation": "Baked shape keys and root motion",
-  "takes": [
+  "animation": "37 joints with up to four weights per vertex",
+  "archive": "blender/Bay-IV.blend",
+  "scope": "Skinned in-place asset for Blender 4.3.2 and glTF 2.0 playback. Target device budgets require local testing.",
+  "defaultAction": "Gallop",
+  "levels": [
+    {
+      "file": "exports/Bay-LOD0.glb",
+      "triangles": 92731,
+      "placed_triangles": 92731,
+      "bytes": 17839420,
+      "textureWidth": 2048
+    },
+    {
+      "file": "exports/Bay-LOD1.glb",
+      "triangles": 43458,
+      "placed_triangles": 43458,
+      "bytes": 5740576,
+      "textureWidth": 1024
+    },
+    {
+      "file": "exports/Bay-LOD2.glb",
+      "triangles": 21082,
+      "placed_triangles": 21082,
+      "bytes": 2167976,
+      "textureWidth": 512
+    },
+    {
+      "file": "exports/Bay-LOD3.glb",
+      "triangles": 11396,
+      "placed_triangles": 11396,
+      "bytes": 1112476,
+      "textureWidth": 256
+    }
+  ],
+  "animations": [
+    {
+      "name": "Idle",
+      "frames": 90,
+      "seconds": 3.0,
+      "cycleMeters": 0,
+      "speedMps": 0.0,
+      "loop": true
+    },
     {
       "name": "Walk",
-      "start": 1,
-      "end": 120,
-      "metersPerSecond": 0.93
+      "frames": 40,
+      "seconds": 1.3333333333333333,
+      "cycleMeters": 1.24,
+      "speedMps": 0.93,
+      "loop": true
+    },
+    {
+      "name": "Trot",
+      "frames": 26,
+      "seconds": 0.8666666666666667,
+      "cycleMeters": 2.12,
+      "speedMps": 2.4461538461538463,
+      "loop": true
+    },
+    {
+      "name": "Canter",
+      "frames": 23,
+      "seconds": 0.7666666666666667,
+      "cycleMeters": 2.84,
+      "speedMps": 3.704347826086956,
+      "loop": true
     },
     {
       "name": "Gallop",
-      "start": 121,
-      "end": 180,
-      "metersPerSecond": 5.4
+      "frames": 20,
+      "seconds": 0.6666666666666666,
+      "cycleMeters": 3.6,
+      "speedMps": 5.4,
+      "loop": true
+    },
+    {
+      "name": "Jump",
+      "frames": 42,
+      "seconds": 1.4,
+      "cycleMeters": 0,
+      "speedMps": 0.0,
+      "loop": false
+    },
+    {
+      "name": "Graze",
+      "frames": 135,
+      "seconds": 4.5,
+      "cycleMeters": 0,
+      "speedMps": 0.0,
+      "loop": true
     }
   ],
-  "archive": "blender/Bay-III.blend"
+  "materials": [
+    "Bay coat",
+    "Horn",
+    "Soft charcoal",
+    "Obsidian",
+    "Amber",
+    "Eyelid",
+    "Nasal cartilage",
+    "Tear margin",
+    "Lash",
+    "Inner lining",
+    "Espresso"
+  ],
+  "dimensions_m": [
+    2.8985,
+    0.7252,
+    2.3547
+  ],
+  "deliverables": [
+    "exports/Bay-LOD0.glb",
+    "exports/Bay-LOD1.glb",
+    "exports/Bay-LOD2.glb",
+    "exports/Bay-LOD3.glb",
+    "exports/Bay.fbx",
+    "exports/Bay.obj",
+    "exports/Bay.mtl",
+    "exports/Collision.obj",
+    "exports/Collision.json",
+    "exports/Actions.mp4",
+    "exports/textures/1024/BaseColor.png",
+    "exports/textures/1024/Normal.png",
+    "exports/textures/1024/ORM.png",
+    "exports/textures/2048/BaseColor.png",
+    "exports/textures/2048/Normal.png",
+    "exports/textures/2048/ORM.png",
+    "exports/textures/2048/Roughness.png",
+    "exports/textures/256/BaseColor.png",
+    "exports/textures/256/Normal.png",
+    "exports/textures/256/ORM.png",
+    "exports/textures/512/BaseColor.png",
+    "exports/textures/512/Normal.png",
+    "exports/textures/512/ORM.png"
+  ]
 }

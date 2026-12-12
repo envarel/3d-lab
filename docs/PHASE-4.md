@@ -45,4 +45,6 @@ Run `python3 -m unittest discover -s tests` and `python3 tools/validate.py --ful
 
 The server reads package metadata at startup. Keep its explicit project list and file routes narrow. When updating kits, review them first with the [packaging guide](PHASE-3.md), restart the viewer and check every affected model. Dependencies used by the catalog are Three.js (MIT), Lucide (ISC with Feather portions under MIT) and Inter (OFL 1.1).
 
+Select Animals → Bay Horse for a skinned model with seven clips and four detail levels. Preview plays the action reel. The GLB links read from the private ZIP.
+
 Use the category filter to browse by folder. Standalone Blender entries such as M4 Studio show selectable renders and a ZIP download. Open the scene in Blender to play the animation.

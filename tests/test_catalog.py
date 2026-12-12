@@ -38,7 +38,13 @@ class CatalogTests(unittest.TestCase):
             self.assertIn('/'+slug+'.zip', files)
             self.assertIn('/'+slug+'/collision.glb', members)
         for url, (path,entry) in members.items():
+            if path.stem=='bay-horse':
+                self.assertTrue(url.startswith('/bay-horse/'))
+                self.assertIn(entry, {'exports/Actions.mp4',*[f'exports/Bay-LOD{i}.glb' for i in range(4)]})
+                continue
             self.assertEqual(url,'/'+entry)
             self.assertEqual(path.stem,entry.split('/')[0])
             self.assertTrue(entry.endswith(('.glb','.mp4','.png')))
+        self.assertEqual(members['/bay-horse/previews/animation.mp4'][1],'exports/Actions.mp4')
+        self.assertEqual(len([k for k in members if k.startswith('/bay-horse/exports/Bay-LOD')]),4)
         self.assertNotIn('/.git/config',files)

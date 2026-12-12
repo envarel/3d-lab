@@ -1,6 +1,6 @@
 # Phase 3 · Developer asset kits
 
-Download a ZIP from the private repository with the file's **Download raw file** button, or pull it with Git LFS. All three kits are engine-independent. No engine installation is required. The [CC BY 4.0 scope and exceptions](../ASSET-LICENSE.md) apply.
+Download a ZIP from the private repository with the file's **Download raw file** button, or pull it with Git LFS. The three generated kits below are engine-independent. [Bay Horse](../experiments/animals/bay-horse/) has a separate skinned asset workflow with animated FBX, GLBs and a static OBJ. No engine installation is required. The [CC BY 4.0 scope and exceptions](../ASSET-LICENSE.md) apply.
 
 | Kit | Source and motion | Separate components | Metadata |
 | --- | --- | --- | --- |

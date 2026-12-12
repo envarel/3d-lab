@@ -2,6 +2,7 @@
 
 | Project | Editable source | Dependency and checks |
 | --- | --- | --- |
+| Bay Horse | Bay IV → src/runtime/BuildRuntime.py → Bay V | Seven actions, four animated levels and a separate collision proxy. See the animal guide for validation. |
 | Kestrel | Build.py, Build_LOD1.py, finish_maps.py | Shared packed maps, 19 joints and 18 actions. Inspect Hover, Scan and Shutdown. |
 | Bronco DR | src/build.py and finish.py | 240 Hz integration, 60 fps baked actions. The vehicle-only GLB plays in place. |
 | Bronco off-road configuration | ridge/src/build.py, fix.py, extract.py and finish.py | 480 Hz integration, 60 fps output. The final scene reads frame matrices and tire loads. |

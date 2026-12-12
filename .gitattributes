@@ -3,3 +3,7 @@
 *.glb filter=lfs diff=lfs merge=lfs -text
 *.mp4 filter=lfs diff=lfs merge=lfs -text
 packages/*.zip filter=lfs diff=lfs merge=lfs -text
+
+experiments/animals/bay-horse/exports/*.fbx filter=lfs diff=lfs merge=lfs -text
+experiments/animals/bay-horse/exports/textures/**/*.png filter=lfs diff=lfs merge=lfs -text
+experiments/animals/bay-horse/exports/Bay.obj filter=lfs diff=lfs merge=lfs -text
