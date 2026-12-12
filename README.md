@@ -12,6 +12,8 @@ Private development archive for Blender assets organized by [category](experimen
 | [![M4 Studio](gallery/m4-studio.webp)](experiments/props/m4-studio/) | [![Kestrel](gallery/kestrel.webp)](experiments/robots/kestrel/) |
 | Eight-second camera study with three looks | 18 clips, four packaged mesh resolutions |
 
+**[Bay Horse](experiments/animals/bay-horse/)** · Animals · [Experimental Blender scene and renders](packages/bay-horse.zip) · [Metadata](experiments/animals/bay-horse/studio.json)
+
 ## Browse the 3D catalog
 
 Search assets, play animations, switch detail levels and inspect components in the [local viewer](docs/PHASE-4.md). Run these commands from the repository root.

@@ -1,0 +1,1 @@
+Bay Horse 0.3.0 | Experimental Blender scene. Open blender/Bay-III.blend in Blender 4.3.2. Space plays a four-second walk. Shape keys and root motion, no armature. The repository contains rebuild scripts and additional previews. See CREDITS.md and THIRD_PARTY.md.

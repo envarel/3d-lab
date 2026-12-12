@@ -1,0 +1,34 @@
+{
+  "asset": "bay-horse",
+  "title": "Bay Horse",
+  "version": "0.3.0",
+  "status": "experimental",
+  "format": "studio",
+  "description": "Procedural bay horse with a four-beat walk and tracking cameras.",
+  "scene": "blender/Bay-III.blend",
+  "renders": [
+    "Hero.png",
+    "Walk.png"
+  ],
+  "fps": 30,
+  "frames": 120,
+  "units": "meters",
+  "release": false,
+  "review": "pending",
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Envarel 3D Lab",
+    "source": "https://github.com/envarel/3d-lab",
+    "scope": "Original Envarel asset content to the extent of rights held",
+    "excludes": [
+      "third-party content",
+      "trademark rights",
+      "software",
+      "developer documentation"
+    ],
+    "terms": "ASSET-LICENSE.md",
+    "notices": "THIRD_PARTY.md"
+  },
+  "sources": "THIRD_PARTY.md"
+}

@@ -2,7 +2,7 @@
 
 | Category | Assets |
 | --- | --- |
-| [Animals](animals/) | No assets yet |
+| [Animals](animals/) | [Bay Horse](animals/bay-horse/) |
 | [Cars](cars/) | [Ford Bronco DR](cars/ford-bronco-dr/) including Ridge |
 | [Environments](environments/) | [Red Canyon](environments/red-canyon/) |
 | [Props](props/) | [M4 Studio](props/m4-studio/) |
