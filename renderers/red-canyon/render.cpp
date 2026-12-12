@@ -47,7 +47,7 @@ void particles(int f){
  float weight=sat(r[5+2*k]/12500.f)*sat(r[3]/12.f);
  if(weight<.01)continue;
  float a=noise(j,k),b=noise(k,j+42);
- V pt=matrices[j*(no+2)].col(0)*(k<2?-1.46f:1.5f)+matrices[j*(no+2)].col(1)*(k%2?.935f:-.935f);
+ V pt=frameMatrices(j)[0].col(0)*(k<2?-1.46f:1.5f)+frameMatrices(j)[0].col(1)*(k%2?.935f:-.935f);
  pt=pt+V{cur[0]-r[0]+.16f+t*(1.55f+.8f*b),r[1]-cur[1]+t*(1.8f*a+(k%2?.8f:-.8f)),r[4+2*k]-cur[2]+.07f+t*(1.23f+.72f*b)}-origin;
  float z=-dot(pt,backv);if(z<2)continue;
  float sc=focal/z,rad=(.21f+t*(1.05f+.48f*a))*sc;
@@ -178,7 +178,7 @@ void draw(int frame){
  }
  float sh=shadow(pos);
  if(m.type==2){
- float x=pos.x+offset,y=pos.y+matrices[frame*(no+2)].col(3).y;
+ float x=pos.x+offset,y=pos.y+frameMatrices(frame)[0].col(3).y;
 
  int i=int(65536+x*450)&2047,j=int(65536-y*450)&2047;
  auto p=trail+3*(j*2048+i);
@@ -205,8 +205,8 @@ void draw(int frame){
  }}
   Flow mv{};
  if(z[k].depth>0){
- int i=z[k].id<0?324:ids[z[k].id];Mat *m=matrices.data()+(no+2)*frame;
- Mat a=m[i+2],*prev=m-(frame?no+2:0),b=prev[i+2];
+ int i=z[k].id<0?324:ids[z[k].id];Mat *m=frameMatrices(frame);
+ Mat a=m[i+2],*prev=frame ? frameMatrices(frame-1) : m,b=prev[i+2];
  V relative=d*(focal/z[k].depth)+m[1].col(3)-a.col(3),p0=b.col(3)-prev[1].col(3);
  for(int j=0;j<3;j++){V axis=a.col(j);p0=p0+b.col(j)*(dot(relative,axis)/max(1.e-9f,dot(axis,axis)));}
  float proj=focal/max(.01f,-dot(p0,prev[1].col(2)));

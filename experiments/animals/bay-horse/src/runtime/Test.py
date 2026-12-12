@@ -4,13 +4,28 @@ import json,sys,time,threading,http.server
 from playwright.sync_api import sync_playwright
 root=Path(sys.argv[1]).resolve()
 three=Path(sys.argv[2]).resolve()
+
+# Resolve only known fixtures at startup. Requests select in-memory responses.
+def fixture(folder, name, kind):
+    path = (folder/name).resolve(strict=True)
+    if not path.is_relative_to(folder):
+        raise ValueError('Fixture outside runtime directory')
+    return path.read_bytes(), kind
+
+
+modules = ('build/three.module.js', 'build/three.core.js',
+           'examples/jsm/loaders/GLTFLoader.js', 'examples/jsm/utils/BufferGeometryUtils.js')
+responses = {'/'+name: fixture(three, name, 'text/javascript') for name in modules}
+for level in range(4):
+    name = f'Bay-LOD{level}.glb'
+    responses['/'+name] = fixture(root, name, 'model/gltf-binary')
+
+
 class Files(http.server.BaseHTTPRequestHandler):
     def log_message(self,*a):pass
     def do_GET(self):
         if self.path=='/':data=b'<body style="margin:0"><script type="importmap">{"imports":{"three":"/build/three.module.js"}}</script></body>';kind='text/html'
-        elif self.path in ['/Bay-LOD%d.glb'%i for i in range(4)]:data=(root/self.path[1:]).read_bytes();kind='model/gltf-binary'
-        elif self.path.endswith('.js') and (p:=(three/self.path[1:]).resolve()).is_relative_to(three) and p.is_file():
-            data=p.read_bytes();kind='text/javascript'
+        elif self.path in responses:data,kind=responses[self.path]
         else:self.send_error(404);return
         self.send_response(200);self.send_header('Content-Type',kind);self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),Files)

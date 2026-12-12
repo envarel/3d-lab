@@ -2,7 +2,7 @@
 import json
 import unittest
 from unittest.mock import patch
-from catalog.server import ASSETS, STUDIOS, routes, byte_range
+from catalog.server import ASSETS, STUDIOS, routes, byte_range, media_type
 
 
 class CatalogTests(unittest.TestCase):
@@ -16,6 +16,20 @@ class CatalogTests(unittest.TestCase):
         for slug in ASSETS:
             self.assertIn('/'+slug+'.json', files)
             self.assertIn('/'+slug+'.webp', files)
+
+    def test_media_types(self):
+        for name, expected in [('index.html','text/html'), ('viewer.js','text/javascript'),
+                               ('ASSET-LICENSE.md','text/plain'), ('preview.mp4','video/mp4'),
+                               ('asset.glb','model/gltf-binary'), ('unknown','application/octet-stream')]:
+            self.assertEqual(media_type(name), expected)
+
+    def test_download_names(self):
+        with patch('catalog.server.zipfile.is_zipfile', return_value=True):
+            _, files, _ = routes()
+        for route, path in files.items():
+            if route.endswith('.zip'):
+                self.assertEqual(route, '/'+path.name)
+                self.assertRegex(path.name, r'^[a-z0-9-]+[.]zip$')
 
     def test_media_ranges(self):
         self.assertEqual(byte_range('bytes=5-',100),(5,99))

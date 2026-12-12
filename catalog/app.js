@@ -92,7 +92,8 @@ function show(tab) {
   $('model').ariaPressed=String(!film);
   $('film').ariaPressed=String(film);
   if (film) {
-    video.src='/'+asset.asset+'/previews/'+$('which').value+'.mp4';
+    const clip = $('which').value === 'turntable' ? 'turntable.mp4' : 'animation.mp4';
+    video.src='/'+asset.asset+'/previews/'+clip;
     video.play().catch(()=>{});
   } else video.pause();
 }

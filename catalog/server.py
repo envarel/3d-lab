@@ -1,7 +1,6 @@
 """Serve only the private kit catalog and a fixed set of local dependencies."""
 import argparse
 import json
-import mimetypes
 import re
 import shutil
 import zipfile
@@ -28,6 +27,18 @@ for file in ('build/three.module.min.js','build/three.core.min.js',
              'examples/jsm/loaders/GLTFLoader.js','examples/jsm/controls/OrbitControls.js',
              'examples/jsm/environments/RoomEnvironment.js','examples/jsm/utils/BufferGeometryUtils.js'):
     STATIC['/'+file] = MODULES/'three'/file
+
+
+MEDIA_TYPES = {
+    '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
+    '.woff2': 'font/woff2', '.json': 'application/json', '.md': 'text/plain',
+    '.webp': 'image/webp', '.png': 'image/png', '.mp4': 'video/mp4',
+    '.glb': 'model/gltf-binary',
+}
+
+
+def media_type(name):
+    return MEDIA_TYPES.get(Path(name).suffix.lower(), 'application/octet-stream')
 
 
 def byte_range(header, size):
@@ -145,19 +156,19 @@ class Handler(BaseHTTPRequestHandler):
                     self.wfile.write(index)
             elif path in files:
                 with files[path].open('rb') as f:
-                    if path.endswith('.zip'):
+                    if files[path].suffix == '.zip':
                         self.send_response(200)
-                        self.send_header('Content-Disposition',f'attachment; filename="{path[1:]}"')
+                        self.send_header('Content-Disposition',f'attachment; filename="{files[path].name}"')
                         self.headers_for('application/zip',files[path].stat().st_size, sent=True)
                     else:
-                        kind = 'text/plain' if path=='/terms' else mimetypes.guess_type(path)[0]
+                        kind = media_type(files[path])
                         self.headers_for(kind,files[path].stat().st_size)
                     if not head:
                         shutil.copyfileobj(f,self.wfile)
             elif path in members:
                 archive, name = members[path]
                 with zipfile.ZipFile(archive) as z, z.open(name) as f:
-                    kind = 'model/gltf-binary' if name.endswith('.glb') else mimetypes.guess_type(name)[0]
+                    kind = media_type(name)
                     length = z.getinfo(name).file_size
                     if name.endswith('.mp4') and 'Range' in self.headers:
                         try:

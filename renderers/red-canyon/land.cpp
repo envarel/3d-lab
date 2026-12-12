@@ -26,7 +26,7 @@ float lit(V q){
  float z=p.z+.045f;float *d=sunmap.data()+y*ns+x;
  return .25f*((d[0]<z)+(d[1]<z)+(d[ns]<z)+(d[ns+1]<z));}
 void landscape(){
- FILE *cam=fopen("cams","rb");for(int f=0;f<780;f++)fread(&matrices[(no+2)*f+1],64,1,cam);fclose(cam);
+ FILE *cam=fopen("cams","rb");for(int f=0;f<780;f++)fread(&frameMatrices(f)[1],64,1,cam);fclose(cam);
  int ii=0;for(auto file:{"rocky_trail_02","rock_face_03","rock_boulder_dry"})fread(images[ii++],1,sizeof images[0],fopen(file,"rb"));
  vector<Mesh> meshes;
  FILE*f=fopen("land","rb");int k;
@@ -61,7 +61,7 @@ void landscape(){
 }
 V off;
 void projectLand(int frame){
- off=matrices[frame*(no+2)].col(3);
+ off=frameMatrices(frame)[0].col(3);
  for(auto c:chunks){
  V r=c.mid-(off+origin);float z=-dot(r,backv);
  if(z+c.rad<=0||abs(dot(r,rightv))>.42f*z+1.095f*c.rad||abs(dot(r,up))>.24f*z+1.04f*c.rad)continue;
