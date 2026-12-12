@@ -72,13 +72,24 @@ def check(browser, url):
     for slug,category in [('iris','Robots'),('cobra-alpine','Aircraft')]:
         page.select_option('#category',label=category)
         page.click(f'[data-asset="{slug}"]')
-        for idx in range(3):
-            page.click(f'[data-render="{idx}"]')
-            page.wait_for_function('''slug => {
-                const im = document.querySelector('#still')
-                return im.src.includes('/'+slug+'/') && im.complete &&
-                    im.naturalWidth===2560 && im.naturalHeight===1440
-            }''',arg=slug)
+        names=['Hover','Drift','Interface'] if slug=='iris' else ['In Place','Flight']
+        page.wait_for_selector('#notice',state='hidden')
+        assert page.locator('#clip option').all_text_contents()==names
+        assert page.locator('[data-level]').count()==2
+        assert page.locator('#detail a[href$=".png"]').count()==3
+        for clip in names:
+            page.select_option('#clip',label=clip)
+        for n in (0,1):
+            page.click(f'[data-level="{n}"]')
+            page.wait_for_selector('#notice',state='hidden')
+            assert page.locator('#clip option:checked').inner_text()==names[-1]
+            assert page.get_attribute('.model-link','href').endswith(f'-LOD{n}.glb')
+            page.locator('#time').evaluate('e=>{e.value=.8;e.dispatchEvent(new Event("input"))}')
+            page.wait_for_timeout(500)
+            page.screenshot(path=Path('build')/f'{slug}-{n}.png')
+        page.click('#film')
+        page.wait_for_function("document.querySelector('video').readyState>=2")
+        page.click('#model')
         assert page.get_attribute('.download','href')==f'/{slug}.zip'
     page.select_option('#category',label='Props')
     page.click('[data-asset="m4-studio"]')

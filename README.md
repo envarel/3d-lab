@@ -31,7 +31,7 @@ Each kit includes a Blender scene, two animated GLBs, four stills and a motion p
 | [![Iris](gallery/iris.webp)](experiments/robots/iris/) | [![Cobra Alpine](gallery/cobra-alpine.webp)](experiments/aircraft/cobra-alpine/) |
 | [Iris kit](packages/iris.zip) · Hover rig and two motion studies | [Cobra Alpine kit](packages/cobra-alpine.zip) · 24-second mountain flight |
 
-Both kits include an editable scene, stills and silent 1080p60 video. See [rendering and validation](docs/RENDERING.md) and the [aircraft rights notes](experiments/aircraft/cobra-alpine/THIRD_PARTY.md).
+Both kits include two animated GLB levels, an editable Blender scene, stills and silent 1080p60 video. See [runtime exports](docs/FLIGHT.md). See [rendering and validation](docs/RENDERING.md) and the [aircraft rights notes](experiments/aircraft/cobra-alpine/THIRD_PARTY.md).
 
 ## Rights and attribution
 

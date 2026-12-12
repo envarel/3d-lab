@@ -38,6 +38,12 @@ class CatalogTests(unittest.TestCase):
             self.assertIn('/'+slug+'.zip', files)
             self.assertIn('/'+slug+'/collision.glb', members)
         for url, (path,entry) in members.items():
+            if path.stem in ('iris','cobra-alpine'):
+                slug=path.stem
+                stem,film=('Iris','Drift') if slug=='iris' else ('Cobra-Alpine','Flight')
+                self.assertIn(entry,{f'exports/{film}.mp4',*[f'exports/{stem}-LOD{n}.glb' for n in range(2)]})
+                self.assertEqual(url,'/'+slug+'/'+('previews/animation.mp4' if entry.endswith('.mp4') else entry))
+                continue
             if path.stem in ('nova','orbit','vesper'):
                 slug = path.stem
                 prefix = f'/{slug}/'
@@ -73,3 +79,22 @@ class CatalogTests(unittest.TestCase):
                 self.assertIn('/'+slug+'/'+level['file'],members)
             self.assertIn('/'+slug+'/previews/animation.mp4',members)
         self.assertNotIn('/.git/config',files)
+
+
+class FlightCatalogTests(unittest.TestCase):
+    def test_flight_studios(self):
+        with patch('catalog.server.zipfile.is_zipfile',return_value=True):
+            data,files,members=routes()
+        for slug,names in [('iris',['Hover','Drift','Interface']),('cobra-alpine',['In Place','Flight'])]:
+            actor=next(a for a in json.loads(data) if a['asset']==slug)
+            self.assertEqual([a['name'] for a in actor['clips']],names)
+            self.assertEqual(len(actor['lods']),2)
+            high,low=actor['lods']
+            self.assertGreater(high['triangles'],low['triangles'])
+            self.assertLess(low['bytes'],high['bytes'])
+            for level in actor['lods']:
+                url=f"/{slug}/{level['file']}"
+                self.assertEqual(members[url][1],level['file'])
+            for still in actor['renders']:
+                self.assertIn(f'/{slug}/{still}',files)
+            self.assertEqual(members[f'/{slug}/previews/animation.mp4'][1],actor['preview'])

@@ -12,4 +12,12 @@ Flight.mp4 uses the supplied accelerated camera edit with precomputed environmen
 
 [Liftoff](exports/Liftoff.png) · [Apron](exports/Apron.png) · [Bank](exports/Bank.png) · [Flight](exports/Flight.mp4)
 
-The packed Blender file is the editable source. Open with Blender 4.3.2. The stills use Cycles and Open Image Denoise. The supplied 1080p60 films use separate offline renderers. The kit contains no GLB or audio. See [render notes](../../../docs/RENDERING.md).
+The packed Blender file is the editable source. Open with Blender 4.3.2. The stills use Cycles and Open Image Denoise. The supplied 1080p60 films use separate offline renderers. All media are silent. See [render notes](../../../docs/RENDERING.md).
+
+## Animated GLBs
+
+[LOD 0](exports/Cobra-Alpine-LOD0.glb) · [LOD 1](exports/Cobra-Alpine-LOD1.glb) · [Build instructions](../../../docs/FLIGHT.md)
+
+The aircraft GLBs contain two synchronized 24-second takes at 60 Hz. In Place keeps the root at its starting position while retaining attitude and spinning rotors. Flight includes the baked world trajectory. Play one take at a time and reset the root before restarting Flight. The viewer tracks the moving root. The valley, camera, lights, dust and vegetation stay in Blender. The runtime mesh uses simplified glazing.
+
+LOD 0 has 265,178 triangles. LOD 1 has 80,938. Both GLBs embed repeating color and roughness/metallic textures over material factors derived from the original shaders. Procedural bump detail and studio lighting differ in Blender. Choose LOD 1 for lighter playback.

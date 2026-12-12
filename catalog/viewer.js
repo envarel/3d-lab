@@ -106,6 +106,8 @@ export function viewer(container, frame) {
   shadow.rotation.x = -Math.PI/2;
   scene.add(shadow,grid);
   let model, mixer, action, target, size, route, follow, truck, heading, radius;
+  let flightRoot;
+  const lastFlight = new T.Vector3();
   let stamp = 0, wire = false, floor = true, last = 0, dirty = true;
   const clean = () => {
     if (!model) return;
@@ -180,6 +182,8 @@ export function viewer(container, frame) {
     model.scene.updateMatrixWorld(true);
     route=id==='red-canyon' && !part;
     truck=model.scene.getObjectByName('Path_•_metres') || model.scene.children[0];
+    flightRoot=id==='cobra-alpine' ? model.scene.getObjectByName('Flight') : null;
+    if (flightRoot) lastFlight.copy(flightRoot.position);
     restoreColors(model.scene);
     scene.fog = route ? new T.FogExp2(0xe0ceba,.012) : null;
     camera.near=route ? .12 : .01;
@@ -191,12 +195,13 @@ export function viewer(container, frame) {
     size=box.getSize(new T.Vector3());
     const span=Math.max(...size);
     // Leave room below tall characters for the floating transport controls.
-    if (["nova","orbit","vesper"].includes(id)) {
+    if (["nova","orbit","vesper","iris"].includes(id)) {
       target.y-=size.y*.075;
       size.y*=1.13;
     }
     heading=(id==='ford-bronco-dr' && !part ? new T.Vector3(-.8,.38,1)
        : new T.Vector3(.45,.29,1)).normalize();
+    if (flightRoot) heading=new T.Vector3(-.63,.21,1).normalize();
     grid.visible=floor && !route;
     grid.position.set(target.x,box.min.y-(id==='kestrel' && !part ? span*.075 : .006),target.z);
     grid.scale.setScalar(span*.32);
@@ -222,6 +227,18 @@ export function viewer(container, frame) {
       if (time!==action.time) {
         action.time=time;
         mixer.update(0);
+        dirty=true;
+      }
+    }
+    if (flightRoot) {
+      // Keep orbit and zoom relative to the actor during world-space travel and seeking.
+      const delta = flightRoot.position.clone().sub(lastFlight);
+      if (delta.lengthSq()>0) {
+        camera.position.add(delta);
+        controls.target.add(delta);
+        target.add(delta);
+        lastFlight.copy(flightRoot.position);
+        shadow.visible=flightRoot.position.y<.2;
         dirty=true;
       }
     }

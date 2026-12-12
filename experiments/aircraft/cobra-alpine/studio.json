@@ -1,10 +1,11 @@
 {
   "asset": "cobra-alpine",
   "title": "Cobra Alpine",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "format": "studio",
   "formats": [
     "BLEND",
+    "GLB",
     "MP4"
   ],
   "description": "An animated helicopter in a modeled mountain valley, with an apron, hangar, moving vegetation and dust.",
@@ -36,6 +37,74 @@
   },
   "sources": "THIRD_PARTY.md",
   "deliverables": [
-    "exports/Flight.mp4"
-  ]
+    "exports/Flight.mp4",
+    "exports/Cobra-Alpine-LOD0.glb",
+    "exports/Cobra-Alpine-LOD1.glb"
+  ],
+  "dimensions_m": [
+    16.257,
+    4.282,
+    3.768
+  ],
+  "animations": [
+    {
+      "name": "In Place",
+      "seconds": 24.0,
+      "frames": 1440,
+      "loop": false
+    },
+    {
+      "name": "Flight",
+      "seconds": 24.0,
+      "frames": 1440,
+      "loop": false
+    }
+  ],
+  "materials": [
+    "Vermilion enamel",
+    "Ivory enamel",
+    "Graphite",
+    "Elastomer",
+    "Basalt",
+    "Aluminium",
+    "Chromium",
+    "Glazing",
+    "Signal yellow",
+    "Ruby",
+    "Jade",
+    "Landing light",
+    "Seat upholstery",
+    "Webbing",
+    "Horizon sky",
+    "Horizon ground",
+    "Panel lettering",
+    "Instrument faces",
+    "Primer",
+    "Weathered stencil",
+    "Aged instrument ink",
+    "Wrinkle lacquer",
+    "Black anodized alloy",
+    "Textile insulation",
+    "Cast aluminium",
+    "Indicator glass",
+    "Phosphated fasteners",
+    "Faded ochre",
+    "Sealant"
+  ],
+  "levels": [
+    {
+      "file": "exports/Cobra-Alpine-LOD0.glb",
+      "bytes": 14165736,
+      "triangles": 265178,
+      "placed_triangles": 265178
+    },
+    {
+      "file": "exports/Cobra-Alpine-LOD1.glb",
+      "bytes": 6172056,
+      "triangles": 80938,
+      "placed_triangles": 80938
+    }
+  ],
+  "preview": "exports/Flight.mp4",
+  "defaultAction": "In Place"
 }

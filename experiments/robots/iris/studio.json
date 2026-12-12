@@ -1,10 +1,11 @@
 {
   "asset": "iris",
   "title": "Iris",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "format": "studio",
   "formats": [
     "BLEND",
+    "GLB",
     "MP4"
   ],
   "description": "A hovering automaton with a 47-bone rig, articulated fingers, segmented lower body and procedural surfaces.",
@@ -37,6 +38,63 @@
   "sources": "THIRD_PARTY.md",
   "deliverables": [
     "exports/Drift.mp4",
-    "exports/Interface.mp4"
-  ]
+    "exports/Interface.mp4",
+    "exports/Iris-LOD0.glb",
+    "exports/Iris-LOD1.glb"
+  ],
+  "dimensions_m": [
+    1.075,
+    0.572,
+    2.257
+  ],
+  "animations": [
+    {
+      "name": "Hover",
+      "seconds": 4.0,
+      "frames": 240,
+      "loop": true
+    },
+    {
+      "name": "Drift",
+      "seconds": 6.0,
+      "frames": 360,
+      "loop": true
+    },
+    {
+      "name": "Interface",
+      "seconds": 5.0,
+      "frames": 300,
+      "loop": true
+    }
+  ],
+  "materials": [
+    "01 • indigo ceramic",
+    "02 • brushed steel",
+    "03 • tungsten",
+    "04 • seals",
+    "05 • teal anodized",
+    "06 • ion",
+    "07 • visor core",
+    "09 • midnight weave",
+    "10 • smoked obsidian",
+    "11 • slate",
+    "12 • pixel teal",
+    "13 • frost"
+  ],
+  "levels": [
+    {
+      "file": "exports/Iris-LOD0.glb",
+      "bytes": 17032812,
+      "triangles": 221122,
+      "placed_triangles": 221122
+    },
+    {
+      "file": "exports/Iris-LOD1.glb",
+      "bytes": 7825580,
+      "triangles": 83466,
+      "placed_triangles": 83466
+    }
+  ],
+  "preview": "exports/Drift.mp4",
+  "defaultAction": "Hover"
 }

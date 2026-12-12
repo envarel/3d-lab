@@ -102,7 +102,8 @@ def routes(local=False):
             data.update(lods=data['levels'],format='skinned',collision=None)
             if ready:
                 entries = [level['file'] for level in runtime]
-                video = 'exports/Actions.mp4' if slug=='bay-horse' else 'exports/Motion.mp4'
+                video = {'iris':'exports/Drift.mp4','cobra-alpine':'exports/Flight.mp4',
+                         'bay-horse':'exports/Actions.mp4'}.get(slug,'exports/Motion.mp4')
                 if not all(re.fullmatch(r'exports/[A-Za-z0-9_-]+\.glb', entry)
                            and entry in data['deliverables'] for entry in entries):
                     raise ValueError('Invalid studio level for '+slug)
