@@ -11,12 +11,14 @@
 | [Nova](../experiments/characters/nova/) | Flight crew, two levels and three manual facial controls. | ChatGPT concept views. Prior animation removed and replaced with original cycles. Review the shared uniform and portrait provenance. |
 | [Orbit](../experiments/characters/orbit/) | Flight crew, two levels and three manual facial controls. | Same motion replacement and provenance review as Nova. |
 | [Vesper](../experiments/robots/vesper/) | Four-arm automaton with two detail levels. | Owner confirms ChatGPT concept views. Review procedural build and visual rights. |
+| [Iris](../experiments/robots/iris/) | Hover animation, hand gestures and a 47-bone Blender rig. | Owner confirmed the model. Keep the silent films and the attribution. |
+| [Cobra Alpine](../experiments/aircraft/cobra-alpine/) | Dense Blender scene with a 24-second flight. | **Hold** for third-party design and mark review. Keep Poly Haven CC0 credits. Audio excluded. |
 | [Bay Horse](../experiments/animals/bay-horse/) | Seven clips, four levels. Measure performance on target hardware. | Preserve the CC0 source notices. Reference photographs excluded. |
 | [Ford Bronco DR](../experiments/cars/ford-bronco-dr/) | Simulated study including Ridge. Unsuitable for engineering decisions. | **Hold** pending review of design, badges, sponsor graphics and livery. |
 | [Red Canyon](../experiments/environments/red-canyon/) | Scene with baked vehicle motion. | **Hold** with Bronco. Check vehicle content in every preview, scene and export. |
 | [M4 Studio](../experiments/props/m4-studio/) | Blender exterior prop and stills. | **Hold** pending review of third-party designs and marks. |
 
-All nine manifests retain pending review. The [license](../ASSET-LICENSE.md) covers original material to the extent of rights held. It cannot grant third-party permissions. Record clearance evidence or prepare a separate clean distribution containing only approved material. Removing a model from the gallery alone leaves its history accessible.
+All eleven manifests retain pending review. The [license](../ASSET-LICENSE.md) covers original material to the extent of rights held. It cannot grant third-party permissions. Record clearance evidence or prepare a separate clean distribution containing only approved material. Removing a model from the gallery alone leaves its history accessible.
 
 ## GitHub controls
 
@@ -33,7 +35,7 @@ The script never changes visibility, buys a plan, revokes access or overwrites a
 - [ ] Restrict PR creation to collaborators and keep Issues on. Verify the owner is the only writer and restrict agents to identities the owner authorizes. Review organization base permissions, teams, GitHub Apps and deploy keys independently. Public forks are expected.
 - [ ] Enforce the main ruleset against deletion and non-fast-forward updates. Limit changes to branches, tags and releases to approved writers. Confirm effective access from a separate read-only account.
 - [ ] Enable Dependabot alerts, secret scanning, push protection and private vulnerability reporting where available. Verify a private reporting channel. Check Actions defaults, workflow permissions, secrets and recent run logs. No dependency update PRs are scheduled.
-- [ ] Verify organization billing, LFS bandwidth and budget alerts. The candidate checkout has about 1.49 GB of LFS content including 550 MB of ZIPs. A hundred downloads of all ZIPs transfer about 55 GB before caching. Historical versions add storage. These are estimates, not billing totals.
+- [ ] Verify organization billing, LFS bandwidth and budget alerts. Measure the hydrated archives with `du -ch packages/*.zip` and account for historical LFS versions.
 - [ ] Review reachable commits and references for personal information. Old clones, retained objects, logs and local backups may preserve prior metadata. Never upload the backup. Re-clone after the history change or replay unpublished work onto current main.
 
 ## Candidate verification
@@ -53,5 +55,5 @@ npm audit --prefix tools/library --ignore-scripts --audit-level=moderate
 The Library integrity workflow runs on main with a read-only token and a pointer-only checkout. It scans reachable Git text for selected secret patterns and no-reply addresses, compares file hashes and LFS pointers with assets.sha256, validates catalog metadata and audits both npm lockfiles. Full asset verification still requires downloaded objects. The pattern scan cannot clear binary content, private references, third-party rights or every possible secret.
 
 - [ ] Compare both Kestrel resolutions, inspect each ZIP and its notices, review all Blender scenes with auto-execution disabled and run the [viewer smoke test](PHASE-4.md).
-- [ ] Check all nine ZIPs against [assets.sha256](../assets.sha256). Update [release notes](../CHANGELOG.md) with the exact revision, known limitations and reviewed assets.
+- [ ] Check all eleven ZIPs against [assets.sha256](../assets.sha256). Update [release notes](../CHANGELOG.md) with the exact revision, known limitations and reviewed assets.
 - [ ] Obtain explicit owner approval for scope, visibility and release. Migrate pending-only validation and manifest flags together for the approved release. Rebuild changed packages, rerun checks, then create the approved version tag. Do not publish a mixed history with unresolved holds.

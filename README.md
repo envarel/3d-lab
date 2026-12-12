@@ -1,6 +1,6 @@
 # Envarel 3D Lab
 
-Nine Blender asset studies for developers and artists. Download a single kit, open a scene in Blender 4.3.2 or inspect the animated GLBs in the local catalog. The viewer works without an engine. Each asset guide covers its own formats and limitations.
+Eleven Blender asset studies for developers and artists. Download a single kit, open a scene in Blender 4.3.2 or inspect the animated GLBs in the local catalog. The viewer works without an engine. Each asset guide covers its own formats and limitations.
 
 **v1.0.0 candidate** · [Release review](docs/RELEASE.md) · [Changes](CHANGELOG.md) · [Security](SECURITY.md) · [Asset rights](ASSET-LICENSE.md)
 
@@ -23,6 +23,15 @@ Nine Blender asset studies for developers and artists. Download a single kit, op
 | [Nova kit](packages/nova.zip) | [Orbit kit](packages/orbit.zip) | [Vesper kit](packages/vesper.zip) |
 
 Each kit includes a Blender scene, two animated GLBs, four stills and a motion preview. See [character and robot development notes](docs/CAST.md).
+
+## Animated Blender scenes
+
+| Robots · Iris | Aircraft · Cobra Alpine |
+| --- | --- |
+| [![Iris](gallery/iris.webp)](experiments/robots/iris/) | [![Cobra Alpine](gallery/cobra-alpine.webp)](experiments/aircraft/cobra-alpine/) |
+| [Iris kit](packages/iris.zip) · Hover rig and two motion studies | [Cobra Alpine kit](packages/cobra-alpine.zip) · 24-second mountain flight |
+
+Both kits include an editable scene, stills and silent 1080p60 video. See [rendering and validation](docs/RENDERING.md) and the [aircraft rights notes](experiments/aircraft/cobra-alpine/THIRD_PARTY.md).
 
 ## Rights and attribution
 

@@ -43,6 +43,11 @@ if src.stem=='Strider06':
         c.rotation_euler=(Vector((0,0,h))-c.location).to_track_quat('-Z','Y').to_euler()
         c.data.ortho_scale=size
         shot(name,1,3072,2048)
+elif src.stem in ('Iris','Cobra-Alpine'):
+    shots = ([('Drift',32),('Interface',496),('Orbit',178)] if src.stem=='Iris'
+             else [('Apron',1),('Bank',937),('Liftoff',319)])
+    for name,frame in shots:
+        shot(name,frame,2560,1440)
 elif src.stem=='M4':
     for marker in s.timeline_markers:
         if marker.name in ('Classic','Glass'):

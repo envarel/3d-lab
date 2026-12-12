@@ -20,6 +20,7 @@ The preview stills use separate camera presets. This CPU build runs Cycles with 
 | Strider 06 | 3072 × 2048 |
 | M4 Studio | 3840 × 1920 |
 | Bay III and IV | 2560 × 1600 and a 3072 × 2048 portrait |
+| Iris and Cobra Alpine | 2560 × 1440 |
 | Kestrel | 2560 × 2560 cover source |
 | Bronco and Red Canyon | 3840 × 2160 cover sources |
 
@@ -41,8 +42,12 @@ The studio reels sample motion at 60 Hz with 4× MSAA and encode H.264 at CRF 14
 
 The four driving films use their original offline rasterizers and camera caches with a 3840 × 2160 visibility buffer resolved to 1920 × 1080 at 60 fps, BT.709 and H.264 CRF 13. The Bronco shakedown uses a softened horizon and full four-sample surface evaluation. The historical Bronco and Ridge film caches are external build inputs. See [the canyon renderer](../renderers/red-canyon) for the canyon workflow. Place the finished films in `build/hq/video` using the filenames in the asset exports.
 
+## Additional Blender studies
+
+Run `studio_stills.py` with Iris.blend or Cobra-Alpine.blend for the new studio images. Use the same external denoising step. The original 60 Hz offline films are retained with video streams intact. The Alpine package omits all audio, including the Blender sound strip. See each asset guide for differences between the supplied films and the editable scenes. Copy reviewed PNGs into the respective exports directories and run `python3 tools/studio.py iris` or `python3 tools/studio.py cobra-alpine`.
+
 ## Review and install
 
 Inspect the actual pixels, including shadow edges, faces, reflections and moving details. Compare multiple points in every film. Check for texture seams separately from sampling noise. Keep the independent private variant builds outside the library.
 
-`python3 tools/refresh_media.py strider-06` installs the staged masters for one slug and rebuilds its kit. The command overwrites working files. For the three multi-format kits it verifies the previous archive, preserves its reviewed exports and replaces the scene and previews. For the other kits it uses the studio packager. Review the diff, refresh changed checksums in `assets.sha256`, run `python3 tools/validate.py --full` and follow the [release checklist](RELEASE.md). The validator checks saved scene settings and movie dimensions and frame rates. Visual review is still required.
+`python3 tools/refresh_media.py strider-06` installs the staged masters for one of the initial nine slugs and rebuilds its kit. The command overwrites working files. For the three multi-format kits it verifies the previous archive, preserves its reviewed exports and replaces the scene and previews. For the other kits it uses the studio packager. Review the diff, refresh changed checksums in `assets.sha256`, run `python3 tools/validate.py --full` and follow the [release checklist](RELEASE.md). The validator checks saved scene settings and movie dimensions and frame rates. Visual review is still required.

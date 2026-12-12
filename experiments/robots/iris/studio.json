@@ -1,0 +1,42 @@
+{
+  "asset": "iris",
+  "title": "Iris",
+  "version": "1.0.0",
+  "format": "studio",
+  "formats": [
+    "BLEND",
+    "MP4"
+  ],
+  "description": "A hovering automaton with a 47-bone rig, articulated fingers, segmented lower body and procedural surfaces.",
+  "scene": "blender/Iris.blend",
+  "renders": [
+    "Drift.png",
+    "Interface.png",
+    "Orbit.png"
+  ],
+  "fps": 60,
+  "frames": 660,
+  "units": "meters",
+  "release": false,
+  "review": "pending",
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Envarel 3D Lab",
+    "source": "https://github.com/envarel/3d-lab",
+    "scope": "Original Envarel asset content to the extent of rights held",
+    "excludes": [
+      "third-party content",
+      "trademark rights",
+      "software",
+      "developer documentation"
+    ],
+    "terms": "ASSET-LICENSE.md",
+    "notices": "THIRD_PARTY.md"
+  },
+  "sources": "THIRD_PARTY.md",
+  "deliverables": [
+    "exports/Drift.mp4",
+    "exports/Interface.mp4"
+  ]
+}

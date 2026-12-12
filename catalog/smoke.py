@@ -69,6 +69,17 @@ def check(browser, url):
     page.wait_for_function("document.querySelector('video').readyState>=2")
     assert not page.is_visible('#which')
     check_cast(page)
+    for slug,category in [('iris','Robots'),('cobra-alpine','Aircraft')]:
+        page.select_option('#category',label=category)
+        page.click(f'[data-asset="{slug}"]')
+        for idx in range(3):
+            page.click(f'[data-render="{idx}"]')
+            page.wait_for_function('''slug => {
+                const im = document.querySelector('#still')
+                return im.src.includes('/'+slug+'/') && im.complete &&
+                    im.naturalWidth===2560 && im.naturalHeight===1440
+            }''',arg=slug)
+        assert page.get_attribute('.download','href')==f'/{slug}.zip'
     page.select_option('#category',label='Props')
     page.click('[data-asset="m4-studio"]')
     page.click('[data-render="1"]')

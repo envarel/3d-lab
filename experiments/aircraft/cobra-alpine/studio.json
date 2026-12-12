@@ -1,0 +1,41 @@
+{
+  "asset": "cobra-alpine",
+  "title": "Cobra Alpine",
+  "version": "1.0.0",
+  "format": "studio",
+  "formats": [
+    "BLEND",
+    "MP4"
+  ],
+  "description": "An animated helicopter in a modeled mountain valley, with an apron, hangar, moving vegetation and dust.",
+  "scene": "blender/Cobra-Alpine.blend",
+  "renders": [
+    "Liftoff.png",
+    "Apron.png",
+    "Bank.png"
+  ],
+  "fps": 60,
+  "frames": 1440,
+  "units": "meters",
+  "release": false,
+  "review": "pending",
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Envarel 3D Lab",
+    "source": "https://github.com/envarel/3d-lab",
+    "scope": "Original Envarel asset content to the extent of rights held",
+    "excludes": [
+      "third-party content",
+      "trademark rights",
+      "software",
+      "developer documentation"
+    ],
+    "terms": "ASSET-LICENSE.md",
+    "notices": "THIRD_PARTY.md"
+  },
+  "sources": "THIRD_PARTY.md",
+  "deliverables": [
+    "exports/Flight.mp4"
+  ]
+}

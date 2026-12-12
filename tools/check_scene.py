@@ -13,6 +13,11 @@ for scene in (bpy.data.scenes if "--final" in sys.argv else ()):
         raise ValueError(f'Check final render settings in {scene.name}')
 
 s = bpy.context.scene
+if Path(bpy.data.filepath).stem in ('Iris','Cobra-Alpine') and (
+        bpy.data.sounds or any(scene.sequence_editor and
+        any(strip.type=='SOUND' for strip in scene.sequence_editor.sequences_all)
+        for scene in bpy.data.scenes)):
+    raise RuntimeError('Unexpected sound in a silent studio scene')
 if s.camera is None or not any(o.type == 'MESH' for o in s.objects):
     raise RuntimeError('Missing camera or meshes')
 missing = [i.name for i in bpy.data.images if i.source == 'FILE' and not i.packed_file
