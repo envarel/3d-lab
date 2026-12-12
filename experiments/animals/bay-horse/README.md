@@ -2,9 +2,39 @@
 
 [Private studio ZIP](../../../packages/bay-horse.zip) · [Credit](CREDITS.md) · [Third-party notices](THIRD_PARTY.md)
 
-The ZIP includes the packed scene and selected renders. The repository adds build scripts, tests, walk video and the offline gallery.
+The ZIP includes the packed scene and selected renders. The repository adds build scripts, tests, walk and gallop videos and the offline gallery.
+
+## Bay IV · 0.4.0
+
+[Packed Blender file](blender/Bay-IV.blend) · [Gallop preview](exports/Gallop.mp4) · [Walk preview](exports/Orbit.mp4) · [Running pose](exports/Run.png)
+
+Open the scene in Blender 4.3.2. It opens on the run. Use Space for playback. Set the timeline range to the take you need. Both takes use 30 fps and meters.
+
+| Take | Frames | Distance per stride | Strides | Speed |
+| --- | --- | --- | --- | --- |
+| Walk | 1–120 | 1.24 m | 3 | 0.93 m/s |
+| Gallop | 121–180 | 3.60 m | 3 | 5.4 m/s |
+
+The run is a four-beat gait. The hind hooves touch down first, then the fore hooves. All four clear the ground together for three frames per stride. The camera shows the profile, front three-quarter and opposite side in successive strides. The preview disables the short coat modifier for rendering speed. Use the scene or Run.png to judge the detailed coat.
+
+Treat the takes separately. A cut at 121 resets the root from the end of the walk to the start of the gallop. For continuous running, sample 121–140 and offset each repeat by 3.60 m along X. Frame 141 is the next stride boundary. For in-place playback, keep the root fixed and move the camera and subject together. The procedural run uses baked mesh and curve shape keys. There is no skeletal rig, motion capture or continuous transition between gaits.
+
+### Rebuild Bay IV
+
+Run from this folder with the LFS files present. The first command creates a new Bay-IV-… directory in the working folder. For a complete rebuild from source, generate the Bay III scene first using the instructions below and substitute its path in the first command.
+
+```sh
+blender -b blender/Bay-III.blend --python-exit-code 1 -P src/Gallop.py
+blender -b blender/Bay-IV.blend --python-exit-code 1 -P src/CheckGallop.py
+```
+
+The second command tests the tracked scene. Substitute the new scene to test a rebuild. It measures planted hoof drift and clearance, checks the active pose weights and verifies the root trajectory. These checks do not establish biomechanical accuracy. Use src/RenderRun.py with the Bay IV scene to render raw preview frames into run-preview beside the scene. The published preview also uses Open Image Denoise and H.264 encoding.
 
 ## Bay III · 0.3.0
+
+[Archived Blender scene](blender/Bay-III.blend) · [Original preview sheet](exports/Views.jpg)
+
+The remaining notes describe the archived walking study.
 
 Open **Angles.html** locally in a browser to inspect the horse. Select Body or Head, then swipe, press the arrow keys or select a thumbnail. The stills are embedded, so the viewer works offline. **exports/Views.jpg** shows all twelve renders together.
 

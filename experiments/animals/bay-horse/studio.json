@@ -1,17 +1,18 @@
 {
   "asset": "bay-horse",
   "title": "Bay Horse",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "status": "experimental",
   "format": "studio",
-  "description": "Procedural bay horse with a four-beat walk and tracking cameras.",
-  "scene": "blender/Bay-III.blend",
+  "description": "Experimental animated horse with walk and gallop takes. Open the scene at frame 121 for the run.",
+  "scene": "blender/Bay-IV.blend",
   "renders": [
+    "Run.png",
     "Hero.png",
     "Walk.png"
   ],
   "fps": 30,
-  "frames": 120,
+  "frames": 180,
   "units": "meters",
   "release": false,
   "review": "pending",
@@ -30,5 +31,21 @@
     "terms": "ASSET-LICENSE.md",
     "notices": "THIRD_PARTY.md"
   },
-  "sources": "THIRD_PARTY.md"
+  "sources": "THIRD_PARTY.md",
+  "animation": "Baked shape keys and root motion",
+  "takes": [
+    {
+      "name": "Walk",
+      "start": 1,
+      "end": 120,
+      "metersPerSecond": 0.93
+    },
+    {
+      "name": "Gallop",
+      "start": 121,
+      "end": 180,
+      "metersPerSecond": 5.4
+    }
+  ],
+  "archive": "blender/Bay-III.blend"
 }
