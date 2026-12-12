@@ -1,3 +1,7 @@
+import json as _json
+from pathlib import Path as _Path
+_config = _Path('parameters.json')
+params = _json.loads(_config.read_text()) if _config.exists() else {}
 from shared import shading
 from math import *
 import csv
@@ -6,7 +10,7 @@ from shared.ridge import centre, road, step
 import bpy,os,random as rng,numpy as np,bmesh
 from mathutils import Vector as V,noise
 from functools import lru_cache
-rng.seed(33);R=rng.uniform;pick=rng.choice
+rng.seed(params.get('seed',33));R=rng.uniform;pick=rng.choice
 s=bpy.context.scene
 def group(n):
  global col
@@ -244,7 +248,7 @@ for j in range(320):
  grow(x,y,brush,R(.29,.98))
 for light in bpy.data.lights:
  if light.type=='AREA':light.energy*=.14
-sun=bpy.data.objects['Late light'];sun.rotation_euler=V((.84,.31,-.58)).to_track_quat('-Z','Y').to_euler();shading.illuminate(sun.data,4.5,(1,.829,.654));sun.data.angle=.028
+sun=bpy.data.objects['Late light'];sun.rotation_euler=V((.84,.31,-.58)).to_track_quat('-Z','Y').to_euler();shading.illuminate(sun.data,params.get('sun_energy',4.5),params.get('sun_color',(1,.829,.654)));sun.data.angle=.028
 nt=s.world.node_tree;nt.nodes.clear()
 tex=node('TexEnvironment',-450,0);tex.image=image('sky.hdr');bg=node('Background',-120,0);bg.inputs[1].default_value=.87;link(tex.outputs[0],bg.inputs[0])
 coord=node('TexCoord',-1010,0);rot=node('Mapping',-787,0);rot.inputs[2].default_value.z=2.46

@@ -22,7 +22,7 @@ def check_manifest(meta, asset):
         counts = [v[key] for v in levels]
         require(all(a>b>0 for a,b in zip(counts,counts[1:])), 'Invalid triangle progression')
     require(0 < meta['collision']['triangles'] < levels[-1]['triangles'], 'Invalid proxy')
-    require(len(meta['clips'])==(18 if asset=='kestrel' else 1), 'Missing clips')
+    require(len(meta['clips'])==(18 if meta.get('template',asset)=='kestrel' else 1), 'Missing clips')
     require(all(c['seconds']>0 and c['channels']>0 for c in meta['clips']), 'Empty clip')
     require(meta['materials'] and meta['parts'] and meta['textures'], 'Incomplete asset')
     for row in meta['textures']:
@@ -44,6 +44,13 @@ def check_zip(path):
         required = {'asset.json','CLIPS.md','README.md','ASSET-LICENSE.md','CREDITS.md','THIRD_PARTY.md',
                     'docs/DejaVu-LICENSE.txt','previews/turntable.mp4','previews/animation.mp4',
                     'previews/wireframe.png','previews/cover.webp'}
+        if 'template' in meta:
+            require('project.json' in names, 'Missing project settings')
+            project = json.loads(z.read(asset+'/project.json'))
+            require(project['id']==asset and project['template']==meta['template']
+                    and project['parameters']==meta['parameters']
+                    and project['review']=='pending' and project['release'] is False,
+                    'Project settings mismatch')
         for item in [*meta['lods'], *meta['parts'], meta['collision']]:
             require(z.getinfo(asset+'/'+item['file']).file_size==item['bytes'], 'GLB size mismatch')
         for row in meta['textures']:

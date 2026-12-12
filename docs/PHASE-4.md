@@ -13,7 +13,7 @@ npm ci --prefix catalog --ignore-scripts
 
 Start the catalog with `python3 catalog/server.py` and open [the local viewer](http://127.0.0.1:4310). Use `--port 4311` if the default port is taken. Press Ctrl+C to stop. Once the packages and dependencies are installed, browsing works offline. The dependencies are pinned in the catalog lockfile. Fonts, icons, textures and previews are served locally.
 
-The server binds to IPv4 loopback and serves a fixed list of files. It has no login system. Keep it local. Do not expose it through a tunnel or deploy it to a public host. Access to the repository does not grant redistribution rights. See [asset terms](../ASSET-LICENSE.md).
+The server binds to IPv4 loopback and serves explicit file routes for the tracked kits and [local builds](PHASE-5.md). It has no login system. Keep it local. Do not expose it through a tunnel or deploy it to a public host. Access to the repository does not grant redistribution rights. See [asset terms](../ASSET-LICENSE.md).
 
 ## Browse and inspect
 

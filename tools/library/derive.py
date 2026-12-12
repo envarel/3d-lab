@@ -1,5 +1,6 @@
 """Headless Blender worker. Run only through package.py."""
 import sys
+import struct
 from pathlib import Path
 from math import tau, sin, cos
 import bpy
@@ -113,6 +114,51 @@ export(proxies, folder / 'collision.glb')
 for ob in proxies:
     bpy.data.objects.remove(ob, do_unlink=True)
 
+if robot or '--motion' in sys.argv:
+    with (folder / f'LOD{level}.glb').open('rb') as f:
+        size = struct.unpack_from('<I', f.read(20), 12)[0]
+        materials = json.loads(f.read(size))['materials']
+    for entry in materials:
+        mat = bpy.data.materials.get(entry['name'])
+        if mat is None:
+            continue
+        pbr = entry.get('pbrMetallicRoughness',{})
+        mat.diffuse_color = pbr.get('baseColorFactor',(1,1,1,1))
+        if mat.use_nodes:
+            for node in mat.node_tree.nodes:
+                if node.type=='TEX_IMAGE' and node.image and 'height' not in node.image.name:
+                    mat.node_tree.nodes.active = node
+                    break
+
+if '--motion' in sys.argv:
+    # Capture the live rig before the interop snapshot freezes its deformation.
+    if not canyon:
+        cam = bpy.data.objects.new('Preview', bpy.data.cameras.new('Preview'))
+        scene.collection.objects.link(cam)
+        scene.camera = cam
+        cam.data.type = 'ORTHO'
+        cam.data.ortho_scale = (hi-lo).length*1.12
+        aim = (lo+hi)/2
+        cam.location = aim+Vector((3 if robot else -5,-7,2))
+        cam.rotation_euler = (aim-cam.location).to_track_quat('-Z','Y').to_euler()
+    else:
+        scene.camera = next(o for o in objects if o.type=='CAMERA')
+    scene.world = bpy.data.worlds.new('Preview')
+    scene.world.color = (.045,.056,.08)
+    scene.render.engine = 'BLENDER_WORKBENCH'
+    scene.display.render_aa = 'FXAA'
+    scene.display.shading.color_type = 'MATERIAL' if robot else 'TEXTURE'
+    scene.render.resolution_x = scene.render.resolution_y = 512
+    scene.render.resolution_percentage = 100
+    scene.render.image_settings.file_format = 'PNG'
+    scene.render.filepath = str(previews/'motion-')
+    scene.frame_start = 300 if canyon else 0
+    scene.frame_end = scene.frame_start + 176
+    scene.frame_step = 4
+    bpy.ops.render.render(animation=True)
+    scene.frame_step = 1
+    scene.frame_set(0)
+
 # Static interop snapshots. Freeze deformation at frame zero before writing either format.
 for ob in meshes:
     if ob.modifiers:
@@ -134,10 +180,6 @@ for image in bpy.data.images:
 # Static writers cannot follow the GLB multiply nodes. Keep the tint in
 # their supported base color input. The PBR maps remain available separately.
 if robot:
-    import struct
-    with (folder / f'LOD{level}.glb').open('rb') as f:
-        size = struct.unpack_from('<I', f.read(20), 12)[0]
-        materials = json.loads(f.read(size))['materials']
     for entry in materials:
         mat = bpy.data.materials[entry['name']]
         shader = next(n for n in mat.node_tree.nodes if n.type=='BSDF_PRINCIPLED')

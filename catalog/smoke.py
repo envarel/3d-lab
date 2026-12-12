@@ -20,7 +20,8 @@ def check(browser, url):
     page.wait_for_selector('#player:visible')
     assert page.locator('#clip option').count() == 18
     page.fill('#query','impeller')
-    assert page.locator('.card').count() == 1
+    assert page.locator('[data-asset="kestrel"]').count() == 1
+    assert page.locator('[data-asset="ford-bronco-dr"]').count() == 0
     page.fill('#query','')
     page.select_option('#clip',label='Rotors')
     page.click('#play')
@@ -45,6 +46,15 @@ def check(browser, url):
         assert page.locator('#clip option').count()==1
         page.screenshot(path=Path("build")/(name+"-catalog.png"))
         print('Loaded', name, flush=True)
+    local = [a for a in page.request.get(url+'assets').json() if 'template' in a]
+    if local:
+        item = local[0]
+        page.fill('#query', item['title'])
+        page.click('[data-asset="'+item['asset']+'"]')
+        page.wait_for_selector('#player:visible')
+        assert page.locator('#clip option').count() == len(item['clips'])
+        assert page.get_attribute('.download','href') == '/'+item['asset']+'.zip'
+        print('Loaded local build', item['asset'],flush=True)
     page.set_viewport_size({'width':390,'height':840})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not errors,errors

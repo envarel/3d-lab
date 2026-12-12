@@ -51,7 +51,7 @@ function detail() {
   const a=asset, id=a.asset, data=part||a.lods[level];
   const pieces=[...a.parts,a.collision];
   $('detail').innerHTML=`
-    <div class="eyebrow">${icon({kestrel:'bot','ford-bronco-dr':'car','red-canyon':'mountain'}[id])}${a.category}</div>
+    <div class="eyebrow">${icon({kestrel:'bot','ford-bronco-dr':'car','red-canyon':'mountain'}[a.template||id])}${a.category}</div>
     <h1>${a.title}</h1><p>${a.description}</p>
     ${a.available?`<a class="download" href="/${id}.zip" download>${icon('download')} Download kit <small>· ${size(a.size)}</small></a>`:'<p>Run git lfs pull and restart the server.</p>'}
     <div class="formats">${['BLEND','GLB','FBX','OBJ'].map(x=>'<span class="badge">'+x+'</span>').join('')}</div>
@@ -97,7 +97,7 @@ async function load() {
   clips=[];
   detail();
   show('model');
-  $('grid').hidden=asset.asset==='red-canyon'&&!part;
+  $('grid').hidden=(asset.template||asset.asset)==='red-canyon'&&!part;
   $('film').disabled=!asset.available;
   if (!asset.available || !view) {
     view?.clear();
@@ -106,10 +106,10 @@ async function load() {
     return notice(asset.available?error:'Fetch the kit with Git LFS and restart.');
   }
   $('display').style.background='';
-  $('stage').classList.toggle('terrain',asset.asset==='red-canyon'&&!part);
+  $('stage').classList.toggle('terrain',(asset.template||asset.asset)==='red-canyon'&&!part);
   notice('Loading '+(part?pretty(part.file):'LOD '+level)+'…');
   try {
-    const result=await view.open('/'+asset.asset+'/'+(part||asset.lods[level]).file,asset.asset,part,ctrl.signal);
+    const result=await view.open('/'+asset.asset+'/'+(part||asset.lods[level]).file,asset.template||asset.asset,part,ctrl.signal);
     if (ctrl.signal.aborted) return;
     clips=result;
     view.quality(!playing||!clips.length);
@@ -133,7 +133,7 @@ function choose(id) {
   history.replaceState(null,'','#'+asset.asset);
   document.title=asset.title+' · Envarel 3D Lab';
   part=null;
-  level=asset.asset==='red-canyon'?2:1;
+  level=(asset.template||asset.asset)==='red-canyon'?2:1;
   $('clip').replaceChildren();
   elapsed=0;
   play(true);

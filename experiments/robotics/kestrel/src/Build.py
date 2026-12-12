@@ -4,6 +4,11 @@ from math import *
 from mathutils import Vector as V,Matrix as M,Quaternion
 from collections import defaultdict
 from mathutils.geometry import tessellate_polygon
+import json as _json
+from pathlib import Path as _Path
+_config = _Path('parameters.json')
+params = _json.loads(_config.read_text()) if _config.exists() else {}
+blades = params.get('blades', 9)
 random.seed(56)
 S=.002
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -35,8 +40,8 @@ def material(n,col,metal=0,r=.4,emit=0):
    a=add('ShaderNodeMath');a.operation='MULTIPLY';a.location=(-460,280-i*155);a.inputs[1].default_value=f;link(sep.outputs[i],a.inputs[0]);link(a.outputs[0],b.inputs[k])
   a=add('ShaderNodeNormalMap');a.location=(-465,-290);a.inputs['Strength'].default_value=.56;link(tex(2),a.inputs[1]);link(a.outputs[0],b.inputs['Normal'])
  return len(mats)-1
-iv=material('Porcelain | flight ceramic',(.68,.56,.44),.29,.34)
-acc=material('Rescue orange',(.98,.205,.013),.34,.32)
+iv=material('Porcelain | flight ceramic',params.get('shell',(.68,.56,.44)),.29,.34)
+acc=material('Rescue orange',params.get('accent',(.98,.205,.013)),.34,.32)
 gun=material('Black titanium',(.105,.092,.087),.79,.33)
 steel=material('Brushed nickel',(.42,.38,.327),.88,.29)
 dark=material('Carbon',(.022,.021,.024),.48,.43)
@@ -221,12 +226,12 @@ for g,tag in [(-1,'L'),(1,'R')]:
   hose([T(a,72,-57),T(a,91,-76),T(a,149,-77),T(a,176,-58)],8,dark)
   rod(T(a,100,-77),T(a,119,-77),10,steel)
  bone('Impeller.'+tag,center,pod)
- for j in range(9):
+ for j in range(blades):
   rows=[]
   for i in range(11):
    t=i/10;r=48+124*t;row=[]
    for k in range(6):
-    f=k/5;angle=j*tau/9+g*(.42*t*t+.15*t+(f-.5)*(.64-.34*t+.09*sin(t*pi)))
+    f=k/5;angle=j*tau/blades+g*(.42*t*t+.15*t+(f-.5)*(.64-.34*t+.09*sin(t*pi)))
     row.append(T(angle,r,4+(f-.45)*(37+15*t)+sin(f*pi)*9-6*t))
    rows.append(row)
   grid(rows,gun)
@@ -488,6 +493,7 @@ def motion(n,t):
  return angles,V((side,0,lift)),rot,iris
 clips=[('Hover',180,5),('Rotors',60,2),('Startup',120,2),('Shutdown',120,2),('Scan',180,5),('Cruise',120,5),('Reverse',120,4),('Bank_L',120,4),('Bank_R',120,4),('Boost',90,5),('Dodge_L',60,3),('Dodge_R',60,3),('Guard',120,4),('Grasp',120,3),('Sweep',72,3),('Iris_Pulse',90,3),('Stagger',60,2),('Power_Loss',120,2)]
 for name,duration,turns in clips:
+ turns *= params.get('spin_multiplier',1)
  act=bpy.data.actions.new(name);act.use_fake_user=True;rig.animation_data.action=act
  last={}
  for i in range(0,duration+1,2):

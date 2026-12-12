@@ -3,6 +3,14 @@ import bpy,os,math,random as R
 from math import *
 from mathutils import Vector as V, Matrix, Euler
 from collections import defaultdict
+import json as _json
+from pathlib import Path as _Path
+_config = _Path('parameters.json')
+params = _json.loads(_config.read_text()) if _config.exists() else {}
+from dataclasses import replace
+tune = suspension.SHAKEDOWN
+rate_scale = params.get('spring_scale',1)
+tune = replace(tune, front_rate=tune.front_rate*rate_scale, rear_rate=tune.rear_rate*rate_scale)
 R.seed(561)
 rr=R.uniform
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -90,7 +98,7 @@ jet=mat('Shadow',(.003,.004,.005),.02,.58)
 carbon=mat('Carbon composite',(.026,.029,.035),.47,.32,tex=.00071)
 steel=mat('Steel',(.35,.36,.389),.8,.256)
 alu=mat('Brushed Al',(.596,.575,.548),.72,.27)
-blue=mat('Velocity blue',(.011,.132,.66),.456,.225)
+blue=mat('Velocity blue',params.get('accent',(.011,.132,.66)),.456,.225)
 red=mat('Signal vermilion',(.93,.058,.009),.275,.24)
 gold=mat('DSSV anodised',(.86,.419,.058),.71,.285)
 white=mat('Ice white',(.932,.935,.945),.21,.25)
@@ -518,7 +526,7 @@ def setkey(o,*fields):
  for k in fields:o.keyframe_insert(k,frame=frame)
 M=2812.27;ms=M-4*79;dt=1/240;wheel=list(hubs)
 speed=dist=z=roll=pitch=vz=vr=vp=0
-omega={k:0 for k in wheel};corners={k:suspension.Corner(suspension.SHAKEDOWN,k[0]<0) for k in wheel};trvl=omega.copy()
+omega={k:0 for k in wheel};corners={k:suspension.Corner(tune,k[0]<0) for k in wheel};trvl=omega.copy()
 gear=0;gears=[4.696,2.985,2.146,1.769,1.52,1.275,1,.854,.689,.636];lastshift=-1
 logs=[]
 def torque(r):return interp(r,[(0,337),(1500,407),(3100,471),(4400,515),(5500,496),(6200,466),(6950,392)])

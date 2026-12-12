@@ -136,20 +136,28 @@ def metadata(folder):
     return info
 
 
-def preview(folder):
+def preview(folder, generated=False):
     target = folder/'previews'
     common = ['-an','-c:v','libx264','-threads','3','-pix_fmt','yuv420p','-movflags','+faststart']
     run('ffmpeg','-v','error','-framerate','12','-start_number','1','-i','orbit-%04d.png',
         *common,'turntable.mp4',cwd=target)
-    movie, = (SOURCES[folder.name]/'exports').glob('*.mp4')
-    run('ffmpeg','-v','error','-i',movie,'-vf','scale=960:-2,fps=30',*common,'animation.mp4',cwd=target)
+    if generated:
+        run('ffmpeg','-v','error','-framerate','15','-pattern_type','glob','-i','motion-*.png',
+            *common,'animation.mp4',cwd=target)
+    else:
+        movie, = (SOURCES[folder.name]/'exports').glob('*.mp4')
+        run('ffmpeg','-v','error','-i',movie,'-vf','scale=960:-2,fps=30',*common,'animation.mp4',cwd=target)
     for name in ['turntable','animation']:
         frames = subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0',
             '-show_entries','stream=nb_frames','-of','csv=p=0',target/(name+'.mp4')])
         glb.check(int(frames)==48 if name=='turntable' else int(frames)>30, name)
     with Image.open(target/'wireframe.png') as image:
         glb.check(image.convert('L').getextrema()[0]!=image.convert('L').getextrema()[1], 'Blank wireframe')
-    shutil.copyfile(ROOT/'gallery'/(folder.name+'.webp'),target/'cover.webp')
+    if generated:
+        with Image.open(target/'orbit-0001.png') as cover:
+            cover.save(target/'cover.webp',quality=90)
+    else:
+        shutil.copyfile(ROOT/'gallery'/(folder.name+'.webp'),target/'cover.webp')
 
 
 def digest(path):
@@ -165,15 +173,23 @@ def archive(folder, info):
         shutil.copyfile(ROOT/name, dst)
     rows = ['| Clip in GLB | Seconds | Channels |','|---|---:|---:|']
     rows.extend(f"| {a['name']} | {a['seconds']} | {a['channels']} |" for a in info['clips'])
-    if asset=='kestrel':
-        guide = (SOURCES[asset]/'src/README.md').read_text()
-        rows.append('\n'+guide.split('## Animation library')[1].split('## ')[0])
+    template = info.get('template', asset)
+    if template=='kestrel':
+        guide = (SOURCES[template]/'src/README.md').read_text()
+        guide = guide.split('## Animation library')[1].split('## ')[0]
+        turns = 2 * info.get('parameters',{}).get('spin_multiplier',1)
+        rows.append('\n'+guide.replace('two revolutions',f'{turns} revolutions'))
     else:
-        rows.append('\nPlay once at the authored rate. '+('The camera and vehicle follow the wash.' if asset=='red-canyon'
+        rows.append('\nPlay once at the authored rate. '+('The camera and vehicle follow the wash.' if template=='red-canyon'
                      else 'Shakedown runs in place. Apply world translation separately.'))
     (folder/'CLIPS.md').write_text('# Playback\n\n'+'\n'.join(rows)+'\n')
-    (folder/'README.md').write_text(f'# {asset} · Private review kit\n\n'+(HERE/'KIT.md').read_text())
-    files = sorted(p for p in folder.rglob('*') if p.is_file() and not p.name.startswith('orbit-'))
+    notes = (HERE/'KIT.md').read_text()
+    if 'template' in info:
+        notes = notes.replace('The animation preview comes from the original film and may include effects absent from the GLB.',
+                              'The animation preview is a short Workbench sample of this build.')
+        notes += f"\nGenerated from {template}. See project.json for input settings.\n"
+    (folder/'README.md').write_text(f'# {asset} · Private review kit\n\n'+notes)
+    files = sorted(p for p in folder.rglob('*') if p.is_file() and not p.name.startswith(('orbit-','motion-')))
     checks = folder/'SHA256SUMS'
     checks.write_text(''.join(f'{digest(p)}  {p.relative_to(folder).as_posix()}\n' for p in files))
     out = folder.parent / (asset+'.zip')
@@ -185,27 +201,61 @@ def archive(folder, info):
     print('Verified', out, digest(out), flush=True)
 
 
-def build(job, asset):
+def restore_surfaces(path):
+    """Restore missing Blender ramp defaults in generated GLBs, keeping binary data intact."""
+    colors = {'Lugs':([.033,.034,.035],.64), 'Vulcanised rubber':([.022,.023,.026],.69),
+              'Carbon composite':([.026,.029,.035],.32), 'Ballistic textile':([.016,.018,.021],.84)}
+    raw = path.read_bytes()
+    size = struct.unpack_from('<I',raw,12)[0]
+    data = json.loads(raw[20:20+size])
+    for mat in data['materials']:
+        if mat['name'] in colors:
+            color, roughness = colors[mat['name']]
+            pbr = mat.setdefault('pbrMetallicRoughness',{})
+            if 'baseColorTexture' not in pbr:
+                pbr.setdefault('baseColorFactor',color+[1])
+                pbr.setdefault('roughnessFactor',roughness)
+    header = json.dumps(data,separators=(',',':')).encode()
+    header += b' ' * (-len(header)%4)
+    with path.open('wb') as stream:
+        stream.write(struct.pack('<4sIII4s',b'glTF',2,len(raw)+len(header)-size,len(header),b'JSON'))
+        stream.write(header)
+        stream.write(memoryview(raw)[20+size:])
+
+
+def build(job, asset, *, scene_input=None, project=None):
     folder = job/asset
     folder.mkdir()
     source = SOURCES[asset]
-    scene = source/'blender'/json.loads((source/'experiment.json').read_text())['scene']
+    scene = scene_input or source/'blender'/json.loads((source/'experiment.json').read_text())['scene']
     shutil.copyfile(scene,folder/scene.name)
-    if asset=='red-canyon':
+    if scene_input:
+        shutil.copyfile(scene.parent/(FILES[asset]+'.glb'),folder/'LOD0.glb')
+    elif asset=='red-canyon':
         blender(job,source/'src/export.py',scene=scene)
         (job/'Red-Canyon.glb').rename(folder/'LOD0.glb')
     else:
         shutil.copyfile(source/'exports'/(FILES[asset]+'.glb'),folder/'LOD0.glb')
     if asset=='kestrel':
-        shutil.copyfile(source/'exports/Kestrel_LOD1.glb',folder/'LOD1.glb')
+        origin = scene.parent if scene_input else source/'exports'
+        shutil.copyfile(origin/'Kestrel_LOD1.glb',folder/'LOD1.glb')
+    if project and asset!='kestrel':
+        restore_surfaces(folder/'LOD0.glb')
     run('node',HERE/'lods.mjs',folder,*(['robot'] if asset=='kestrel' else []),cwd=job)
-    blender(job,HERE/'derive.py',folder)
+    blender(job,HERE/'derive.py',*(['--motion'] if project else []),folder)
     info = metadata(folder)
     run(sys.executable,HERE/"motion.py",folder,cwd=job)
     blender(job,HERE/'check_static.py',folder)
     blender(job,HERE.parent/'check_import.py',*sorted(folder.glob('LOD*.glb')))
-    preview(folder)
+    preview(folder, generated=bool(project))
+    if project:
+        slug = project['id']
+        info.update(asset=slug,template=asset,parameters=project['parameters'])
+        (folder/'asset.json').write_text(json.dumps(info,indent=2,ensure_ascii=False)+'\n')
+        (folder/'project.json').write_text(json.dumps(project,indent=2)+'\n')
+        folder = folder.rename(job/slug)
     archive(folder,info)
+    return folder.with_suffix('.zip')
 
 
 if __name__=='__main__':

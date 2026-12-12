@@ -41,16 +41,41 @@ def byte_range(header, size):
     raise ValueError('Unsupported range')
 
 
-def routes():
+def local_kits(root):
+    """Resolve only validated local job names and never replace a tracked entry."""
+    for marker in sorted((root/'build/registry').glob('*.json')):
+        slug = marker.stem
+        if slug in ASSETS or not re.fullmatch('[a-z][a-z0-9-]{0,59}',slug):
+            continue
+        try:
+            job = json.loads(marker.read_bytes())['job']
+            if not isinstance(job,str) or not re.fullmatch('lab-[a-z0-9_]+',job):
+                continue
+            folder = root/'build'/job
+            meta = folder/(slug+'.json')
+            archive = folder/(slug+'.zip')
+            if any(p.resolve()!=p for p in (meta,archive)) or not zipfile.is_zipfile(archive):
+                continue
+            data = json.loads(meta.read_bytes())
+            base = data['template']
+            if (data['asset']!=slug or base not in ASSETS or data['release'] is not False
+                    or data['review']!='pending'):
+                continue
+            entries = [*data['parts'],*data['lods'],data['collision']]
+            if not all(re.fullmatch(r'(LOD[0-3]|collision|parts/[a-z0-9-]+)\.glb',item['file'])
+                       for item in entries):
+                continue
+            yield slug,base,meta,archive,data
+        except (OSError,ValueError,KeyError,TypeError):
+            continue
+
+
+def routes(local=False):
     index, files, members = [], dict(STATIC), {}
-    for slug, (title, category, description) in ASSETS.items():
-        meta = ROOT/'packages'/f'{slug}.json'
-        archive = meta.with_suffix('.zip')
-        data = json.loads(meta.read_bytes())
+    def add(slug, meta, archive, data, title, category, description):
         ready = zipfile.is_zipfile(archive)
         index.append(dict(data, title=title, category=category, description=description,
                           available=ready, size=archive.stat().st_size if ready else 0))
-        files[f'/{slug}.webp'] = ROOT/'gallery'/f'{slug}.webp'
         files[f'/{slug}.json'] = meta
         if ready:
             files[f'/{slug}.zip'] = archive
@@ -60,6 +85,17 @@ def routes():
             for preview in ('turntable.mp4','animation.mp4','wireframe.png'):
                 name = slug+'/previews/'+preview
                 members['/'+name] = archive, name
+
+    for slug, details in ASSETS.items():
+        meta = ROOT/'packages'/f'{slug}.json'
+        add(slug,meta,meta.with_suffix('.zip'),json.loads(meta.read_bytes()),*details)
+        files[f'/{slug}.webp'] = ROOT/'gallery'/f'{slug}.webp'
+    if local:
+        for slug,base,meta,archive,data in local_kits(ROOT):
+            title,category,_ = ASSETS[base]
+            add(slug,meta,archive,data,slug.replace('-',' ').title(),category,
+                'Local build from '+title+'. Private review only.')
+            members['/'+slug+'.webp'] = archive,slug+'/previews/cover.webp'
     return json.dumps(index).encode(), files, members
 
 
@@ -68,6 +104,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get('Host') not in {f'{h}:{self.server.server_port}' for h in ('localhost','127.0.0.1')}:
             return self.send_error(403)
         path = urlsplit(self.path).path
+        if path=='/assets':
+            self.server.routes = routes(local=True)
         index, files, members = self.server.routes
         try:
             if path=='/assets':
@@ -141,6 +179,6 @@ if __name__=='__main__':
     if not STATIC['/icons.js'].exists():
         parser.error('Install dependencies with npm ci --prefix catalog --ignore-scripts')
     with ThreadingHTTPServer(('127.0.0.1',args.port),Handler) as server:
-        server.routes = routes()
+        server.routes = routes(local=True)
         print(f'http://127.0.0.1:{server.server_port}',flush=True)
         server.serve_forever()

@@ -49,3 +49,7 @@ Select an image above to open its project guide. Open a scene under `blender/` i
 The vehicle and landscape are visual studies. Telemetry describes a simulation with estimated parameters. The results do not establish actual vehicle performance.
 
 Original software and associated developer documentation use [MIT](LICENSE). Model and media rights remain under review. See [ASSET-LICENSE.md](ASSET-LICENSE.md).
+
+## Generate a private variant
+
+Run `python3 tools/lab.py check kestrel --variant arctic` to inspect a preset. Follow the [Phase 5 guide](docs/PHASE-5.md) to build a kit, reuse components or create an editable project. Successful builds appear in your local viewer after a refresh.

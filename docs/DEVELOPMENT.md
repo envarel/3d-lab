@@ -44,3 +44,7 @@ blender -b --disable-autoexec experiments/environments/red-canyon/blender/Bronco
 ```
 
 For the software-rendered movie see [CPU preview](../renderers/red-canyon/README.md). The checked-in movie has different lighting and dust from Cycles.
+
+## Create a local asset
+
+Follow the [Phase 5 guide](PHASE-5.md) for editable copies, parameter overrides, component extraction and validated local kits. Back up ignored project sources separately.

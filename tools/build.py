@@ -13,7 +13,7 @@ FORD = RECIPES['ford-bronco-dr'].parent
 RIDGE = FORD / 'ridge'
 
 
-def build(target, glb=False, ridge=None):
+def build(target, glb=False, ridge=None, *, source_dir=None, parameters=None):
     if target == 'ridge':
         source = RIDGE
         steps = ['build.py', 'Bronco-DR.blend fix.py', 'Ridge.blend extract.py',
@@ -28,7 +28,9 @@ def build(target, glb=False, ridge=None):
     out.mkdir(exist_ok=True)
     job = Path(tempfile.mkdtemp(dir=out, prefix=target + '-'))
     print(job, flush=True)
-    shutil.copytree(source / 'src', job, dirs_exist_ok=True)
+    shutil.copytree(source_dir or source / 'src', job, dirs_exist_ok=True)
+    if parameters is not None:
+        (job / 'parameters.json').write_text(json.dumps(parameters))
     (job / 'film').mkdir()
     if target == 'red-canyon':
         shutil.copyfile(ridge or RIDGE / 'blender/Bronco-Ridge.blend', job / 'in.blend')
