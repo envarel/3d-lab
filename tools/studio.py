@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 import re
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
-from kit_checks import ROOT, LICENSE, NOTICES, require
+from kit_checks import ROOT, LICENSE, notice_files, require
 
 STUDIOS = {p.parent.name:p.parent for p in ROOT.glob('experiments/*/*/studio.json')}
 
@@ -17,7 +17,7 @@ def inputs(slug):
     require(re.fullmatch(r'blender/[\w-]+\.blend',meta['scene']) and meta['renders']
             and all(re.fullmatch(r'[\w-]+\.png',r) for r in meta['renders'])
             and meta['fps']>0 and meta['frames']>0, 'Studio scene mismatch')
-    files = {name:ROOT/name for name in NOTICES}
+    files = notice_files(slug)
     for name in ('Readme.txt','studio.json','CREDITS.md','THIRD_PARTY.md',meta['scene'],
                  *('exports/'+r for r in meta['renders'])):
         files[name] = source/name

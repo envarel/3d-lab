@@ -17,3 +17,5 @@ The grant covers original models, geometry, components, rigs, animations, enviro
 Third-party content retains its own terms. The grant excludes third-party vehicle designs, branding, badges, sponsor graphics, liveries and reference images. It grants no trademark rights. Check the [third-party notices](THIRD_PARTY.md) and [credits](CREDITS.md), including Poly Haven CC0 materials and the DejaVu font license. Original software and developer documentation use MIT.
 
 Publication review concerns the repository and complete mixed-content bundles. It does not limit the CC BY permissions already granted for covered work.
+
+See [trademarks](TRADEMARKS.md) and the [disclaimer](DISCLAIMER.md). The Ford Bronco DR, Red Canyon and M4 Studio kits include an asset-specific LICENSE.md covering their third-party rights.

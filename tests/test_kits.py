@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import unittest
 
-from tools.kit_checks import check_manifest
+from tools.kit_checks import check_manifest, notice_files
 
 PACKAGES = Path(__file__).resolve().parents[1]/'packages'
 
@@ -39,3 +39,16 @@ class KitTests(unittest.TestCase):
         license['spdx']='MIT'
         with self.assertRaisesRegex(ValueError,'license'):
             check_manifest(self.meta,'kestrel')
+
+    def test_distribution_notices(self):
+        for slug in ('bay-horse', 'kestrel', 'strider-06', 'ford-bronco-dr',
+                     'red-canyon', 'm4-studio'):
+            with self.subTest(slug=slug):
+                files = notice_files(slug)
+                for name in ('ASSET-LICENSE.md', 'TRADEMARKS.md', 'DISCLAIMER.md'):
+                    self.assertEqual(files[name], PACKAGES.parent / name)
+                if slug in ('ford-bronco-dr', 'red-canyon', 'm4-studio'):
+                    self.assertEqual(files['LICENSE.md'].parent.name, slug)
+                    self.assertIn('CC BY 4.0', files['LICENSE.md'].read_text())
+                else:
+                    self.assertNotIn('LICENSE.md', files)

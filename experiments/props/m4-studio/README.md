@@ -1,5 +1,7 @@
 # M4 Studio
 
+[Asset license and third-party rights](LICENSE.md) · [Trademarks](../../../TRADEMARKS.md) · [Disclaimer](../../../DISCLAIMER.md)
+
 [Download the Blender package](../../../packages/m4-studio.zip) · [Scene metadata](studio.json) · [Reference credits](Readme.txt)
 
 ![Classic studio render](exports/Classic.png)

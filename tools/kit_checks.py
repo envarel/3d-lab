@@ -8,7 +8,21 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 LICENSE = json.loads((ROOT/'asset-license.json').read_bytes())
-NOTICES = ('ASSET-LICENSE.md','CREDITS.md','THIRD_PARTY.md','docs/DejaVu-LICENSE.txt','asset-license.json')
+NOTICES = ('TRADEMARKS.md','DISCLAIMER.md','ASSET-LICENSE.md','CREDITS.md','THIRD_PARTY.md','docs/DejaVu-LICENSE.txt','asset-license.json')
+
+
+ASSET_NOTICES = {
+    'ford-bronco-dr': 'cars/ford-bronco-dr',
+    'red-canyon': 'environments/red-canyon',
+    'm4-studio': 'props/m4-studio',
+}
+
+
+def notice_files(template):
+    files = {name: ROOT / name for name in NOTICES}
+    if template in ASSET_NOTICES:
+        files['LICENSE.md'] = ROOT / 'experiments' / ASSET_NOTICES[template] / 'LICENSE.md'
+    return files
 
 
 def require(ok, reason):
@@ -50,8 +64,8 @@ def check_zip(path):
         required = {'asset.json','CLIPS.md','README.md','ASSET-LICENSE.md','CREDITS.md','THIRD_PARTY.md',
                     'docs/DejaVu-LICENSE.txt','previews/turntable.mp4','previews/animation.mp4',
                     'previews/wireframe.png','previews/cover.webp'}
-        for notice in NOTICES:
-            require(notice in names and z.read(asset+'/'+notice)==(ROOT/notice).read_bytes(),
+        for notice, source in notice_files(meta.get('template',asset)).items():
+            require(notice in names and z.read(asset+'/'+notice)==source.read_bytes(),
                     'Missing or stale notice '+notice)
         if 'template' in meta:
             require('project.json' in names, 'Missing project settings')

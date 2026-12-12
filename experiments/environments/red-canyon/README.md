@@ -1,5 +1,7 @@
 # Red Canyon
 
+[Asset license and third-party rights](LICENSE.md) · [Trademarks](../../../TRADEMARKS.md) · [Disclaimer](../../../DISCLAIMER.md)
+
 ![Preview](../../../gallery/red-canyon.webp)
 
 The six-view desert environment inherits the Ridge Run vehicle and baked motion. Render frame 431 to inspect the second jump.

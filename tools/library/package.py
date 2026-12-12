@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent))
 import glb
-from kit_checks import check_zip, LICENSE, NOTICES
+from kit_checks import check_zip, LICENSE, notice_files
 
 FILES = {'kestrel':'Kestrel', 'ford-bronco-dr':'Bronco-DR', 'red-canyon':'Red-Canyon'}
 SOURCES = {p.parent.name:p.parent for p in ROOT.glob('experiments/*/*/experiment.json')}
@@ -169,13 +169,13 @@ def archive(folder, info):
     asset = folder.name
     info['license'] = LICENSE
     (folder/'asset.json').write_text(json.dumps(info,indent=2,ensure_ascii=False)+'\n')
-    for name in NOTICES:
+    template = info.get('template', asset)
+    for name, source in notice_files(template).items():
         dst = folder/name
         dst.parent.mkdir(exist_ok=True)
-        shutil.copyfile(ROOT/name, dst)
+        shutil.copyfile(source, dst)
     rows = ['| Clip in GLB | Seconds | Channels |','|---|---:|---:|']
     rows.extend(f"| {a['name']} | {a['seconds']} | {a['channels']} |" for a in info['clips'])
-    template = info.get('template', asset)
     if template=='kestrel':
         guide = (SOURCES[template]/'src/README.md').read_text()
         guide = guide.split('## Animation library')[1].split('## ')[0]

@@ -15,6 +15,10 @@ Six Blender asset studies for developers and artists. Download a single kit, ope
 | [![Bronco](gallery/ford-bronco-dr.webp)](experiments/cars/ford-bronco-dr/) | [![M4 Studio](gallery/m4-studio.webp)](experiments/props/m4-studio/) |
 | [Bronco kit](packages/ford-bronco-dr.zip) · Vehicle simulation and Ridge variant in the repository | [Studio kit](packages/m4-studio.zip) · Blender scene and still renders |
 
+## Rights and attribution
+
+Original Envarel content is available under CC BY 4.0 to the extent of rights held. Review the [Ford Bronco DR and Ridge Run](experiments/cars/ford-bronco-dr/LICENSE.md), [Red Canyon](experiments/environments/red-canyon/LICENSE.md) and [M4 Studio](experiments/props/m4-studio/LICENSE.md) notices for third-party exclusions. See [trademarks](TRADEMARKS.md) and the [disclaimer](DISCLAIMER.md).
+
 ## Download one kit
 
 Select the ZIP above and use GitHub’s Download raw file button. For a selective checkout, install Git LFS first and run the following in a POSIX shell.

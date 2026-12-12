@@ -1,5 +1,7 @@
 # Ford Bronco DR · Shakedown
 
+[Asset license and third-party rights](LICENSE.md) · [Trademarks](../../../TRADEMARKS.md) · [Disclaimer](../../../DISCLAIMER.md)
+
 ![Preview](../../../gallery/ford-bronco-dr.webp)
 
 Eight-second vehicle dynamics study. The GLB stays in place. See src/README.txt for the original package notes. Telemetry is simulated.
