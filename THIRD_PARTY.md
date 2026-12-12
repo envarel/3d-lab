@@ -11,4 +11,4 @@
 
 These photographic assets retain [Poly Haven's CC0 terms](https://polyhaven.com/license). The CC0 dedication does not extend to the surrounding vehicle or scene. Packed DejaVu Sans Bold retains its [font notice](docs/DejaVu-LICENSE.txt). Blender, FFmpeg, ImageMagick, Python, NumPy, Pillow and Open Image Denoise are external tools. Their binaries are excluded.
 
-Ford, Bronco, Multimatic, BFGoodrich and other marks remain with their owners. See the Bronco README for design references. The project owner generated Kestrel's four concept views using ChatGPT. Reference photographs and chat attachments are excluded.
+Ford, Bronco, Multimatic, BFGoodrich and other marks remain with their owners. See the Bronco README for design references. The project owner generated four Kestrel views and three Strider 06 views using ChatGPT. Reference photographs and chat attachments are excluded.

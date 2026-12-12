@@ -12,8 +12,8 @@ Substitute the asset name and describe any changes. A credits screen or accompan
 
 ## Scope
 
-The grant covers original models, geometry, components, rigs, animations, environments, textures, materials, renders and videos, including original creative content produced by the generators. It covers Kestrel, the Ford Bronco DR study including Ridge, Red Canyon and Envarel's original variants. The owner generated the four Kestrel concept views using ChatGPT. This grant claims no exclusive rights over unprotected material.
+The grant covers original models, geometry, components, rigs, animations, environments, textures, materials, renders and videos, including original creative content produced by the generators. It covers original contributions to Bay Horse, Kestrel, Strider 06, M4 Studio, the Ford Bronco DR study including Ridge, Red Canyon and Envarel's variants. This grant claims no exclusive rights over unprotected material.
 
 Third-party content retains its own terms. The grant excludes third-party vehicle designs, branding, badges, sponsor graphics, liveries and reference images. It grants no trademark rights. Check the [third-party notices](THIRD_PARTY.md) and [credits](CREDITS.md), including Poly Haven CC0 materials and the DejaVu font license. Original software and developer documentation use MIT.
 
-Repository access remains private. Publication review concerns the repository and complete mixed-content bundles. It does not limit the CC BY permissions already granted for covered work.
+Publication review concerns the repository and complete mixed-content bundles. It does not limit the CC BY permissions already granted for covered work.

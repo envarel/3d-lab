@@ -190,7 +190,7 @@ def archive(folder, info):
         notes = notes.replace('The animation preview comes from the original film and may include effects absent from the GLB.',
                               'The animation preview is a short Workbench sample of this build.')
         notes += f"\nGenerated from {template}. See project.json for input settings.\n"
-    (folder/'README.md').write_text(f'# {asset} · Private review kit\n\n'+notes)
+    (folder/'README.md').write_text(f'# {asset} · Developer kit\n\n'+notes)
     files = sorted(p for p in folder.rglob('*') if p.is_file() and not p.name.startswith(('orbit-','motion-')))
     checks = folder/'SHA256SUMS'
     checks.write_text(''.join(f'{digest(p)}  {p.relative_to(folder).as_posix()}\n' for p in files))
