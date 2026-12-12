@@ -190,6 +190,11 @@ export function viewer(container, frame) {
     target=box.getCenter(new T.Vector3());
     size=box.getSize(new T.Vector3());
     const span=Math.max(...size);
+    // Leave room below tall characters for the floating transport controls.
+    if (["nova","orbit","vesper"].includes(id)) {
+      target.y-=size.y*.075;
+      size.y*=1.13;
+    }
     heading=(id==='ford-bronco-dr' && !part ? new T.Vector3(-.8,.38,1)
        : new T.Vector3(.45,.29,1)).normalize();
     grid.visible=floor && !route;
