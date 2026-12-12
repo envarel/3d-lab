@@ -24,7 +24,7 @@ LIMITS = {'blades':(5,12), 'spin_multiplier':(1,2), 'spring_scale':(.7,1.3),
           'seed':(0,2147483647), 'sun_energy':(.1,12)}
 sys.path.insert(0,str(HERE))
 import parts
-from kit_checks import check_zip
+from kit_checks import check_zip, LICENSE
 
 
 def slug(value):
@@ -38,7 +38,11 @@ def number(x, low, high):
 
 
 def validate(project):
-    fields = {'id','template','parameters','components','review','release'}
+    if isinstance(project,dict):
+        # Projects created before license metadata was introduced inherit the same asset terms.
+        if project.setdefault('license',LICENSE)!=LICENSE:
+            raise ValueError('Invalid asset license')
+    fields = {'license','id','template','parameters','components','review','release'}
     if not isinstance(project,dict) or project.keys()!=fields:
         raise ValueError(f'Expected fields {sorted(fields)}')
     base = project['template']
@@ -67,7 +71,7 @@ def validate(project):
 
 
 def defaults(name,base):
-    return dict(id=name,template=base,parameters=DEFAULTS[base].copy(),components=[],
+    return dict(id=name,template=base,license=LICENSE,parameters=DEFAULTS[base].copy(),components=[],
                 review='pending',release=False)
 
 

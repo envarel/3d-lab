@@ -55,7 +55,8 @@ def main():
         require(m['dependency'] in EXPECTED | {None}, path)
         for p in [folder/'README.md', folder/'blender'/m['scene'],ROOT/'gallery'/(folder.name+'.webp')]:
             require(p.is_file(), p)
-        from kit_checks import check_manifest
+        from kit_checks import check_manifest, LICENSE
+        require(m.get("license")==LICENSE, path)
         kit = ROOT/'packages'/folder.name
         require(kit.with_suffix('.zip').is_file(), kit)
         check_manifest(json.loads(kit.with_suffix('.json').read_bytes()),folder.name)

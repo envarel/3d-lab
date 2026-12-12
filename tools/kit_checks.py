@@ -2,8 +2,13 @@
 import hashlib
 import json
 import math
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 import zipfile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+LICENSE = json.loads((ROOT/'asset-license.json').read_bytes())
+NOTICES = ('ASSET-LICENSE.md','CREDITS.md','THIRD_PARTY.md','docs/DejaVu-LICENSE.txt','asset-license.json')
 
 
 def require(ok, reason):
@@ -14,6 +19,7 @@ def require(ok, reason):
 def check_manifest(meta, asset):
     require(meta['asset']==asset and meta['review']=='pending' and meta['release'] is False,
             'Asset identity or review status changed')
+    require(meta.get('license')==LICENSE and LICENSE['spdx']=='CC-BY-4.0', 'Invalid asset license')
     dims = meta['dimensions_m']
     require(len(dims)==3 and all(math.isfinite(v) and v>0 for v in dims), 'Invalid dimensions')
     levels = meta['lods']
@@ -44,11 +50,14 @@ def check_zip(path):
         required = {'asset.json','CLIPS.md','README.md','ASSET-LICENSE.md','CREDITS.md','THIRD_PARTY.md',
                     'docs/DejaVu-LICENSE.txt','previews/turntable.mp4','previews/animation.mp4',
                     'previews/wireframe.png','previews/cover.webp'}
+        for notice in NOTICES:
+            require(notice in names and z.read(asset+'/'+notice)==(ROOT/notice).read_bytes(),
+                    'Missing or stale notice '+notice)
         if 'template' in meta:
             require('project.json' in names, 'Missing project settings')
             project = json.loads(z.read(asset+'/project.json'))
             require(project['id']==asset and project['template']==meta['template']
-                    and project['parameters']==meta['parameters']
+                    and project['parameters']==meta['parameters'] and project.get('license')==LICENSE
                     and project['review']=='pending' and project['release'] is False,
                     'Project settings mismatch')
         for item in [*meta['lods'], *meta['parts'], meta['collision']]:

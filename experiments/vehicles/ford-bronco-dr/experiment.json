@@ -8,5 +8,20 @@
   ],
   "dependency": null,
   "review": "pending",
-  "release": false
+  "release": false,
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Envarel 3D Lab",
+    "source": "https://github.com/envarel/3d-lab",
+    "scope": "Original Envarel asset content to the extent of rights held",
+    "excludes": [
+      "third-party content",
+      "trademark rights",
+      "software",
+      "developer documentation"
+    ],
+    "terms": "ASSET-LICENSE.md",
+    "notices": "THIRD_PARTY.md"
+  }
 }

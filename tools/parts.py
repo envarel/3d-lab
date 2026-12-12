@@ -31,6 +31,12 @@ def extract(key, directory):
         data = z.read(asset+'/'+filename)
     if not data.startswith(b'glTF') or hashlib.sha256(data).hexdigest()!=sums[filename]:
         raise ValueError('Component integrity failure')
+    license_path = output.with_suffix('.license.json')
+    if license_path.exists() or output.exists():
+        raise FileExistsError(output)
     with output.open('xb') as f:
         f.write(data)
+    meta = json.loads(archive.with_suffix('.json').read_bytes())
+    with license_path.open('x') as f:
+        json.dump(dict(component=key,license=meta['license']),f,indent=2)
     return output

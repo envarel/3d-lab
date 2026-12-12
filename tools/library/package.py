@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent))
 import glb
-from kit_checks import check_zip
+from kit_checks import check_zip, LICENSE, NOTICES
 
 FILES = {'kestrel':'Kestrel', 'ford-bronco-dr':'Bronco-DR', 'red-canyon':'Red-Canyon'}
 SOURCES = {p.parent.name:p.parent for p in ROOT.glob('experiments/*/*/experiment.json')}
@@ -167,7 +167,9 @@ def digest(path):
 
 def archive(folder, info):
     asset = folder.name
-    for name in ['ASSET-LICENSE.md','CREDITS.md','THIRD_PARTY.md','docs/DejaVu-LICENSE.txt']:
+    info['license'] = LICENSE
+    (folder/'asset.json').write_text(json.dumps(info,indent=2,ensure_ascii=False)+'\n')
+    for name in NOTICES:
         dst = folder/name
         dst.parent.mkdir(exist_ok=True)
         shutil.copyfile(ROOT/name, dst)

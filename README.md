@@ -48,7 +48,7 @@ Select an image above to open its project guide. Open a scene under `blender/` i
 
 The vehicle and landscape are visual studies. Telemetry describes a simulation with estimated parameters. The results do not establish actual vehicle performance.
 
-Original software and associated developer documentation use [MIT](LICENSE). Model and media rights remain under review. See [ASSET-LICENSE.md](ASSET-LICENSE.md).
+Original software and associated developer documentation use [MIT](LICENSE). Original assets use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit Envarel 3D Lab and indicate changes. See the [machine-readable license](asset-license.json) for scope and exclusions. See [ASSET-LICENSE.md](ASSET-LICENSE.md).
 
 ## Generate a private variant
 

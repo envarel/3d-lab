@@ -1,12 +1,19 @@
-# Asset rights and private access
+# Original assets · CC BY 4.0
 
-This private archive grants no general public license for models, visual designs, animations, media, embedded assets, branding or creative reference material. Individual third-party terms continue to apply. Repository access alone does not confer redistribution rights.
+Envarel 3D Lab licenses all original creative assets in this collection under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/) to the extent it holds copyright or similar rights. The [legal code](https://creativecommons.org/licenses/by/4.0/legalcode) governs. Assets are provided without warranties.
 
-| Material | Outstanding review before publication |
-| --- | --- |
-| Kestrel, both resolutions and animations | Verify creator and license for the supplied concept artwork and its adaptations. |
-| Bronco DR and Ridge variant | Review vehicle design, names, badges, tire labels, decals and race livery. |
-| Red Canyon | Separate the environment from vehicle rights and check all packed assets and credits. |
-| Third-party materials | Retain the notices and terms in [THIRD_PARTY.md](THIRD_PARTY.md). |
+You may copy, share, modify and use the covered work commercially. Give appropriate credit, link to the license and indicate changes, including earlier modifications. Retain supplied attribution, copyright, license and disclaimer notices as required by the license. Do not imply endorsement or impose additional restrictions on the licensed rights.
 
-CC BY 4.0 is a candidate for cleared original assets. It has not been applied. Code licensing does not grant rights to visual material encoded in a generator. Before any public release, create a reviewed export with its own license inventory and inspect history and LFS content for uncleared files.
+## Suggested credit
+
+> Kestrel by Envarel 3D Lab · https://github.com/envarel/3d-lab · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+
+Substitute the asset name and describe any changes. A credits screen or accompanying documentation can carry this notice.
+
+## Scope
+
+The grant covers original models, geometry, components, rigs, animations, environments, textures, materials, renders and videos, including original creative content produced by the generators. It covers Kestrel, the Ford Bronco DR study including Ridge, Red Canyon and Envarel's original variants. The owner generated the four Kestrel concept views using ChatGPT. This grant claims no exclusive rights over unprotected material.
+
+Third-party content retains its own terms. The grant excludes third-party vehicle designs, branding, badges, sponsor graphics, liveries and reference images. It grants no trademark rights. Check the [third-party notices](THIRD_PARTY.md) and [credits](CREDITS.md), including Poly Haven CC0 materials and the DejaVu font license. Original software and developer documentation use MIT.
+
+Repository access remains private. Publication review concerns the repository and complete mixed-content bundles. It does not limit the CC BY permissions already granted for covered work.

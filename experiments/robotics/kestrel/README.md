@@ -21,4 +21,4 @@ The generator sequence is Build.py. See [setup](../../../docs/DEVELOPMENT.md) fo
 
 Concept views supplied in chat. No original reference images included.
 
-Confirm rights to the four supplied robot images and derivative designs. Keep this experiment private pending review. See [asset policy](../../../ASSET-LICENSE.md).
+Original work by Envarel 3D Lab uses [CC BY 4.0](../../../ASSET-LICENSE.md). The owner generated the four concept views with ChatGPT.

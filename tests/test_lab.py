@@ -86,3 +86,12 @@ class ProjectTests(unittest.TestCase):
             marker = build/'registry/example.json'
             marker.write_text('{"job":"../lab-123"}')
             self.assertFalse(list(local_kits(root)))
+
+    def test_project_license(self):
+        spec,_ = lab.resolve('kestrel','arctic')
+        self.assertEqual(spec['license']['spdx'],'CC-BY-4.0')
+        spec.pop('license')
+        self.assertEqual(lab.validate(spec)['license'],lab.LICENSE)
+        spec['license']={'spdx':'CC0-1.0'}
+        with self.assertRaisesRegex(ValueError,'license'):
+            lab.validate(spec)

@@ -71,3 +71,7 @@ The printed path points to `build/lab-<job>/<id>.zip` alongside the JSON metadat
 Package checks cover metadata, clip counts, mesh budgets, required files and checksums. After verification, the latest successful job for that ID replaces the pointer in `build/registry/`. Keep its job directory intact. Refresh the [local viewer](PHASE-4.md) to see it. Remove only that ID's registry JSON to hide a local kit. A failed build leaves the previous pointer intact.
 
 For changes to the tools, run the unit tests, full archive validation and [browser smoke test](PHASE-4.md). Rebuild affected presets and review representative frames. Keep review pending and release false.
+
+## Carry attribution forward
+
+The [license metadata](../asset-license.json) applies to original Envarel content. Each project inherits it, including older projects when loaded. The packager copies it into asset.json and includes the license, credits and third-party notices. Component extraction writes a matching .license.json file beside the GLB. Keep the notices with reused assets, identify modifications and review the terms for any additional inputs. The review and release flags describe repository publication only.

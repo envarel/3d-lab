@@ -21,4 +21,4 @@ The generator sequence is make.py → final.py. See [setup](../../../docs/DEVELO
 
 [Ridge Run](../../vehicles/ford-bronco-dr/ridge/) and [texture credits](../../../THIRD_PARTY.md).
 
-Review Ford design, tire markings, sponsor graphics and livery. Keep this experiment private pending review. See [asset policy](../../../ASSET-LICENSE.md).
+Original work by Envarel 3D Lab uses [CC BY 4.0](../../../ASSET-LICENSE.md). Third-party vehicle designs, trademarks, sponsor graphics and liveries remain excluded.

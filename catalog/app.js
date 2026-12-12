@@ -66,7 +66,7 @@ function detail() {
     <button data-piece="${i}" aria-pressed="${part===p}">${icon(p===a.collision?'box-select':'component')}${pretty(p.file)}</button>
     <a href="/${id}/${p.file}" download aria-label="Download ${pretty(p.file)}">${icon('arrow-down-to-line')}</a></div>`).join('')}</div>`:''}
     <div class="block foot"><a href="/${id}.json" download>${icon('file-json')} Metadata</a>
-    <a href="/terms" target="_blank">Asset terms ${icon('arrow-up-right')}</a></div>`;
+    <a href="/terms" target="_blank">CC BY 4.0 &amp; exclusions ${icon('arrow-up-right')}</a></div>`;
   document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{
     level=+b.dataset.level;part=null;load();
   });

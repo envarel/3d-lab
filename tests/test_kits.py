@@ -30,3 +30,12 @@ class KitTests(unittest.TestCase):
         self.meta['release'] = True
         with self.assertRaisesRegex(ValueError, 'review'):
             check_manifest(self.meta,'kestrel')
+
+    def test_scoped_asset_license(self):
+        license = self.meta['license']
+        self.assertEqual(license['spdx'],'CC-BY-4.0')
+        self.assertEqual(license['credit'],'Envarel 3D Lab')
+        self.assertIn('third-party content',license['excludes'])
+        license['spdx']='MIT'
+        with self.assertRaisesRegex(ValueError,'license'):
+            check_manifest(self.meta,'kestrel')
