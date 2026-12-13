@@ -1,6 +1,6 @@
 # Envarel 3D Lab
 
-Eleven Blender asset studies for developers and artists. Download a single kit, open a scene in Blender 4.3.2 or inspect the animated GLBs in the local catalog. The viewer works without an engine. Each asset guide covers its own formats and limitations.
+Twelve Blender asset studies for developers and artists. Download a single kit, open a scene in Blender 4.3.2 or inspect the animated GLBs in the local catalog. The viewer works without an engine. Each asset guide covers its own formats and limitations.
 
 **v1.0.0 candidate** · [Release review](docs/RELEASE.md) · [Changes](CHANGELOG.md) · [Security](SECURITY.md) · [Asset rights](ASSET-LICENSE.md)
 
@@ -32,6 +32,14 @@ Each kit includes a Blender scene, two animated GLBs, four stills and a motion p
 | [Iris kit](packages/iris.zip) · Hover rig and two motion studies | [Cobra Alpine kit](packages/cobra-alpine.zip) · 24-second mountain flight |
 
 Both kits include two animated GLB levels, an editable Blender scene, stills and silent 1080p60 video. See [runtime exports](docs/FLIGHT.md). See [rendering and validation](docs/RENDERING.md) and the [aircraft rights notes](experiments/aircraft/cobra-alpine/THIRD_PARTY.md).
+
+## F-22 Afterrain
+
+[![Afterrain runway scene](gallery/f22-afterrain.webp)](experiments/aircraft/f22-afterrain/)
+
+[Kit](packages/f22-afterrain.zip) · [Scene and credits](experiments/aircraft/f22-afterrain/) · [24-second film](experiments/aircraft/f22-afterrain/exports/Motion.mp4)
+
+The new aircraft kit includes two animated GLBs and a Blender airfield scene. It is separate from the eleven-kit RC 1 release.
 
 ## Rights and attribution
 

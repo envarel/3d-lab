@@ -55,7 +55,7 @@ function detail() {
   const a=asset, id=a.asset, data=part||a.lods[level];
   const pieces=[...a.parts,a.collision].filter(Boolean);
   $('detail').innerHTML=`
-    <div class="eyebrow">${icon({'bay-horse':'paw-print',kestrel:'bot',iris:'bot','cobra-alpine':'plane','strider-06':'bot',vesper:'bot',nova:'user',orbit:'user','ford-bronco-dr':'car','red-canyon':'mountain'}[a.template||id])}${a.category}</div>
+    <div class="eyebrow">${icon({'bay-horse':'paw-print',kestrel:'bot',iris:'bot','cobra-alpine':'plane','f22-afterrain':'plane','strider-06':'bot',vesper:'bot',nova:'user',orbit:'user','ford-bronco-dr':'car','red-canyon':'mountain'}[a.template||id])}${a.category}</div>
     <h1>${a.title}</h1><p>${a.description}</p>
     ${a.available?`<a class="download" href="/${id}.zip" download>${icon('download')} Download kit <small>· ${size(a.size)}</small></a>`:'<p>Run git lfs pull and restart the server.</p>'}
     <div class="formats">${(a.formats||['BLEND','GLB','FBX','OBJ']).map(x=>'<span class="badge">'+x+'</span>').join('')}</div>
@@ -69,7 +69,7 @@ function detail() {
     ${a.available&&pieces.length?`<div class="block"><h3>Components</h3>${pieces.map((p,i)=>`<div class="part">
     <button data-piece="${i}" aria-pressed="${part===p}">${icon(p===a.collision?'box-select':'component')}${pretty(p.file)}</button>
     <a href="/${id}/${p.file}" download aria-label="Download ${pretty(p.file)}">${icon('arrow-down-to-line')}</a></div>`).join('')}</div>`:''}
-    ${a.available && ['iris','cobra-alpine'].includes(id) ? `<div class="block"><h3>Studio renders</h3>
+    ${a.available && ['iris','cobra-alpine','f22-afterrain'].includes(id) ? `<div class="block"><h3>Studio renders</h3>
     <div class="levels">${a.renders.map(r=>`<a href="/${id}/${r}" target="_blank" rel="noopener">${r.slice(0,-4)}</a>`).join('')}</div></div>` : ''}
     <div class="block foot"><a href="/${id}.json"  download>${icon('file-json')} Metadata</a>
     <a href="/terms" target="_blank">CC BY 4.0 &amp; exclusions ${icon('arrow-up-right')}</a></div>`;

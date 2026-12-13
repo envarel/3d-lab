@@ -69,7 +69,7 @@ def check(browser, url):
     page.wait_for_function("document.querySelector('video').readyState>=2")
     assert not page.is_visible('#which')
     check_cast(page)
-    for slug,category in [('iris','Robots'),('cobra-alpine','Aircraft')]:
+    for slug,category in [('iris','Robots'),('cobra-alpine','Aircraft'),('f22-afterrain','Aircraft')]:
         page.select_option('#category',label=category)
         page.click(f'[data-asset="{slug}"]')
         names=['Hover','Drift','Interface'] if slug=='iris' else ['In Place','Flight']

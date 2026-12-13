@@ -1,0 +1,110 @@
+{
+  "asset": "f22-afterrain",
+  "title": "F-22 Afterrain",
+  "version": "1.0.0",
+  "format": "studio",
+  "formats": [
+    "BLEND",
+    "GLB",
+    "MP4"
+  ],
+  "description": "A 24-second runway sequence in a mountain valley after rain. Two animated aircraft exports include both in-place and travelling motion.",
+  "scene": "blender/Afterrain.blend",
+  "renders": [
+    "Liftoff.png",
+    "Bank.png",
+    "Rollout.png"
+  ],
+  "fps": 60,
+  "frames": 1440,
+  "units": "meters",
+  "release": false,
+  "review": "pending",
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Envarel 3D Lab",
+    "source": "https://github.com/envarel/3d-lab",
+    "scope": "Original Envarel asset content to the extent of rights held",
+    "excludes": [
+      "third-party content",
+      "trademark rights",
+      "software",
+      "developer documentation"
+    ],
+    "terms": "ASSET-LICENSE.md",
+    "notices": "THIRD_PARTY.md"
+  },
+  "sources": "THIRD_PARTY.md",
+  "deliverables": [
+    "exports/Motion.mp4",
+    "exports/Afterrain-LOD0.glb",
+    "exports/Afterrain-LOD1.glb"
+  ],
+  "dimensions_m": [
+    18.957,
+    13.946,
+    4.948
+  ],
+  "animations": [
+    {
+      "name": "In Place",
+      "seconds": 24,
+      "frames": 1440,
+      "loop": false
+    },
+    {
+      "name": "Flight",
+      "seconds": 24,
+      "frames": 1440,
+      "loop": false
+    }
+  ],
+  "materials": [
+    "Pearl • metallic grey",
+    "Galvanized edges",
+    "Joint recess",
+    "Gold laminated canopy",
+    "Dull aluminium • joint cover",
+    "Frame sealant",
+    "Pale seam tape",
+    "Compressed graphite",
+    "Blackened iron",
+    "Buff dielectric",
+    "Cavity",
+    "Machined aluminium",
+    "Tyre",
+    "Ceramic",
+    "Red",
+    "Radome • satin grey",
+    "Graphite mottling",
+    "Beacon",
+    "Phosphor",
+    "Heat stained titanium",
+    "Hot interior • variable",
+    "Ice",
+    "Glass display",
+    "Combiner",
+    "Ochre",
+    "Black mirrored visor",
+    "Helmet • satin grey",
+    "Woven sage",
+    "Harness"
+  ],
+  "levels": [
+    {
+      "file": "exports/Afterrain-LOD0.glb",
+      "bytes": 7920864,
+      "triangles": 268347,
+      "placed_triangles": 268347
+    },
+    {
+      "file": "exports/Afterrain-LOD1.glb",
+      "bytes": 4866684,
+      "triangles": 114757,
+      "placed_triangles": 114757
+    }
+  ],
+  "preview": "exports/Motion.mp4",
+  "defaultAction": "In Place"
+}

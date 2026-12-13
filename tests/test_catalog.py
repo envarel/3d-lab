@@ -52,9 +52,10 @@ class CatalogTests(unittest.TestCase):
             self.assertIn('/'+slug+'.zip', files)
             self.assertIn('/'+slug+'/collision.glb', members)
         for url, (path,entry) in members.items():
-            if path.stem in ('iris','cobra-alpine'):
+            if path.stem in ('iris','cobra-alpine','f22-afterrain'):
                 slug=path.stem
-                stem,film=('Iris','Drift') if slug=='iris' else ('Cobra-Alpine','Flight')
+                stem,film={'iris':('Iris','Drift'),'cobra-alpine':('Cobra-Alpine','Flight'),
+                           'f22-afterrain':('Afterrain','Motion')}[slug]
                 self.assertIn(entry,{f'exports/{film}.mp4',*[f'exports/{stem}-LOD{n}.glb' for n in range(2)]})
                 self.assertEqual(url,'/'+slug+'/'+('previews/animation.mp4' if entry.endswith('.mp4') else entry))
                 continue
@@ -99,7 +100,8 @@ class FlightCatalogTests(unittest.TestCase):
     def test_flight_studios(self):
         with patch('catalog.server.zipfile.is_zipfile',return_value=True):
             data,files,members=routes()
-        for slug,names in [('iris',['Hover','Drift','Interface']),('cobra-alpine',['In Place','Flight'])]:
+        for slug,names in [('iris',['Hover','Drift','Interface']),('cobra-alpine',['In Place','Flight']),
+                           ('f22-afterrain',['In Place','Flight'])]:
             actor=next(a for a in json.loads(data) if a['asset']==slug)
             self.assertEqual([a['name'] for a in actor['clips']],names)
             self.assertEqual(len(actor['lods']),2)

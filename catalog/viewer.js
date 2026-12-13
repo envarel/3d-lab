@@ -182,7 +182,7 @@ export function viewer(container, frame) {
     model.scene.updateMatrixWorld(true);
     route=id==='red-canyon' && !part;
     truck=model.scene.getObjectByName('Path_•_metres') || model.scene.children[0];
-    flightRoot=id==='cobra-alpine' ? model.scene.getObjectByName('Flight') : null;
+    flightRoot=['cobra-alpine','f22-afterrain'].includes(id) ? model.scene.getObjectByName('Flight') : null;
     if (flightRoot) lastFlight.copy(flightRoot.position);
     restoreColors(model.scene);
     scene.fog = route ? new T.FogExp2(0xe0ceba,.012) : null;

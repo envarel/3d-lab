@@ -2,7 +2,7 @@
 
 | Category | Assets |
 | --- | --- |
-| [Aircraft](aircraft/) | [Cobra Alpine](aircraft/cobra-alpine/) |
+| [Aircraft](aircraft/) | [Cobra Alpine](aircraft/cobra-alpine/) · [F-22 Afterrain](aircraft/f22-afterrain/) |
 | [Animals](animals/) | [Bay Horse](animals/bay-horse/) |
 | [Cars](cars/) | [Ford Bronco DR](cars/ford-bronco-dr/) including Ridge |
 | [Characters](characters/) | [Nova](characters/nova/) · [Orbit](characters/orbit/) |

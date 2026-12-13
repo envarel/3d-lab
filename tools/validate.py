@@ -34,7 +34,7 @@ def inspect_asset(path):
             video = json.loads(data)['streams'][0]
             require(min(video['width'],video['height']) >= 1080
                     and video['r_frame_rate']=='60/1' and int(video['nb_frames']) >= 60, (path,video))
-            if path.parent.parent.name in ('iris','cobra-alpine'):
+            if path.parent.parent.name in ('iris','cobra-alpine','f22-afterrain'):
                 streams = subprocess.check_output(['ffprobe','-v','error','-select_streams','a',
                     '-show_entries','stream=index','-of','csv=p=0',path])
                 require(not streams.strip(), (path,'Unexpected audio'))
