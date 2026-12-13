@@ -1,6 +1,6 @@
 # F-22 Afterrain
 
-[Download kit](../../../packages/f22-afterrain.zip) · [Silent film](exports/Motion.mp4) · [Blender scene](blender/Afterrain.blend) · [Credits](CREDITS.md) · [Third-party notices](THIRD_PARTY.md)
+[Download kit](https://github.com/envarel/3d-lab/releases/download/f22-afterrain-v1.0.0/f22-afterrain.zip) · [Silent film](exports/Motion.mp4) · [Blender scene](blender/Afterrain.blend) · [Credits](CREDITS.md) · [Third-party notices](THIRD_PARTY.md)
 
 ![Aircraft lifting off over a rain-darkened runway](exports/Liftoff.png)
 

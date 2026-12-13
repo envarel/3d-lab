@@ -37,7 +37,7 @@ Both kits include two animated GLB levels, an editable Blender scene, stills and
 
 [![Afterrain runway scene](gallery/f22-afterrain.webp)](experiments/aircraft/f22-afterrain/)
 
-[Kit](packages/f22-afterrain.zip) · [Scene and credits](experiments/aircraft/f22-afterrain/) · [24-second film](experiments/aircraft/f22-afterrain/exports/Motion.mp4)
+[Kit](https://github.com/envarel/3d-lab/releases/download/f22-afterrain-v1.0.0/f22-afterrain.zip) · [Scene and credits](experiments/aircraft/f22-afterrain/) · [24-second film](experiments/aircraft/f22-afterrain/exports/Motion.mp4)
 
 The new aircraft kit includes two animated GLBs and a Blender airfield scene. It is separate from the eleven-kit RC 1 release.
 

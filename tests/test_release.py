@@ -38,6 +38,13 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             bundle(self.root, self.out, self.rows, verify=True)
 
+    def test_standalone_excluded_from_rc(self):
+        self.rows['iris']['release_tag'] = 'iris-v1'
+        with self.assertRaises(ValueError):
+            bundle(self.root, self.out, self.rows)
+        bundle(self.root, self.out, self.rows, tag='iris-v1')
+        self.assertEqual({p.name for p in self.out.iterdir()}, {'iris.zip','SHA256SUMS'})
+
     def test_pending_never_promoted(self):
         self.rows['iris']['decision'] = 'pending'
         with self.assertRaises(ValueError):

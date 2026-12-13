@@ -1,4 +1,4 @@
-"""Stage or verify an isolated v1.0.0 candidate. Never publishes or touches Git."""
+"""Stage or verify the RC 1 selection or a standalone kit. Never publishes or touches Git."""
 import argparse
 import hashlib
 import json
@@ -9,7 +9,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = 'v1.0.0-rc.1'
-FLAGGED = {'cobra-alpine', 'ford-bronco-dr', 'red-canyon', 'm4-studio'}
+FLAGGED = {'f22-afterrain', 'cobra-alpine', 'ford-bronco-dr', 'red-canyon', 'm4-studio'}
 ELIGIBLE = FLAGGED | {'nova', 'orbit', 'iris', 'strider-06', 'kestrel', 'bay-horse', 'vesper'}
 
 
@@ -28,6 +28,8 @@ def plan(root=ROOT):
         choices = ('approved', 'pending', 'hold') if key in ELIGIBLE else ('hold',)
         require(row['decision'] in choices and
                 row['sha256'] == pins['packages/'+key+'.zip'], 'Review required for '+key)
+    require(rows['f22-afterrain'].get('release_tag') == 'f22-afterrain-v1.0.0',
+            'Afterrain ships separately from RC 1')
     if rows['red-canyon']['decision'] == 'approved':
         require(rows['ford-bronco-dr']['decision'] == 'approved', 'Review included vehicle')
     return rows
@@ -74,9 +76,10 @@ def contents(source, key, approved):
     yield sums, ''.join(hashes).encode()
 
 
-def bundle(root, out, rows, review=False, verify=False):
+def bundle(root, out, rows, review=False, verify=False, tag=VERSION):
     choice = 'pending' if review else 'approved'
-    selected = sorted(k for k, v in rows.items() if v['decision'] == choice)
+    selected = sorted(k for k, v in rows.items() if v['decision'] == choice
+                      and v.get('release_tag', VERSION) == tag)
     require(selected and set(selected) <= ELIGIBLE, 'Empty or ineligible selection')
     files = {}
     for key in selected:
@@ -95,15 +98,17 @@ def bundle(root, out, rows, review=False, verify=False):
                 require(archive.read(member) == data, 'Changed member '+member)
             require(archive.namelist() == expected, 'Unexpected ZIP contents')
         files[name] = digest(dest)
-    index = {'version': VERSION, 'review': choice, 'packages': files,
+    index = {'version': tag, 'review': choice, 'packages': files,
              'third_party_design_notices': sorted(FLAGGED.intersection(selected))}
     docs = {'index.json': json.dumps(index, indent=2)+'\n',
-            'README.md': '# Envarel 3D Lab · '+VERSION+'\n\n'+
+            'README.md': '# Envarel 3D Lab · '+tag+'\n\n'+
             ('Private candidate. Bundle approval pending.' if review else
              'Owner-approved selection. Publication pending.')+
             '\n\nOriginal asset content is CC BY 4.0 to the extent of rights held. '
             'Keep the license, attribution and third-party notices in each kit. Third-party designs and trademarks are excluded. '
             'See the included manifests for individual asset versions and motion details.\n'}
+    if tag != VERSION:
+        docs = {}
     checks = dict(files)
     checks.update({k: hashlib.sha256(v.encode()).hexdigest() for k, v in docs.items()})
     docs['SHA256SUMS'] = ''.join(h+'  '+k+'\n' for k, h in checks.items())
@@ -121,17 +126,18 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--verify', action='store_true')
     parser.add_argument('--review', action='store_true', help='Isolate pending kits for private inspection')
+    parser.add_argument('--tag', default=VERSION, choices=[VERSION, 'f22-afterrain-v1.0.0'])
     args = parser.parse_args()
     rows = plan()
-    dest = ROOT/'build'/'phase7'/(VERSION+('-review' if args.review else ''))
+    dest = ROOT/'build'/'phase7'/(args.tag+('-review' if args.review else ''))
     if args.verify:
-        bundle(ROOT, dest, rows, args.review, True)
+        bundle(ROOT, dest, rows, args.review, True, args.tag)
     else:
         require(not dest.exists(), 'Use --verify or move the existing candidate first')
         dest.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
             folder = Path(tmp)/'candidate'
             folder.mkdir()
-            bundle(ROOT, folder, rows, args.review)
+            bundle(ROOT, folder, rows, args.review, tag=args.tag)
             folder.rename(dest)
     print(dest)
