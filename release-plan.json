@@ -7,10 +7,15 @@
     "decision": "approved",
     "sha256": "1723459cbe98c6469768d10ee591af2cb3c5cef16c34c7329036a69066021e1d"
   },
+  "elias-renn": {
+    "decision": "approved",
+    "release_tag": "elias-renn-v1.0.0",
+    "sha256": "5dc6c586d251f4380a3d5c940f6b9be9a26525ebd3f877a8e9ab015e75633bd2"
+  },
   "f22-afterrain": {
     "decision": "approved",
-    "sha256": "b62c3039eb4a4bef540fe1b3cd96d7fe3929905a4a159c39b04368c1b20b17af",
-    "release_tag": "f22-afterrain-v1.0.0"
+    "release_tag": "f22-afterrain-v1.0.0",
+    "sha256": "b62c3039eb4a4bef540fe1b3cd96d7fe3929905a4a159c39b04368c1b20b17af"
   },
   "ford-bronco-dr": {
     "decision": "approved",

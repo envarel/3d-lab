@@ -1,5 +1,9 @@
 # Changelog
 
+## Elias Renn 1.0.0
+
+[Download the standalone kit](https://github.com/envarel/3d-lab/releases/download/elias-renn-v1.0.0/elias-renn.zip). Includes a 29-joint rig, 11 original actions, two GLBs, five studio stills and a 1080p60 preview. See the [character guide](experiments/characters/elias-renn/) for motion limits. Rebuild with `python3 tools/release.py --tag elias-renn-v1.0.0`.
+
 ## F-22 Afterrain 1.0.0
 
 [Download the standalone kit](https://github.com/envarel/3d-lab/releases/download/f22-afterrain-v1.0.0/f22-afterrain.zip). The owner confirmed authorship of the model and animations and approved public distribution. CC BY 4.0 covers original contributions to the extent of rights held. The soundtrack is omitted. See the [source and design exclusions](experiments/aircraft/f22-afterrain/THIRD_PARTY.md).

@@ -59,7 +59,7 @@ class CatalogTests(unittest.TestCase):
                 self.assertIn(entry,{f'exports/{film}.mp4',*[f'exports/{stem}-LOD{n}.glb' for n in range(2)]})
                 self.assertEqual(url,'/'+slug+'/'+('previews/animation.mp4' if entry.endswith('.mp4') else entry))
                 continue
-            if path.stem in ('nova','orbit','vesper'):
+            if path.stem in ('nova','orbit','vesper','elias-renn'):
                 slug = path.stem
                 prefix = f'/{slug}/'
                 self.assertIn(entry, {'exports/Motion.mp4',
@@ -93,6 +93,10 @@ class CatalogTests(unittest.TestCase):
             for level in actor['lods']:
                 self.assertIn('/'+slug+'/'+level['file'],members)
             self.assertIn('/'+slug+'/previews/animation.mp4',members)
+        elias = next(a for a in json.loads(data) if a['asset']=='elias-renn')
+        self.assertEqual((elias['category'],len(elias['lods']),len(elias['clips']),elias['joints']),
+                         ('Characters',2,11,29))
+        self.assertEqual({c['name'] for c in elias['clips'] if not c['loop']}, {'Sit','Stand'})
         self.assertNotIn('/.git/config',files)
 
 

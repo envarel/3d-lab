@@ -1,0 +1,170 @@
+{
+  "asset": "elias-renn",
+  "title": "Elias Renn",
+  "version": "1.0.0",
+  "format": "studio",
+  "formats": [
+    "BLEND",
+    "GLB",
+    "MP4"
+  ],
+  "description": "Research scientist in an ivory wrap uniform with a teal collar, hand controls and a native Blender hair groom.",
+  "scene": "blender/Elias-Renn.blend",
+  "renders": [
+    "Front.png",
+    "Back.png",
+    "Profile.png",
+    "Portrait.png",
+    "Turn.png"
+  ],
+  "fps": 60,
+  "frames": 240,
+  "units": "meters",
+  "release": false,
+  "review": "pending",
+  "license": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Envarel 3D Lab",
+    "source": "https://github.com/envarel/3d-lab",
+    "scope": "Original Envarel asset content to the extent of rights held",
+    "excludes": [
+      "third-party content",
+      "trademark rights",
+      "software",
+      "developer documentation"
+    ],
+    "terms": "ASSET-LICENSE.md",
+    "notices": "THIRD_PARTY.md"
+  },
+  "sources": "THIRD_PARTY.md",
+  "defaultAction": "Idle",
+  "levels": [
+    {
+      "file": "exports/Elias-Renn-LOD0.glb",
+      "triangles": 226875,
+      "placed_triangles": 226875,
+      "bytes": 29962644
+    },
+    {
+      "file": "exports/Elias-Renn-LOD1.glb",
+      "triangles": 92493,
+      "placed_triangles": 92493,
+      "bytes": 17813500
+    }
+  ],
+  "animations": [
+    {
+      "name": "Concern",
+      "seconds": 1.5,
+      "frames": 90,
+      "loop": true
+    },
+    {
+      "name": "Examine",
+      "seconds": 3.5,
+      "frames": 210,
+      "loop": true
+    },
+    {
+      "name": "Idle",
+      "seconds": 4,
+      "frames": 240,
+      "loop": true
+    },
+    {
+      "name": "LookAround",
+      "seconds": 3,
+      "frames": 180,
+      "loop": true
+    },
+    {
+      "name": "Run",
+      "seconds": 0.8,
+      "frames": 48,
+      "loop": true
+    },
+    {
+      "name": "Sit",
+      "seconds": 1.5,
+      "frames": 90,
+      "loop": false
+    },
+    {
+      "name": "Stand",
+      "seconds": 1.5,
+      "frames": 90,
+      "loop": false
+    },
+    {
+      "name": "Surprise",
+      "seconds": 1.5,
+      "frames": 90,
+      "loop": true
+    },
+    {
+      "name": "Talk",
+      "seconds": 3,
+      "frames": 180,
+      "loop": true
+    },
+    {
+      "name": "Terminal",
+      "seconds": 3,
+      "frames": 180,
+      "loop": true
+    },
+    {
+      "name": "Walk",
+      "seconds": 1.2,
+      "frames": 72,
+      "loop": true
+    }
+  ],
+  "materials": [
+    "Epidermis • Sun / Freckles",
+    "EarL • Skin",
+    "EarR • Skin",
+    "Limbus • L",
+    "Limbus • R",
+    "Renn | Field jacket • waxed weave",
+    "Renn | Shoulder | ribbed weave • portrait textile",
+    "Seam | Undyed flax",
+    "Renn | Double facing weave",
+    "Pen | smoked cobalt",
+    "Pen | bright nickel",
+    "Renn | Standing collar | teal binding • portrait textile",
+    "Renn | Standing collar | broken-in canvas • portrait textile",
+    "Renn | Collar | pearl canvas • portrait textile",
+    "Renn | Sleeve | L • unbleached",
+    "Piping | Atlantic petrol",
+    "Renn | Sleeve | L | elbow guard",
+    "Renn | Trouser | L • unbleached",
+    "Renn | Sleeve | R • unbleached",
+    "Renn | Sleeve | R | elbow guard",
+    "Renn | Trouser | R • unbleached",
+    "Shoe | graphite nubuck | load A",
+    "Shoe | toe cap | load A",
+    "Shoe | vulcanized rubber | load A",
+    "Shoe | carbon tread",
+    "Shoe | heel perimeter",
+    "Renn | Shoe | elastic gore",
+    "Hands | sunweathered skin",
+    "Hands | keratin",
+    "Hands | nail free edge",
+    "Hair 0",
+    "Hair 1",
+    "Hair 2"
+  ],
+  "joints": 29,
+  "deliverables": [
+    "exports/Elias-Renn-LOD0.glb",
+    "exports/Elias-Renn-LOD1.glb",
+    "exports/Motion.mp4"
+  ],
+  "dimensions_m": [
+    0.6475,
+    0.3213,
+    1.8263
+  ]
+}

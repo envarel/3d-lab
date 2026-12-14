@@ -195,7 +195,7 @@ export function viewer(container, frame) {
     size=box.getSize(new T.Vector3());
     const span=Math.max(...size);
     // Leave room below tall characters for the floating transport controls.
-    if (["nova","orbit","vesper","iris"].includes(id)) {
+    if (["elias-renn","nova","orbit","vesper","iris"].includes(id)) {
       target.y-=size.y*.075;
       size.y*=1.13;
     }

@@ -10,7 +10,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = 'v1.0.0-rc.1'
 FLAGGED = {'f22-afterrain', 'cobra-alpine', 'ford-bronco-dr', 'red-canyon', 'm4-studio'}
-ELIGIBLE = FLAGGED | {'nova', 'orbit', 'iris', 'strider-06', 'kestrel', 'bay-horse', 'vesper'}
+ELIGIBLE = FLAGGED | {'elias-renn', 'nova', 'orbit', 'iris', 'strider-06', 'kestrel', 'bay-horse', 'vesper'}
 
 
 def require(ok, message):
@@ -30,6 +30,8 @@ def plan(root=ROOT):
                 row['sha256'] == pins['packages/'+key+'.zip'], 'Review required for '+key)
     require(rows['f22-afterrain'].get('release_tag') == 'f22-afterrain-v1.0.0',
             'Afterrain ships separately from RC 1')
+    require(rows['elias-renn'].get('release_tag') == 'elias-renn-v1.0.0',
+            'Elias Renn ships separately from RC 1')
     if rows['red-canyon']['decision'] == 'approved':
         require(rows['ford-bronco-dr']['decision'] == 'approved', 'Review included vehicle')
     return rows
@@ -126,7 +128,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--verify', action='store_true')
     parser.add_argument('--review', action='store_true', help='Isolate pending kits for private inspection')
-    parser.add_argument('--tag', default=VERSION, choices=[VERSION, 'f22-afterrain-v1.0.0'])
+    parser.add_argument('--tag', default=VERSION, choices=[VERSION, 'f22-afterrain-v1.0.0', 'elias-renn-v1.0.0'])
     args = parser.parse_args()
     rows = plan()
     dest = ROOT/'build'/'phase7'/(args.tag+('-review' if args.review else ''))

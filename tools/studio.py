@@ -18,6 +18,11 @@ def inputs(slug):
             and all(re.fullmatch(r'[\w-]+\.png',r) for r in meta['renders'])
             and meta['fps']>0 and meta['frames']>0, 'Studio scene mismatch')
     files = notice_files(slug)
+    if slug == 'elias-renn':
+        files['README.md'] = source/'README.md'
+        files['LICENSE'] = ROOT/'LICENSE'
+        for part in ('README.md','export.py','fixuv.py','motion.py','polish.py','rig.py','turn.py'):
+            files['src/'+part] = source/'src'/part
     for name in ('Readme.txt','studio.json','CREDITS.md','THIRD_PARTY.md',meta['scene'],
                  *('exports/'+r for r in meta['renders'])):
         files[name] = source/name

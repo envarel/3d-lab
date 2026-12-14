@@ -5,7 +5,7 @@
 | [Aircraft](aircraft/) | [Cobra Alpine](aircraft/cobra-alpine/) · [F-22 Afterrain](aircraft/f22-afterrain/) |
 | [Animals](animals/) | [Bay Horse](animals/bay-horse/) |
 | [Cars](cars/) | [Ford Bronco DR](cars/ford-bronco-dr/) including Ridge |
-| [Characters](characters/) | [Nova](characters/nova/) · [Orbit](characters/orbit/) |
+| [Characters](characters/) | [Nova](characters/nova/) · [Orbit](characters/orbit/) · [Elias Renn](characters/elias-renn/) |
 | [Environments](environments/) | [Red Canyon](environments/red-canyon/) |
 | [Props](props/) | [M4 Studio](props/m4-studio/) |
 | [Robots](robots/) | [Iris](robots/iris/) · [Kestrel](robots/kestrel/) · [Strider 06](robots/strider-06/) · [Vesper](robots/vesper/) |

@@ -8,12 +8,16 @@ from playwright.sync_api import sync_playwright
 
 
 def check_cast(page):
-    for slug in ('nova','orbit','vesper'):
+    for slug in ('nova','orbit','vesper','elias-renn'):
         page.select_option('#category',label='Robots' if slug=='vesper' else 'Characters')
         page.click(f'[data-asset="{slug}"]')
         page.wait_for_selector('#player:visible')
         page.wait_for_selector('#notice',state='hidden')
-        assert set(page.locator('#clip option').all_text_contents())=={'Idle','Run','Signal','Walk'}
+        expected = {'Idle','Run','Signal','Walk'}
+        if slug == 'elias-renn':
+            expected = {'Idle','Run','Walk','LookAround','Talk','Examine','Terminal',
+                        'Sit','Stand','Concern','Surprise'}
+        assert set(page.locator('#clip option').all_text_contents()) == expected
         page.select_option('#clip',label='Walk')
         page.click('[data-level="0"]')
         page.wait_for_selector('#notice',state='hidden')
